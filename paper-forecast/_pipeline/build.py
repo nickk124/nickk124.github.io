@@ -189,23 +189,45 @@ def reviewed_rate(s):
 def rate_model(by_year, upto):
     """Predictive distribution for year `upto`'s acceptance rate from years RATE_FROM..upto-1.
 
-    log r_t ~ Normal(mu, sigma^2) independently across years, with the usual noninformative
-    prior, gives a Student-t predictive for the next year:
-        log r_next ~ t_{n-1}( m, s * sqrt(1 + 1/n) ),
-    where m and s are the sample mean and standard deviation of log r_t.
+    Linear trend in year on the log scale, with the usual noninformative prior:
+        log r_t = alpha + gamma (t - tbar) + eps_t,   eps_t ~ N(0, sigma^2)
+    The predictive distribution for a new year t* is Student-t with n - 2 degrees of freedom:
+        log r_{t*} ~ t_{n-2}( alpha_hat + gamma_hat (t* - tbar),
+                              s * sqrt(1 + 1/n + (t* - tbar)^2 / Sxx) ),
+    with s^2 = SSE / (n - 2). With fewer than 4 years it falls back to a constant mean.
     The distribution is represented by RATE_NODES equally likely quantile nodes.
     """
-    ys = list(range(RATE_FROM, upto))
-    r = np.array([reviewed_rate(by_year[y]) for y in ys])
+    ys = np.array(list(range(RATE_FROM, upto)), float)
+    r = np.array([reviewed_rate(by_year[int(y)]) for y in ys])
     l = np.log(r)
     n = len(l)
-    m = float(l.mean())
-    s = float(l.std(ddof=1)) if n > 1 else 0.1
-    df = max(n - 1, 1)
-    scale = s * math.sqrt(1 + 1 / n)
+    tbar = float(ys.mean())
+    sxx = float(((ys - tbar) ** 2).sum())
+    if n >= 4:
+        gamma, alpha = np.polyfit(ys - tbar, l, 1)
+        resid = l - (alpha + gamma * (ys - tbar))
+        df = n - 2
+        s = float(np.sqrt((resid ** 2).sum() / df))
+    else:
+        gamma, alpha = 0.0, float(l.mean())
+        df = max(n - 1, 1)
+        s = float(l.std(ddof=1)) if n > 1 else 0.1
+
+    def predictive(t):
+        mu = float(alpha + gamma * (t - tbar))
+        sc = s * math.sqrt(1 + 1 / n + ((t - tbar) ** 2 / sxx if (n >= 4 and sxx > 0) else 0))
+        return mu, sc
+
+    m, scale = predictive(upto)
     q = (np.arange(RATE_NODES) + 0.5) / RATE_NODES
     nodes = np.clip(np.exp(m + scale * student_t.ppf(q, df)), RATE_GRID[0], RATE_GRID[-1])
-    return {"years": ys, "rates": r, "n": n, "m": m, "s": s, "df": df, "scale": scale, "nodes": nodes,
+    band = []
+    for t in list(ys) + [upto]:
+        mu, sc = predictive(t)
+        band.append([int(t), round(math.exp(mu), 4), round(math.exp(mu + sc * student_t.ppf(0.1, df)), 4),
+                     round(math.exp(mu + sc * student_t.ppf(0.9, df)), 4)])
+    return {"years": [int(y) for y in ys], "rates": r, "n": n, "m": m, "s": s, "df": df, "scale": scale, "nodes": nodes,
+            "alpha": float(alpha), "gamma": float(gamma), "tbar": tbar, "sxx": sxx, "band": band,
             "q10": float(np.exp(m + scale * student_t.ppf(0.1, df))), "q90": float(np.exp(m + scale * student_t.ppf(0.9, df)))}
 
 
@@ -217,7 +239,8 @@ def rate_candidates(by_year):
     cands = {
         "Last year's rate": lambda i: r[i - 1],
         "Mean of the last 3 years": lambda i: r[max(0, i - 3):i].mean(),
-        "Mean of all years since 2018 (used)": lambda i: math.exp(np.log(r[:i]).mean()),
+        "Mean of all years since 2018": lambda i: math.exp(np.log(r[:i]).mean()),
+        "Linear trend in year (used)": lambda i: math.exp(np.polyval(np.polyfit(np.arange(i), np.log(r[:i]), 1), i)) if i >= 4 else math.exp(np.log(r[:i]).mean()),
         "Trend on conference size": lambda i: math.exp(np.polyval(np.polyfit(np.log(N[:i]), np.log(r[:i]), 1), math.log(N[i]))) if i >= 3 else r[i - 1],
     }
     out = []
@@ -374,6 +397,7 @@ def main():
         "basis": "accepted / (submissions - desk rejections)", "from": RATE_FROM,
         "years": rm27["years"], "rates": [round(float(r), 4) for r in rm27["rates"]],
         "m": round(float(rm27["m"]), 5), "s": round(float(rm27["s"]), 5), "n": rm27["n"], "df": rm27["df"],
+        "alpha": round(rm27["alpha"], 5), "gamma": round(rm27["gamma"], 5), "tbar": rm27["tbar"], "sxx": rm27["sxx"], "band": rm27["band"],
         "scale": round(float(rm27["scale"]), 5), "nodes": [round(float(r), 4) for r in rm27["nodes"]],
         "median": round(float(np.exp(rm27["m"])), 4), "q10": round(float(rm27["q10"]), 4), "q90": round(float(rm27["q90"]), 4),
         "n_reviewed": n_reviewed, "candidates": rate_cands,
