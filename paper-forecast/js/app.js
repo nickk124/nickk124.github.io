@@ -3,7 +3,7 @@
   "use strict";
 
   var D = {}, model = null, P = null;
-  var state = { paper: null, edit: [3, 3, 2], example: true };
+  var state = { paper: null, edit: null };
   var charts = {};
   var $ = function (id) { return document.getElementById(id); };
   var LEVEL = { 1: "strong reject", 2: "weak reject", 3: "weak accept", 4: "strong accept" };
@@ -137,45 +137,49 @@
     });
     $("suggest").addEventListener("mousedown", function (e) { var b = e.target.closest("button"); if (b) { pick(sugg[+b.dataset.i]); e.preventDefault(); } });
     q.addEventListener("blur", function () { setTimeout(function () { sugg = []; renderSuggest(); }, 150); });
-    $("manual").addEventListener("click", function () { setManual([3, 3, 2], false); });
-    $("random").addEventListener("click", function () {
-      if (!P) return;
-      var c = P.rows.filter(function (o) { return o.r0.some(function (v, i) { return v != null && v !== o.r[i]; }); });
-      pick(c[Math.floor(Math.random() * c.length)]);
-    });
+    $("manual").addEventListener("click", function () { setManual([2, 3, 3]); });
   }
   function pick(o) {
     if (!o) return;
-    state.paper = o; state.edit = o.r.slice(); state.example = false;
+    state.paper = o; state.edit = o.r.slice();
     $("q").value = "#" + o.number + "  " + o.title;
     sugg = []; renderSuggest();
     history.replaceState(null, "", "#" + o.number);
     update();
   }
-  function setManual(r, example) {
-    state.paper = null; state.edit = r.slice(); state.example = !!example;
-    if (!example) history.replaceState(null, "", "#scores=" + r.join(""));
+  function setManual(r) {
+    state.paper = null; state.edit = r.slice();
+    $("q").value = "";
+    history.replaceState(null, "", "#scores=" + r.join(""));
     update();
   }
-  function update() { renderCard(); drawHero(); drawFlow(); renderMath(); }
+  function clearSel() {
+    state.paper = null; state.edit = null; $("q").value = "";
+    history.replaceState(null, "", location.pathname);
+    update();
+  }
+  function update() { renderCard(); drawHero(); drawFlow(); }
 
   /* ------------------------------------------------------------------ paper card */
   function renderCard() {
-    var o = state.paper, r = state.edit, f = model.forecast(r);
-    var box = $("result");
-    if (!f) { box.innerHTML = ""; return; }
+    var o = state.paper, r = state.edit, box = $("result");
+    if (!r) { box.hidden = true; box.innerHTML = ""; return; }
+    var f = model.forecast(r);
+    if (!f) { box.hidden = true; return; }
+    box.hidden = false;
     var base = o ? model.forecast(o.r) : null;
     var edited = o && r.some(function (v, i) { return v !== o.r[i]; });
     var rk = rankOf(f.f.mean);
     var h = '<div class="top"><div>';
     if (o) h += '<div class="ptitle">' + esc(o.title) + '</div><div class="small">#' + o.number + " · " + esc(o.area || "no area") +
       ' · <a href="https://openreview.net/forum?id=' + encodeURIComponent(o.forum) + '" target="_blank" rel="noopener">OpenReview</a></div>';
-    else h += '<div class="ptitle">' + (state.example ? "Example scores" : "Your scores") + '</div><div class="small">Search above to load a real paper.</div>';
+    else h += '<div class="ptitle">Scores entered by hand</div>';
+    h += '<div class="actions small"><button class="link" id="clearSel">Clear</button></div>';
     h += '<div class="big num">' + pct(f.p) + (edited ? "<small>with changed scores (actual " + pct(base.p) + ")</small>" : "") + "</div>";
-    h += "<p>Chance of acceptance. 80% interval: <b class=\"num\">" + pct(f.lo) + "–" + pct(f.hi) + "</b>.</p>";
+    h += "<p>Chance of acceptance. 80% interval: <b class=\"num\">" + pct(f.lo) + "–" + pct(f.hi) + "</b>.</p>" + eqForecast(f);
     var po = model.tier(r, "oral"), ps = model.tier(r, "spotlight_or_oral");
     if (po != null) h += '<p class="num"><b>Oral:</b> ' + pct(f.p * po, 1) + ' <span class="small">(' + pct(po, 1) + ' if accepted)</span><br><b>Spotlight or oral:</b> ' + pct(f.p * ps, 1) +
-      ' <span class="small">(' + pct(ps, 1) + " if accepted), if ICLR 2027 has spotlights</span></p>";
+      ' <span class="small">(' + pct(ps, 1) + " if accepted), if ICLR 2027 has spotlights</span></p>" + eqTier(f, po);
     h += '<p class="small">The interval covers uncertainty in how many papers ICLR will accept and in how closely decisions will follow scores.</p>';
     h += "</div><div>";
     h += '<div class="small">Scores' + (o ? " (orange underline: initial review score)" : "") + ". Click a number to change a score.</div><div class=\"reviews\">";
@@ -192,7 +196,7 @@
     if (!o) h += '<div class="actions small"><button class="link" id="addRev">Add a review</button>' + (r.length > 1 ? '<button class="link" id="delRev">Remove a review</button>' : "") + "</div>";
     if (edited) h += '<div class="actions small"><button class="link" id="reset">Back to the real scores</button></div>';
     h += '<ul class="facts">';
-    h += "<li><b>Rank " + (rk.best === rk.worst ? fmt(rk.best) : fmt(rk.best) + "–" + fmt(rk.worst)) + "</b> of " + fmt(rk.n) + " active papers by mean score (" + m2(f.f.mean) + "). " + fmt(rk.eq) + " papers have this mean.</li>";
+    h += "<li><b>Rank " + (rk.best === rk.worst ? fmt(rk.best) : fmt(rk.best) + "–" + fmt(rk.worst)) + "</b> of " + fmt(rk.n) + " active papers by mean score (" + m2(f.f.mean) + "). " + fmt(rk.eq) + " papers have this mean." + eqRank(f) + "</li>";
     if (o && o.r0.some(function (v) { return v != null; })) {
       var f0 = model.forecast(o.r0), m0 = mean(o.r0);
       h += "<li><b>Rebuttal:</b> mean " + m2(m0) + " in the initial reviews, " + m2(o.mean) + " after the rebuttal. With the initial scores the forecast would be " + pct(f0.p) + ".</li>";
@@ -204,16 +208,17 @@
     if (ar) h += "<li><b>Area:</b> in 2024–2026, papers in " + esc(ar.area) + " had " + Math.exp(ar.effect).toFixed(2) + " times the odds of acceptance of papers with the same scores in other areas (90% interval " +
       Math.exp(ar.lo).toFixed(2) + "–" + Math.exp(ar.hi).toFixed(2) + "). The forecast does not use this.</li>";
     h += "</ul></div></div>";
-    h += '<div class="chart" id="spread" style="height:300px;margin-top:14px"></div>';
+    h += '<div class="chart" id="spread" style="height:300px;margin-top:14px"></div>' + eqRegression();
     box.innerHTML = h;
     box.querySelectorAll(".seg button").forEach(function (b) {
       b.addEventListener("click", function () {
-        state.edit[+b.dataset.i] = +b.dataset.l; state.example = false;
+        state.edit[+b.dataset.i] = +b.dataset.l;
         if (!state.paper) history.replaceState(null, "", "#scores=" + state.edit.join(""));
         update();
       });
     });
     var x;
+    if ((x = $("clearSel"))) x.addEventListener("click", clearSel);
     if ((x = $("addRev"))) x.addEventListener("click", function () { if (state.edit.length < 6) state.edit.push(2); update(); });
     if ((x = $("delRev"))) x.addEventListener("click", function () { state.edit.pop(); update(); });
     if ((x = $("reset"))) x.addEventListener("click", function () { state.edit = state.paper.r.slice(); update(); });
@@ -272,13 +277,15 @@
       return { value: [g.mean, f.p, g.n], key: g.key, lo: f.lo, hi: f.hi, exp: g.n * f.p };
     });
     var maxN = Math.max.apply(null, heroGroups.map(function (g) { return g.value[2]; }));
-    var cur = model.forecast(state.edit), o = state.paper;
+    var cur = state.edit ? model.forecast(state.edit) : null, o = state.paper;
     var f0 = o && o.r0.some(function (v) { return v != null; }) ? model.forecast(o.r0) : null;
-    var name = o ? (state.edit.some(function (v, i) { return v !== o.r[i]; }) ? "Changed scores" : "This paper") : (state.example ? "Example" : "Your scores");
+    var name = o ? (state.edit.some(function (v, i) { return v !== o.r[i]; }) ? "Changed scores" : "This paper") : "Your scores";
     var series = [
       { name: "Score combinations", type: "scatter", data: heroGroups, symbolSize: function (v) { return 6 + 50 * Math.sqrt(v[2] / maxN); },
         itemStyle: { color: C("--blue"), opacity: 0.42, borderColor: C("--page"), borderWidth: 1 },
-        emphasis: { itemStyle: { opacity: 0.9, borderColor: C("--ink"), borderWidth: 1.5 } }, z: 2 },
+        emphasis: { itemStyle: { opacity: 0.9, borderColor: C("--ink"), borderWidth: 1.5 } }, z: 2 }
+    ];
+    if (cur) series.push(
       { name: "80% interval", type: "custom", silent: true, z: 3, data: [[cur.f.mean, cur.lo, cur.hi]],
         renderItem: function (params, api) {
           var a = api.coord([api.value(0), api.value(1)]), b = api.coord([api.value(0), api.value(2)]), st = { stroke: C("--ink"), lineWidth: 2 };
@@ -290,9 +297,8 @@
       { name: "Selected", type: "scatter", data: [{ value: [cur.f.mean, cur.p], name: name }], symbolSize: 14, z: 5,
         itemStyle: { color: C("--ink"), borderColor: C("--page"), borderWidth: 2 },
         label: { show: true, position: "right", distance: 10, formatter: function (p) { return p.name + ": " + pct(p.value[1]); },
-          color: C("--ink"), fontSize: 13, fontWeight: 650, backgroundColor: C("--page"), padding: [2, 4], borderRadius: 4 } }
-    ];
-    if (f0 && Math.abs(f0.f.mean - o.mean) > 1e-6) {
+          color: C("--ink"), fontSize: 13, fontWeight: 650, backgroundColor: C("--page"), padding: [2, 4], borderRadius: 4 } });
+    if (cur && f0 && Math.abs(f0.f.mean - o.mean) > 1e-6) {
       var now = model.forecast(o.r);
       series.push({ name: "Initial reviews", type: "scatter", data: [{ value: [f0.f.mean, f0.p], name: "Initial reviews" }], symbolSize: 12, z: 4,
         itemStyle: { color: C("--page"), borderColor: C("--orange"), borderWidth: 2.5 },
@@ -326,7 +332,7 @@
       if (p.seriesName !== "Score combinations") return;
       var r = String(p.data.key).split("").map(Number);
       if (state.paper && r.length === state.paper.r.length) { state.edit = r; update(); }
-      else setManual(r, false);
+      else setManual(r);
     });
     ch.on("brushSelected", function (e) {
       var sel = e.batch && e.batch[0] && e.batch[0].selected[0], idx = sel ? sel.dataIndex : [];
@@ -360,7 +366,7 @@
     if (o && o.r.length === 3 && o.r0.every(function (v) { return v != null; })) mine = m2(mean(o.r0)) + ">" + m2(o.mean);
     function nodes(m, side, depth) {
       return Array.from(m.keys()).sort(function (a, b) { return b - a; }).map(function (k) {
-        return { name: side + k, depth: depth, value: m.get(k), label: { position: depth === 0 ? "left" : "right", distance: 6, overflow: "none", width: 80, align: depth === 0 ? "right" : "left" }, itemStyle: { color: echarts.color.lerp((k - 1) / 3, [C("--gray-bar"), C("--blue")]), borderColor: C("--page") } };
+        return { name: side + k, depth: depth, value: m.get(k), label: { show: m.get(k) >= 300, position: depth === 0 ? "left" : "right", distance: 6, overflow: "none", width: 80, align: depth === 0 ? "right" : "left" }, itemStyle: { color: echarts.color.lerp((k - 1) / 3, [C("--gray-bar"), C("--blue")]), borderColor: C("--page") } };
       });
     }
     var leftTot = {}; left.forEach(function (v, k) { leftTot[k] = v; });
@@ -385,65 +391,48 @@
       top.a + " to " + top.b + " (" + fmt(top.value) + " papers). Initial reviews are from the Nov 7, 2026 snapshot; the rebuttal closed on Nov 19. Each review is matched to the same reviewer on both dates.";
   }
 
-  /* ------------------------------------------------------------------ math */
-  function renderMath() {
-    var f = model.forecast(state.edit);
-    if (!f) return;
-    var R = D.model.rate, N = D.model.n_reviewed, nAct = D.model.n_active, beta = D.model.beta;
-    var z = f.f.z, rk = f.f.ranks, names = ["mean", "min", "max"];
-    var who = state.paper ? "paper #" + state.paper.number : "the scores " + state.edit.join(", ");
-    var h = '<p class="small">Numbers below are for ' + who + ".</p>";
-    h += '<div class="math"><h3>1. Rank the scores among 2027 submissions</h3>';
-    h += "<p>All " + fmt(N) + " reviewed 2027 submissions are ranked three ways: by mean score, by lowest score and by highest score. Tied papers share the average rank. Each rank becomes a normal score:</p>";
-    h += '<div class="eq">' + tex("z_k = \\Phi^{-1}\\!\\left(\\frac{\\operatorname{rank}_k - \\tfrac12}{N}\\right),\\quad k \\in \\{\\text{mean},\\text{min},\\text{max}\\},\\quad N = " + texNum(fmt(N))) + "</div>";
-    h += '<div class="eq">' + tex(names.map(function (k, i) {
-      return "z_{\\text{" + k + "}} = \\Phi^{-1}\\!\\left(\\tfrac{" + texNum(fmt(rk[i].mid)) + "}{" + texNum(fmt(rk[i].n)) + "}\\right) = " + z[i].toFixed(2);
-    }).join(",\\quad ")) + "</div>";
-    h += '<p class="small">Using ranks makes years with different rating scales comparable. ICLR used 1–10 until 2021, {1, 3, 5, 6, 8, 10} in 2022–2025, {0, 2, 4, 6, 8, 10} in 2026 and 1–4 in 2027.</p></div>';
-
-    h += '<div class="math"><h3>2. Fit one logistic regression per past year</h3>';
-    h += "<p>For each year y from 2018 to 2026, a logistic regression predicts accept or reject from the same three normal scores. Before fitting, past reviews are moved to the 2027 scale (each review keeps its rank among that year's reviews and takes the 2027 score at the same rank), and each paper keeps three reviews chosen at random, as in 2027.</p>";
-    h += '<div class="eq">' + tex("\\tilde s = F_{2027}^{-1}\\big(\\hat F_y(s)\\big),\\qquad P_y(\\text{accept}) = \\sigma\\!\\big(a_y + \\beta\\,(w_{y,1} z_{\\text{mean}} + w_{y,2} z_{\\text{min}} + w_{y,3} z_{\\text{max}})\\big),\\qquad \\sigma(x) = \\tfrac{1}{1+e^{-x}}") + "</div>";
-    h += "<p>β = " + beta + " shrinks all weights so the forecasts are not overconfident. It was chosen by log-loss on 2020–2026, with each year scored by a value chosen without it. The intercepts a<sub>y</sub> come from step 4.</p></div>";
-
-    h += '<div class="math"><h3>3. Forecast how many papers ICLR 2027 will accept</h3>';
-    h += "<p>Let r<sub>t</sub> be the share of reviewed submissions (submissions minus desk rejections) accepted in year t. The log rate for 2018–2026 is fit with a straight line in the year. With the standard noninformative prior, the forecast for 2027 is a Student-t distribution whose spread includes the uncertainty in the slope:</p>";
-    h += '<div class="eq">' + tex("\\log r_t = \\alpha + \\gamma\\,(t - \\bar t) + \\varepsilon_t,\\quad \\varepsilon_t \\sim \\mathcal{N}(0, \\sigma^2),\\qquad \\hat\\gamma = " + R.gamma.toFixed(4) + "\\ \\text{per year},\\quad s = " + R.s.toFixed(3) + ",\\quad \\bar t = " + R.tbar) + "</div>";
-    h += '<div class="eq">' + tex("\\log r_{2027} \\sim t_{" + R.df + "}\\!\\left(\\hat\\alpha + \\hat\\gamma\\,(2027 - \\bar t),\\ \\ s\\sqrt{1 + \\tfrac{1}{" + R.n + "} + \\tfrac{(2027 - \\bar t)^2}{\\sum_t (t - \\bar t)^2}}\\right) = t_{" + R.df + "}\\!\\left(\\log " + R.median.toFixed(3) + ",\\ " + R.scale.toFixed(3) + "\\right)") + "</div>";
-    h += "<p>The fitted trend is " + (100 * (Math.exp(R.gamma) - 1)).toFixed(1) + "% a year in relative terms.</p>";
-    h += "<p>Median " + pct(R.median, 1) + ", 80% interval " + pct(R.q10, 1) + "–" + pct(R.q90, 1) + ": about " + fmt(R.median * N) + " accepted papers (" + fmt(R.q10 * N) + "–" + fmt(R.q90 * N) +
-      "). The distribution is represented by nine equally likely rates r<sub>1</sub>, …, r<sub>9</sub>. One-year-ahead errors on 2019–2026 for this and four simpler forecasts are below. The trend has the larger error, mostly from 2022: a line fit on 2018–2021 pointed to 25%, and ICLR accepted 32%. Its wider interval reflects that.</p>";
-    h += '<table class="yrs num"><tr><th>Forecast of next year\'s rate</th><th>RMS error of log rate</th></tr>' + R.candidates.map(function (c) { return "<tr><td>" + esc(c.name) + "</td><td>" + c.rmse.toFixed(3) + "</td></tr>"; }).join("") + "</table>";
-    h += '<div class="chart" id="rateChart" style="height:300px;margin-top:12px"></div></div>';
-
-    h += '<div class="math"><h3>4. Set each intercept from the number of acceptances</h3>';
-    h += "<p>For each year's regression and each rate r<sub>j</sub>, the intercept is chosen so that the " + fmt(nAct) + " active papers are expected to produce r<sub>j</sub>N acceptances:</p>";
-    h += '<div class="eq">' + tex("\\sum_{i\\,\\in\\,\\text{active}} \\sigma\\!\\big(a_y(r_j) + \\beta\\,\\mathbf{w}_y^{\\top}\\mathbf{z}_i\\big) = r_j N") + "</div>";
-    h += '<p class="small">Papers that will still withdraw are counted as active. Most have low scores and add little to the sum.</p></div>';
-
-    h += '<div class="math"><h3>5. Average</h3>';
-    h += '<div class="eq">' + tex("P(\\text{accept}) = \\frac{1}{81}\\sum_{y=2018}^{2026}\\ \\sum_{j=1}^{9} \\sigma\\!\\big(a_y(r_j) + \\beta\\,\\mathbf{w}_y^{\\top}\\mathbf{z}\\big) = " + f.p.toFixed(3)) + "</div>";
-    h += "<p>The 80% interval (" + pct(f.lo) + "–" + pct(f.hi) + ") is the 10th to 90th percentile of the 81 terms. By year:</p>";
-    h += '<table class="yrs num"><tr><th>Regression fit on</th><th>β w<sub>y</sub>·z</th><th>a<sub>y</sub> at median r</th><th>P<sub>y</sub>, averaged over r</th></tr>' +
-      f.per.map(function (d) { return "<tr><td>ICLR " + d.year + "</td><td>" + d.lin.toFixed(2) + "</td><td>" + d.aMid.toFixed(2) + "</td><td>" + pct(d.p, 1) + "</td></tr>"; }).join("") + "</table></div>";
-    var T = D.model.tiers;
-    if (T) {
-      var po = model.tier(state.edit, "oral"), ps = model.tier(state.edit, "spotlight_or_oral");
-      var bo = T.oral.backtest, bs = T.spotlight_or_oral.backtest;
-      var rng = function (a, k) { var v = a.map(function (x) { return x[k]; }); return Math.min.apply(null, v).toFixed(2) + "–" + Math.max.apply(null, v).toFixed(2); };
-      h += '<div class="math"><h3>6. Oral and spotlight</h3>';
-      h += "<p>Among accepted papers, a second logistic regression per year predicts an oral (2018–2026) or a spotlight-or-oral (2020–2025, the years ICLR had both). The share of accepted papers in each tier is forecast with the same linear trend as the acceptance rate, and the intercepts b<sub>y</sub> are set from it:</p>";
-      h += '<div class="eq">' + tex("P(\\text{oral}) = P(\\text{accept}) \\cdot \\frac{1}{|Y|\\,9}\\sum_{y}\\sum_{k=1}^{9} \\sigma\\!\\big(b_y(q_k) + \\mathbf{v}_y^{\\top}\\mathbf{z}\\big),\\qquad \\sum_i P_i(\\text{accept})\\,\\sigma\\!\\big(b_y(q_k) + \\mathbf{v}_y^{\\top}\\mathbf{z}_i\\big) = q_k \\sum_i P_i(\\text{accept})") + "</div>";
-      h += "<p>Forecast share of accepted papers: orals " + pct(T.oral.share_median, 1) + " (80% interval " + pct(T.oral.share_q10, 1) + "–" + pct(T.oral.share_q90, 1) + "), spotlight or oral " + pct(T.spotlight_or_oral.share_median, 1) +
-        ". For these scores: " + pct(f.p * po, 1) + " oral, " + pct(f.p * ps, 1) + " spotlight or oral. Backtest AUC among accepted papers: " + rng(bo, "auc") + " for orals (" + bo[0].year + "–" + bo[bo.length - 1].year + "), " + rng(bs, "auc") + " for spotlight or oral. Tiers are harder to predict from scores than acceptance.</p></div>";
-    }
-    $("mathBody").innerHTML = h;
-    drawRate();
+  /* ------------------------------------------------------------------ equations shown under results */
+  function eqs(list, note) {
+    return '<div class="eqs">' + list.map(tex).join("") + (note ? "<p>" + note + "</p>" : "") + "</div>";
+  }
+  function eqForecast(f) {
+    return eqs(["P(\\text{accept}) = \\frac{1}{81}\\sum_{y=2018}^{2026}\\sum_{j=1}^{9} \\sigma\\!\\big(a_y(r_j) + \\beta\\,\\mathbf{w}_y^{\\top}\\mathbf{z}\\big) = " + f.p.toFixed(3) + ",\\qquad \\sigma(x) = \\tfrac{1}{1+e^{-x}}"],
+      "y: the year each logistic regression was fit on (chart below). r<sub>j</sub>: nine equally likely acceptance rates (rate chart further down). β = " + D.model.beta + ". The 80% interval is the 10th to 90th percentile of the 81 terms.");
+  }
+  function eqRank(f) {
+    var nm = ["mean", "min", "max"];
+    return eqs([nm.map(function (k, i) {
+      return "z_{\\text{" + k + "}} = \\Phi^{-1}\\!\\big(\\tfrac{" + texNum(fmt(f.f.ranks[i].mid)) + "}{" + texNum(fmt(f.f.ranks[i].n)) + "}\\big) = " + f.f.z[i].toFixed(2);
+    }).join(",\\quad ")], "Each z is the rank of the paper's mean, lowest or highest score among " + fmt(D.model.n_reviewed) + " reviewed 2027 submissions (ties share the average rank), minus ½, over N, through the inverse normal CDF Φ<sup>−1</sup>.");
+  }
+  function eqTier(f, po) {
+    return eqs(["P(\\text{oral}) = P(\\text{accept})\\,P(\\text{oral}\\mid\\text{accept}) = " + f.p.toFixed(3) + "\\times" + po.toFixed(3) + " = " + (f.p * po).toFixed(3),
+      "P(\\text{oral}\\mid\\text{accept}) = \\tfrac{1}{9|Y|}\\textstyle\\sum_{y}\\sum_{k}\\sigma\\big(b_y(q_k) + \\mathbf{v}_y^{\\top}\\mathbf{z}\\big)"],
+      "v<sub>y</sub>: a logistic regression among accepted papers of year y. q<sub>k</sub>: nine equally likely oral shares from a linear trend on 2018–2026 (median " + pct(D.model.tiers.oral.share_median, 1) + " of accepted papers). b<sub>y</sub> is set so the expected number of orals matches q<sub>k</sub>.");
+  }
+  function eqRegression() {
+    return eqs(["P_y(\\text{accept}) = \\sigma\\!\\big(a_y + \\beta\\,(w_{y,1} z_{\\text{mean}} + w_{y,2} z_{\\text{min}} + w_{y,3} z_{\\text{max}})\\big),\\qquad \\tilde s = F_{2027}^{-1}\\big(\\hat F_y(s)\\big)"],
+      "Before fitting, each past review s is moved to the 2027 scale: it keeps its rank among that year's reviews (F̂<sub>y</sub>) and takes the 2027 score at the same rank. Each paper keeps three reviews chosen at random.");
+  }
+  function renderGeneralEqs() {
+    var R = D.model.rate, N = D.model.n_reviewed;
+    $("heroEq").innerHTML = eqs(["\\sum_{i\\,\\in\\,\\text{active}} \\sigma\\!\\big(a_y(r_j) + \\beta\\,\\mathbf{w}_y^{\\top}\\mathbf{z}_i\\big) = r_j\\,N,\\qquad N = " + texNum(fmt(N))],
+      "Each circle's height is the forecast for its scores. The intercepts a<sub>y</sub>(r<sub>j</sub>) are set so the " + fmt(D.model.n_active) + " active papers are expected to produce r<sub>j</sub>N acceptances.");
+    $("rateEq").innerHTML = eqs([
+      "\\log r_t = \\alpha + \\gamma\\,(t - \\bar t) + \\varepsilon_t,\\quad \\varepsilon_t \\sim \\mathcal{N}(0,\\sigma^2),\\qquad \\hat\\gamma = " + R.gamma.toFixed(4) + ",\\ s = " + R.s.toFixed(3) + ",\\ \\bar t = " + R.tbar,
+      "\\log r_{2027} \\sim t_{" + R.df + "}\\!\\left(\\hat\\alpha + \\hat\\gamma\\,(2027 - \\bar t),\\ s\\sqrt{1 + \\tfrac{1}{" + R.n + "} + \\tfrac{(2027 - \\bar t)^2}{\\sum_t (t-\\bar t)^2}}\\right) = t_{" + R.df + "}(\\log " + R.median.toFixed(3) + ",\\ " + R.scale.toFixed(3) + ")"],
+      "r<sub>t</sub>: share of reviewed submissions (submissions minus desk rejections) accepted in year t. Least-squares fit with the standard noninformative prior; the t distribution includes the uncertainty in the slope.") +
+      '<details class="more"><summary>Error of this and simpler forecasts on 2019–2026</summary><table class="yrs num"><tr><th>Forecast of next year\'s rate</th><th>RMS error of log rate</th></tr>' +
+      R.candidates.map(function (c) { return "<tr><td>" + esc(c.name) + "</td><td>" + c.rmse.toFixed(3) + "</td></tr>"; }).join("") +
+      "</table><p>The trend's larger error comes mostly from 2022: a line fit on 2018–2021 pointed to 25%, and ICLR accepted 32%.</p></details>";
+    $("curvesEq").innerHTML = eqs(["x_i = \\frac{\\#\\{k : \\bar s_k > \\bar s_i\\} + \\tfrac12\\,\\#\\{k \\ne i : \\bar s_k = \\bar s_i\\}}{N}"],
+      "x<sub>i</sub>: share of that year's reviewed papers with a higher mean score s̄ than paper i (ties count half). Each line is the share accepted in 5-point bins of x.");
+    $("calibEq").innerHTML = eqs(["\\text{Brier} = \\frac{1}{n}\\sum_{i=1}^{n} (p_i - y_i)^2"],
+      "p<sub>i</sub>: forecast; y<sub>i</sub> = 1 if accepted. Each year was forecast with regressions and an acceptance-rate trend fit on earlier years only. β = " + D.model.beta + " was chosen by log-loss, leaving each scored year out.");
   }
 
   function drawRate() {
     var R = D.model.rate;
-    if (charts.rateChart) { charts.rateChart.dispose(); delete charts.rateChart; }
     var ch = chart("rateChart");
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Share of reviewed submissions accepted", "Dots: actual. Dashed: fitted trend. Shaded: 80% prediction band for a new year. 2027: the nine rates used (orange)."),
@@ -549,8 +538,12 @@
   /* ------------------------------------------------------------------ text */
   function renderText() {
     var s = D.meta.summary.find(function (x) { return x.year === D.meta.current; }), R = D.model.rate, N = D.model.n_reviewed;
-    $("lede").textContent = fmt(s.active) + " of the " + fmt(s.N) + " ICLR 2027 submissions are still under review. Based on 2018–2026, ICLR should accept about " + fmt(R.median * N) +
-      " of them (80% interval " + fmt(R.q10 * N) + "–" + fmt(R.q90 * N) + "). Look up a paper to see its chance of acceptance, how its scores changed in the rebuttal, and how the number is computed.";
+    var y27 = D.rebuttal.years[String(D.meta.current)];
+    var stats = [["Submissions", fmt(s.N), fmt(s.withdrawn + s.desk) + " withdrawn or desk-rejected"], ["Still under review", fmt(s.active), "as of " + D.meta.generated.slice(0, 10)],
+      ["Expected acceptances", fmt(R.median * N), "80% interval " + fmt(R.q10 * N) + "–" + fmt(R.q90 * N)], ["Reviews raised in the rebuttal", pct(y27.up), pct(y27.papers_up) + " of papers rose"]];
+    $("stats").innerHTML = stats.map(function (x) { return '<div class="stat"><div class="k">' + x[0] + '</div><div class="v num">' + x[1] + '</div><div class="d">' + x[2] + "</div></div>"; }).join("");
+    $("rateCap").textContent = "ICLR accepted " + pct(Math.min.apply(null, R.rates), 0) + "–" + pct(Math.max.apply(null, R.rates), 0) + " of reviewed submissions in 2018–2026. The trend line falls " + Math.abs(100 * (Math.exp(R.gamma) - 1)).toFixed(1) +
+      "% a year in relative terms, which puts 2027 at " + pct(R.median, 1) + " (80% interval " + pct(R.q10, 1) + "–" + pct(R.q90, 1) + "), or " + fmt(R.median * N) + " of the " + fmt(N) + " reviewed submissions.";
     var aucs = D.history.backtest.years.map(function (r) { return r.auc; });
     $("limitsText").textContent = "The forecast uses only numeric scores. Area chairs also read the reviews and the discussion, which is why papers with identical scores get different decisions; in the backtests, scores alone separated accepted from rejected papers with an AUC of " +
       Math.min.apply(null, aucs).toFixed(2) + "–" + Math.max.apply(null, aucs).toFixed(2) + ". Reviewers can still change scores before decisions. ICLR 2026 is included even though its rebuttal increases were reversed, which makes it the least predictable year.";
@@ -561,8 +554,8 @@
   function redrawAll() {
     Object.keys(charts).forEach(function (k) { charts[k].dispose(); delete charts[k]; });
     if (!model) return;
-    drawCalib(); drawCurves();
-    if (P) update(); else renderMath();
+    drawCalib(); drawCurves(); drawRate();
+    if (P) update();
   }
   (function () {
     var t = "light";
@@ -583,14 +576,14 @@
   Promise.all(["meta", "model", "history", "rebuttal", "areas"].map(load)).then(function (res) {
     D.meta = res[0]; D.model = res[1]; D.history = res[2]; D.rebuttal = res[3]; D.areas = res[4];
     model = new PF.Model(D.model);
-    renderText(); drawCalib(); drawCurves(); renderMath();
+    renderText(); renderGeneralEqs(); drawCalib(); drawCurves(); drawRate();
     return load("papers");
   }).then(function (raw) {
     P = prepPapers(raw);
     $("loadstate").textContent = fmt(P.rows.length) + " papers loaded.";
     var h = decodeURIComponent(location.hash.slice(1));
     if (/^\d+$/.test(h) && P.byNum.get(h)) pick(P.byNum.get(h));
-    else if (/^scores=[1-4]{1,6}$/.test(h)) setManual(h.slice(7).split("").map(Number), false);
+    else if (/^scores=[1-4]{1,6}$/.test(h)) setManual(h.slice(7).split("").map(Number));
     else update();
   }).catch(function (e) {
     console.error(e);

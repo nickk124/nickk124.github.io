@@ -79,6 +79,18 @@ table.yrs { border-collapse: collapse; font-size: 14px; margin-top: 8px; }
 table.yrs th, table.yrs td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: right; }
 table.yrs th:first-child, table.yrs td:first-child { text-align: left; }
 table.yrs th { color: var(--ink-3); font-weight: 600; }
+.eqs { font-size: 13px; color: var(--ink-2); margin-top: 6px; overflow-x: auto; overflow-y: hidden; }
+.eqs .katex-display { margin: 2px 0; text-align: left; }
+.eqs .katex-display > .katex { text-align: left; font-size: 1.02em; }
+.eqs p { margin: 2px 0 4px; font-size: 13px; color: var(--ink-3); }
+details.more { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+details.more summary { cursor: pointer; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat .k { font-size: 13px; color: var(--ink-3); }
+.stat .v { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+.stat .d { font-size: 12px; color: var(--ink-3); }
 .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
 @media (max-width: 760px) { .twocol { grid-template-columns: 1fr; } }
 footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
@@ -89,54 +101,60 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
 <header>
   <div>
     <h1>ICLR 2027 acceptance forecast</h1>
-    <p class="lede" id="lede">Chance of acceptance for each ICLR 2027 paper still under review, estimated from ICLR's 2017–2026 reviews and decisions.</p>
+    <p class="lede">Chance of acceptance for any ICLR 2027 paper, from ICLR's 2017–2026 reviews and decisions.</p>
   </div>
   <button class="theme" id="theme" aria-pressed="false">Dark mode</button>
 </header>
+<div class="stats" id="stats"></div>
 
-<section id="paper" style="padding-top:8px">
+<section id="paper" style="padding-top:18px">
   <div class="search">
     <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Paper number, title words, or OpenReview id" aria-label="Find a paper" aria-controls="suggest">
     <div class="suggest" id="suggest" role="listbox" hidden></div>
   </div>
   <div class="actions small">
     <span id="loadstate">Loading papers…</span>
-    <span>·</span><button class="link" id="manual">Enter scores instead</button>
-    <span>·</span><button class="link" id="random">Random paper</button>
+    <span>·</span><button class="link" id="manual">or enter scores</button>
   </div>
-  <div class="result" id="result"></div>
-  <div class="panel" id="heroPanel">
-    <p class="small" style="margin:0 0 6px">Click a circle to load those scores. Scroll to zoom and drag to pan. The selection tool at the top right adds up the papers in a box.</p>
-    <div class="chart" id="hero" style="height:460px"></div>
+  <div class="result" id="result" hidden></div>
+</section>
+
+<section id="combos">
+  <div class="panel">
+    <div class="chart" id="hero" style="height:470px"></div>
     <p class="cap" id="heroCap"></p>
+    <div id="heroEq"></div>
   </div>
 </section>
 
 <section id="rebuttal">
-  <h2>How scores changed in the rebuttal</h2>
   <div class="panel">
     <div class="chart" id="flow" style="height:540px"></div>
     <p class="cap" id="flowCap"></p>
   </div>
 </section>
 
-<section id="math">
-  <h2>How the number is computed</h2>
-  <div id="mathBody"></div>
-</section>
-
-<section id="accuracy">
-  <h2>Accuracy on past years</h2>
-  <div class="twocol">
-    <div class="chart" id="calib" style="height:340px"></div>
-    <div><p id="calibText"></p><table class="yrs num" id="calibTable"></table></div>
+<section id="rate">
+  <div class="panel">
+    <div class="chart" id="rateChart" style="height:320px"></div>
+    <p class="cap" id="rateCap"></p>
+    <div id="rateEq"></div>
   </div>
 </section>
 
 <section id="history">
-  <h2>Acceptance by rank, ICLR 2017–2026</h2>
-  <div class="chart" id="curves" style="height:380px"></div>
-  <p class="cap" id="curvesCap"></p>
+  <div class="panel">
+    <div class="chart" id="curves" style="height:400px"></div>
+    <p class="cap" id="curvesCap"></p>
+    <div id="curvesEq"></div>
+  </div>
+</section>
+
+<section id="accuracy">
+  <div class="panel twocol">
+    <div class="chart" id="calib" style="height:340px"></div>
+    <div><p id="calibText"></p><table class="yrs num" id="calibTable"></table><div id="calibEq"></div></div>
+  </div>
 </section>
 
 <section id="limits">
