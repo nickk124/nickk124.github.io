@@ -1,787 +1,582 @@
-/* Paper Forecast: page logic and charts. */
+/* ICLR 2027 acceptance forecast: page logic and interactive charts (ECharts + KaTeX). */
 (function () {
   "use strict";
 
-  var D = {};                 // loaded data
-  var model = null;           // PF.Model
-  var P = null;               // decoded 2027 papers
-  var state = { rate: 0.28, paper: null, edit: null, manual: false };
-  var charts = {};            // id -> render()
+  var D = {}, model = null, P = null;
+  var state = { paper: null, edit: [3, 3, 2], example: true };
+  var charts = {};
   var $ = function (id) { return document.getElementById(id); };
-  var fmtInt = d3.format(",");
   var LEVEL = { 1: "strong reject", 2: "weak reject", 3: "weak accept", 4: "strong accept" };
+  var FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
-  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-  function pct(p, digits) {
+  /* ------------------------------------------------------------------ helpers */
+  function C(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function pct(p, d) {
     if (p == null || isNaN(p)) return "–";
     if (p < 0.005) return "<1%";
     if (p > 0.995) return ">99%";
-    return (100 * p).toFixed(digits || 0) + "%";
+    return (100 * p).toFixed(d || 0) + "%";
   }
-  function pts(d) { var v = Math.round(100 * d); return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v) + " pts"; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function mean(a) { var r = a.filter(function (x) { return x != null; }); return r.length ? r.reduce(function (s, x) { return s + x; }, 0) / r.length : NaN; }
-  function fmtMean(m) { return isNaN(m) ? "–" : (Math.round(m * 100) / 100).toFixed(2); }
+  function m2(x) { return (Math.round(x * 100) / 100).toFixed(2); }
+  function combo(r) { return r.filter(function (x) { return x != null; }).slice().sort(function (a, b) { return b - a; }); }
+  function comboKey(r) { return combo(r).join(""); }
+  function comboLabel(k) { return String(k).split("").join(", "); }
   function load(name) {
     return fetch("data/" + name + ".json", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error(name + ": HTTP " + r.status);
       return r.json();
     });
   }
+  function tex(s) { return katex.renderToString(s, { displayMode: true, throwOnError: false }); }
+  function texNum(s) { return String(s).replace(/,/g, "{,}"); }
+  function pctAxis(v) { return Math.round(v * 100) + "%"; }
 
-  /* ------------------------------------------------------------------ tooltip */
-  var tipEl = $("tip");
-  function showTip(html, ev) {
-    tipEl.innerHTML = html;
-    tipEl.style.opacity = 1;
-    var x = ev.clientX + 14, y = ev.clientY + 14;
-    var r = tipEl.getBoundingClientRect();
-    if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - 14;
-    if (y + r.height > window.innerHeight - 8) y = ev.clientY - r.height - 14;
-    tipEl.style.left = Math.max(8, x) + "px";
-    tipEl.style.top = Math.max(8, y) + "px";
+  /* ------------------------------------------------------------------ chart styling */
+  function chart(id) {
+    if (!charts[id]) charts[id] = echarts.init($(id), null, { renderer: "canvas" });
+    return charts[id];
   }
-  function hideTip() { tipEl.style.opacity = 0; }
-
-  /* ------------------------------------------------------------------ chart scaffolding */
-  function frame(id, height, m) {
-    var el = $(id);
-    el.innerHTML = "";
-    var W = Math.max(280, el.clientWidth);
-    m = Object.assign({ t: 12, r: 16, b: 34, l: 44 }, m || {});
-    var svg = d3.select(el).append("svg").attr("width", W).attr("height", height).attr("viewBox", "0 0 " + W + " " + height);
-    var g = svg.append("g").attr("transform", "translate(" + m.l + "," + m.t + ")");
-    return { el: el, svg: svg, g: g, w: W - m.l - m.r, h: height - m.t - m.b, W: W, m: m };
+  function axis(name, extra) {
+    return Object.assign({
+      name: name, nameLocation: "middle", nameGap: 34,
+      nameTextStyle: { color: C("--ink-2"), fontSize: 13, fontFamily: FONT },
+      axisLine: { lineStyle: { color: C("--line-2") } }, axisTick: { lineStyle: { color: C("--line-2") } },
+      axisLabel: { color: C("--ink-3"), fontSize: 12, fontFamily: FONT },
+      splitLine: { lineStyle: { color: C("--line") } }
+    }, extra || {});
   }
-  function yGrid(f, y, ticks, fmt) {
-    var ax = f.g.append("g").attr("class", "grid");
-    y.ticks(ticks).forEach(function (t) {
-      ax.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y(t)).attr("y2", y(t));
-      f.g.append("text").attr("x", -8).attr("y", y(t)).attr("dy", "0.32em").attr("text-anchor", "end").attr("class", "num").text(fmt ? fmt(t) : t);
-    });
+  function lab(formatter) { return { color: C("--ink-3"), fontSize: 12, fontFamily: FONT, formatter: formatter }; }
+  function tip(extra) {
+    return Object.assign({
+      backgroundColor: C("--page"), borderColor: C("--line-2"), borderWidth: 1, padding: [8, 10],
+      textStyle: { color: C("--ink"), fontSize: 13, fontFamily: FONT },
+      extraCssText: "box-shadow:0 6px 20px rgba(0,0,0,.14);border-radius:8px;max-width:320px;white-space:normal;"
+    }, extra || {});
   }
-  function xAxis(f, x, ticks, fmt, label) {
-    var g = f.g.append("g").attr("class", "axis").attr("transform", "translate(0," + f.h + ")");
-    g.append("line").attr("x1", 0).attr("x2", f.w).attr("stroke", css("--axis"));
-    (Array.isArray(ticks) ? ticks : x.ticks(ticks)).forEach(function (t) {
-      g.append("text").attr("x", x(t)).attr("y", 18).attr("text-anchor", "middle").attr("class", "num").text(fmt ? fmt(t) : t);
-    });
-    if (label) g.append("text").attr("x", f.w).attr("y", 32).attr("text-anchor", "end").text(label);
+  function tools(features) {
+    return { right: 4, top: 0, itemSize: 16, itemGap: 10, iconStyle: { borderColor: C("--ink-3") },
+      emphasis: { iconStyle: { borderColor: C("--blue") } }, feature: features };
   }
-  function key(id, items) {
-    $(id).innerHTML = items.map(function (it) {
-      var style = it.line ? "background:" + it.color : "background:" + it.color;
-      return '<span><i class="' + (it.line ? "line" : "") + '" style="' + style + (it.dash ? ";background:repeating-linear-gradient(90deg," + it.color + " 0 4px,transparent 4px 7px)" : "") + '"></i>' + esc(it.label) + "</span>";
-    }).join("");
+  function title(text, sub) {
+    return { text: text, subtext: sub || "", left: 0, top: 0, itemGap: 4, right: 120,
+      textStyle: { color: C("--ink"), fontSize: 15, fontWeight: 650, fontFamily: FONT, width: 640, overflow: "break" },
+      subtextStyle: { color: C("--ink-3"), fontSize: 13, fontFamily: FONT, width: 640, overflow: "break" } };
   }
-  // Bar with a 4px rounded data-end and a square baseline (vertical bars).
-  function colPath(x, y, w, h, r) {
-    if (h <= 0) return "";
-    r = Math.min(r, w / 2, h);
-    return "M" + x + "," + (y + h) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h) + "Z";
-  }
-  // Horizontal bar with rounded right end.
-  function barPath(x, y, w, h, r) {
-    if (w <= 0) return "";
-    r = Math.min(r, h / 2, w);
-    return "M" + x + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h - r) + "Q" + (x + w) + "," + (y + h) + " " + (x + w - r) + "," + (y + h) + "H" + x + "Z";
-  }
+  function baseOpt() { return { textStyle: { fontFamily: FONT }, animationDuration: 500, animationDurationUpdate: 450 }; }
 
   /* ------------------------------------------------------------------ papers */
   function decode(s) { return s.split("").map(function (c) { return c === "-" ? null : +c; }); }
   function prepPapers(raw) {
-    var cols = raw.columns, idx = {};
-    cols.forEach(function (c, i) { idx[c] = i; });
+    var idx = {};
+    raw.columns.forEach(function (c, i) { idx[c] = i; });
     var rows = raw.rows.map(function (r) {
-      var o = {
-        forum: r[idx.forum], number: r[idx.number], title: r[idx.title], area: raw.areas[r[idx.area]] || "",
+      var o = { forum: r[idx.forum], number: r[idx.number], title: r[idx.title], area: raw.areas[r[idx.area]] || "",
         r: decode(r[idx.r]), r0: decode(r[idx.r0]), conf: decode(r[idx.conf]), snd: decode(r[idx.snd]),
-        pres: decode(r[idx.pres]), inf: decode(r[idx.inf])
-      };
-      o.mean = mean(o.r);
-      o.lt = o.title.toLowerCase();
+        pres: decode(r[idx.pres]), inf: decode(r[idx.inf]) };
+      o.mean = mean(o.r); o.lt = o.title.toLowerCase();
       return o;
     });
-    var means = rows.map(function (o) { return o.mean; }).filter(function (m) { return !isNaN(m); }).sort(d3.ascending);
-    var byNum = new Map(rows.map(function (o) { return [String(o.number), o]; }));
-    var byForum = new Map(rows.map(function (o) { return [o.forum, o]; }));
-    // group papers by (mean, min, max) so the field chart needs one forecast per group
+    var means = rows.map(function (o) { return o.mean; }).filter(function (m) { return !isNaN(m); }).sort(function (a, b) { return a - b; });
     var groups = new Map();
     rows.forEach(function (o) {
-      var rr = o.r.filter(function (x) { return x != null; });
-      if (!rr.length) return;
-      var k = o.mean.toFixed(4) + "|" + Math.min.apply(null, rr) + "|" + Math.max.apply(null, rr);
-      var g = groups.get(k);
-      if (!g) groups.set(k, g = { r: rr, mean: o.mean, n: 0 });
+      if (isNaN(o.mean)) return;
+      var k = comboKey(o.r), g = groups.get(k);
+      if (!g) groups.set(k, g = { key: k, r: combo(o.r), mean: o.mean, n: 0 });
       g.n++;
     });
-    return { rows: rows, means: means, byNum: byNum, byForum: byForum, groups: Array.from(groups.values()) };
+    return { rows: rows, means: means, groups: Array.from(groups.values()),
+      byNum: new Map(rows.map(function (o) { return [String(o.number), o]; })),
+      byForum: new Map(rows.map(function (o) { return [o.forum, o]; })) };
   }
+  function bisect(a, x) { var lo = 0, hi = a.length; while (lo < hi) { var m = (lo + hi) >> 1; if (a[m] < x) lo = m + 1; else hi = m; } return lo; }
   function rankOf(m) {
-    var a = P.means, n = a.length;
-    var lo = d3.bisectLeft(a, m - 1e-9), hi = d3.bisectRight(a, m + 1e-9);
-    var higher = n - hi, eq = hi - lo;
-    return { n: n, best: higher + 1, worst: higher + Math.max(eq, 1), higher: higher, eq: eq };
+    var a = P.means, n = a.length, lo = bisect(a, m - 1e-9), hi = bisect(a, m + 1e-9);
+    return { n: n, best: n - hi + 1, worst: n - lo, eq: hi - lo };
   }
 
   /* ------------------------------------------------------------------ search */
-  var sugg = [], suggOn = -1;
+  var sugg = [], on = -1;
   function search(q) {
     q = q.trim();
     if (!P || !q) return [];
     var out = [];
     if (/^#?\d+$/.test(q)) {
-      var num = q.replace("#", "");
-      var exact = P.byNum.get(num);
-      if (exact) out.push(exact);
-      for (var i = 0; i < P.rows.length && out.length < 8; i++) {
-        var o = P.rows[i];
-        if (o !== exact && String(o.number).indexOf(num) === 0) out.push(o);
-      }
+      var num = q.replace("#", ""), ex = P.byNum.get(num);
+      if (ex) out.push(ex);
+      for (var i = 0; i < P.rows.length && out.length < 8; i++) if (P.rows[i] !== ex && String(P.rows[i].number).indexOf(num) === 0) out.push(P.rows[i]);
       return out;
     }
-    if (/^[A-Za-z0-9_-]{10}$/.test(q) && P.byForum.get(q)) return [P.byForum.get(q)];
-    var toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (P.byForum.get(q)) return [P.byForum.get(q)];
+    var t = q.toLowerCase().split(/\s+/).filter(Boolean);
     for (var j = 0; j < P.rows.length && out.length < 8; j++) {
-      var t = P.rows[j].lt, ok = true;
-      for (var k = 0; k < toks.length; k++) if (t.indexOf(toks[k]) < 0) { ok = false; break; }
+      var s = P.rows[j].lt, ok = true;
+      for (var k = 0; k < t.length; k++) if (s.indexOf(t[k]) < 0) { ok = false; break; }
       if (ok) out.push(P.rows[j]);
     }
     return out;
   }
   function renderSuggest() {
     var box = $("suggest");
-    if (!sugg.length) { box.hidden = true; box.innerHTML = ""; return; }
-    box.hidden = false;
+    box.hidden = !sugg.length;
     box.innerHTML = sugg.map(function (o, i) {
-      return '<button role="option" data-i="' + i + '" class="' + (i === suggOn ? "on" : "") + '"><span class="sn num">#' + o.number + '</span>' + esc(o.title) +
-        '<span class="ss num">' + o.r.filter(function (x) { return x != null; }).join(" ") + "</span></button>";
+      return '<button role="option" data-i="' + i + '" class="' + (i === on ? "on" : "") + '"><span class="sn num">#' + o.number + "</span>" + esc(o.title) +
+        '<span class="ss num">' + combo(o.r).join(" ") + "</span></button>";
     }).join("");
   }
   function bindSearch() {
     var q = $("q");
-    q.addEventListener("input", function () { sugg = search(q.value); suggOn = sugg.length ? 0 : -1; renderSuggest(); });
+    q.addEventListener("input", function () { sugg = search(q.value); on = sugg.length ? 0 : -1; renderSuggest(); });
     q.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown") { suggOn = Math.min(sugg.length - 1, suggOn + 1); renderSuggest(); e.preventDefault(); }
-      else if (e.key === "ArrowUp") { suggOn = Math.max(0, suggOn - 1); renderSuggest(); e.preventDefault(); }
-      else if (e.key === "Enter" && suggOn >= 0) { pick(sugg[suggOn]); e.preventDefault(); }
+      if (e.key === "ArrowDown") { on = Math.min(sugg.length - 1, on + 1); renderSuggest(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { on = Math.max(0, on - 1); renderSuggest(); e.preventDefault(); }
+      else if (e.key === "Enter" && on >= 0) { pick(sugg[on]); e.preventDefault(); }
       else if (e.key === "Escape") { sugg = []; renderSuggest(); }
     });
-    $("suggest").addEventListener("mousedown", function (e) {
-      var b = e.target.closest("button");
-      if (b) { pick(sugg[+b.dataset.i]); e.preventDefault(); }
-    });
+    $("suggest").addEventListener("mousedown", function (e) { var b = e.target.closest("button"); if (b) { pick(sugg[+b.dataset.i]); e.preventDefault(); } });
     q.addEventListener("blur", function () { setTimeout(function () { sugg = []; renderSuggest(); }, 150); });
-    $("manual").addEventListener("click", function () { startManual([2, 3, 3]); });
+    $("manual").addEventListener("click", function () { setManual([3, 3, 2], false); });
     $("random").addEventListener("click", function () {
       if (!P) return;
-      var cand = P.rows.filter(function (o) { return o.r0.some(function (v, i) { return v != null && v !== o.r[i]; }); });
-      pick(cand[Math.floor(Math.random() * cand.length)]);
+      var c = P.rows.filter(function (o) { return o.r0.some(function (v, i) { return v != null && v !== o.r[i]; }); });
+      pick(c[Math.floor(Math.random() * c.length)]);
     });
   }
   function pick(o) {
     if (!o) return;
-    state.paper = o; state.manual = false; state.edit = o.r.slice();
+    state.paper = o; state.edit = o.r.slice(); state.example = false;
     $("q").value = "#" + o.number + "  " + o.title;
     sugg = []; renderSuggest();
     history.replaceState(null, "", "#" + o.number);
-    renderPaper();
-    charts.fieldChart && charts.fieldChart();
+    update();
   }
-  function startManual(r) {
-    state.paper = null; state.manual = true; state.edit = r.slice();
-    history.replaceState(null, "", "#manual=" + r.join(""));
-    renderPaper();
-    charts.fieldChart && charts.fieldChart();
+  function setManual(r, example) {
+    state.paper = null; state.edit = r.slice(); state.example = !!example;
+    if (!example) history.replaceState(null, "", "#scores=" + r.join(""));
+    update();
   }
+  function update() { renderCard(); drawHero(); drawFlow(); renderMath(); }
 
-  /* ------------------------------------------------------------------ forecast card */
-  function verdict(p) {
-    if (p >= 0.85) return "Very likely in";
-    if (p >= 0.65) return "Likely in";
-    if (p >= 0.35) return "Toss-up";
-    if (p >= 0.15) return "Unlikely";
-    return "Long shot";
-  }
-  function renderPaper() {
+  /* ------------------------------------------------------------------ paper card */
+  function renderCard() {
+    var o = state.paper, r = state.edit, f = model.forecast(r);
     var box = $("result");
-    if (!state.edit) { box.innerHTML = ""; return; }
-    var o = state.paper, r = state.edit, rate = state.rate;
-    var f = model.forecast(r, rate);
-    if (!f) { box.innerHTML = '<div class="card">This paper has no scores yet.</div>'; return; }
-    var base = o ? model.forecast(o.r, rate) : null;
+    if (!f) { box.innerHTML = ""; return; }
+    var base = o ? model.forecast(o.r) : null;
     var edited = o && r.some(function (v, i) { return v !== o.r[i]; });
     var rk = rankOf(f.f.mean);
-    var html = '<div class="card"><div class="fc"><div>';
-    if (o) {
-      html += '<div class="title">' + esc(o.title) + '</div><div class="small">#' + o.number + " · " + esc(o.area || "no area") +
-        ' · <a href="https://openreview.net/forum?id=' + encodeURIComponent(o.forum) + '" target="_blank" rel="noopener">OpenReview</a></div>';
-    } else {
-      html += '<div class="title">Scores entered by hand</div><div class="small">Ranked against ICLR 2027’s still-active papers.</div>';
-    }
-    html += '<div class="hero num">' + pct(f.p) + (edited ? ' <small>what-if (now ' + pct(base.p) + ")</small>" : "") + "</div>";
-    html += '<div class="verdict">' + verdict(f.p) + " · chance of acceptance</div>";
-    html += '<p class="small">Between <b>' + pct(f.lo) + "</b> and <b>" + pct(f.hi) + "</b>, depending on which past year’s decisions 2027 turns out to resemble.</p>";
-    html += '<div class="chart" id="regChart"></div>';
-    html += "</div><div>";
-    // reviews
-    html += "<h3>Reviews" + (o ? " (day one → now)" : "") + '</h3><div class="chips">';
+    var h = '<div class="top"><div>';
+    if (o) h += '<div class="ptitle">' + esc(o.title) + '</div><div class="small">#' + o.number + " · " + esc(o.area || "no area") +
+      ' · <a href="https://openreview.net/forum?id=' + encodeURIComponent(o.forum) + '" target="_blank" rel="noopener">OpenReview</a></div>';
+    else h += '<div class="ptitle">' + (state.example ? "Example scores" : "Your scores") + '</div><div class="small">Search above to load a real paper.</div>';
+    h += '<div class="big num">' + pct(f.p) + (edited ? "<small>with changed scores (actual " + pct(base.p) + ")</small>" : "") + "</div>";
+    h += "<p>Chance of acceptance. 80% interval: <b class=\"num\">" + pct(f.lo) + "–" + pct(f.hi) + "</b>.</p>";
+    h += '<p class="small">The interval covers uncertainty in how many papers ICLR will accept and in how closely decisions will follow scores.</p>';
+    h += "</div><div>";
+    h += '<div class="small">Scores' + (o ? " (orange underline: day-one score)" : "") + ". Click a number to change a score.</div><div class=\"reviews\">";
     r.forEach(function (v, i) {
-      var v0 = o ? o.r0[i] : null, vNow = o ? o.r[i] : v;
-      html += '<div class="rv"><div class="lbl">Review ' + (i + 1) + (v != null ? " · " + LEVEL[v] : "") + "</div>";
-      html += '<div class="score num">' + (v == null ? "–" : v);
-      if (o && v0 != null && v0 !== vNow) html += '<span class="from">from ' + v0 + '</span><span class="' + (vNow > v0 ? "up" : "down") + '">' + (vNow > v0 ? "▲" : "▼") + "</span>";
-      if (o && v0 == null) html += '<span class="from">added later</span>';
-      html += "</div>";
-      if (o) html += '<div class="subs num">conf ' + (o.conf[i] || "–") + " · sound " + (o.snd[i] || "–") + " · pres " + (o.pres[i] || "–") + " · inf " + (o.inf[i] || "–") + "</div>";
-      html += '<div class="seg" role="group" aria-label="What-if score for review ' + (i + 1) + '">' + [1, 2, 3, 4].map(function (l) {
-        return '<button data-i="' + i + '" data-l="' + l + '" class="' + (v === l ? "on" : "") + '" aria-pressed="' + (v === l) + '">' + l + "</button>";
-      }).join("") + "</div></div>";
+      var v0 = o ? o.r0[i] : null;
+      h += '<div class="rv"><div class="lbl">Review ' + (i + 1) + (v ? ": " + LEVEL[v] : "") + "</div>";
+      h += '<div class="seg" role="group" aria-label="Score for review ' + (i + 1) + '">' + [1, 2, 3, 4].map(function (l) {
+        return '<button data-i="' + i + '" data-l="' + l + '" class="' + (v === l ? "on " : "") + (o && v0 === l && v0 !== o.r[i] ? "was" : "") + '" aria-pressed="' + (v === l) + '">' + l + "</button>";
+      }).join("") + "</div>";
+      if (o) h += '<div class="sub num">conf ' + (o.conf[i] || "–") + " · sound " + (o.snd[i] || "–") + " · pres " + (o.pres[i] || "–") + " · inform " + (o.inf[i] || "–") + "</div>";
+      h += "</div>";
     });
-    html += "</div>";
-    html += '<div class="row-actions">';
-    if (edited) html += '<button class="ghost" id="resetEdit">Reset to real scores</button>';
-    if (!o) html += '<button class="ghost" id="addRev">Add a review</button>' + (r.length > 1 ? '<button class="ghost" id="delRev">Remove a review</button>' : "");
-    html += '<span class="small">Click a number to try a different score.</span></div>';
-
-    // facts
-    html += '<div class="facts">';
-    html += '<div class="fact"><div class="k">Rank among ' + fmtInt(rk.n) + ' active papers</div><div class="v num">' +
-      (rk.best === rk.worst ? "#" + fmtInt(rk.best) : "#" + fmtInt(rk.best) + "–" + fmtInt(rk.worst)) + '</div><div class="d">Top ' +
-      pct(rk.best / rk.n) + (rk.best === rk.worst ? "" : "–" + pct(rk.worst / rk.n)) + " by mean score " + fmtMean(f.f.mean) + "</div></div>";
-    if (o) {
-      var hasR0 = o.r0.some(function (v) { return v != null; });
-      if (hasR0) {
-        var f0 = model.forecast(o.r0, rate), m0 = mean(o.r0);
-        var moved = Math.abs(m0 - o.mean) > 1e-9;
-        html += '<div class="fact"><div class="k">The rebuttal</div><div class="v num">' + fmtMean(m0) + " → " + fmtMean(o.mean) + '</div><div class="d">' +
-          (moved ? "Forecast went from " + pct(f0.p) + " to " + pct(base.p) + " (" + pts(base.p - f0.p) + ")." : "No score changed. The forecast still moved " + pts(base.p - f0.p) + " because other papers moved.") + "</div></div>";
-        var peer = peerCompare(o);
-        if (peer) html += '<div class="fact"><div class="k">Against papers that started at ' + peer.key.split("").join("·") + '</div><div class="v num">Ahead of ' + pct(peer.ahead) + '</div><div class="d">' + fmtInt(peer.n) + " papers began with the same scores. " + pct(peer.up) + " of them ended higher than they started.</div></div>";
-      }
+    h += "</div>";
+    if (!o) h += '<div class="actions small"><button class="link" id="addRev">Add a review</button>' + (r.length > 1 ? '<button class="link" id="delRev">Remove a review</button>' : "") + "</div>";
+    if (edited) h += '<div class="actions small"><button class="link" id="reset">Back to the real scores</button></div>';
+    h += '<ul class="facts">';
+    h += "<li><b>Rank " + (rk.best === rk.worst ? fmt(rk.best) : fmt(rk.best) + "–" + fmt(rk.worst)) + "</b> of " + fmt(rk.n) + " active papers by mean score (" + m2(f.f.mean) + "). " + fmt(rk.eq) + " papers have this mean.</li>";
+    if (o && o.r0.some(function (v) { return v != null; })) {
+      var f0 = model.forecast(o.r0), m0 = mean(o.r0);
+      h += "<li><b>Rebuttal:</b> mean " + m2(m0) + " on day one, " + m2(o.mean) + " now. At the day-one scores the forecast is " + pct(f0.p) + ".</li>";
+      var pc = peer(o);
+      if (pc) h += "<li><b>Papers that started at " + comboLabel(pc.key) + ":</b> " + fmt(pc.n) + ". " + pct(pc.up) + " ended with a higher mean and " + pct(pc.same) + " were unchanged. " +
+        (pc.above < 0.005 ? "None" : pct(pc.above)) + " ended above this paper.</li>";
     }
-    var tie = tieCompare(r, rate);
-    if (tie) html += '<div class="fact"><div class="k">Same mean, different spread</div><div class="v num">' + tie.text + '</div><div class="d">' + tie.note + "</div></div>";
-    html += "</div>";
-
-    // levers
-    html += '<h3 style="margin-top:16px">If one reviewer changes their score</h3><table class="lev"><thead><tr><th>Review</th><th>Change</th><th>Forecast</th><th>Difference</th></tr></thead><tbody>';
-    // one row per distinct change; reviews with the same score share a row
-    var levers = [], seen = {};
-    r.forEach(function (v, i) {
-      [1, -1].forEach(function (dlt) {
-        var nv = v + dlt;
-        if (v == null || nv < 1 || nv > 4) return;
-        var k = v + ">" + nv;
-        if (seen[k]) { seen[k].who.push(i + 1); return; }
-        var rr = r.slice(); rr[i] = nv;
-        var g = model.forecast(rr, rate);
-        levers.push(seen[k] = { who: [i + 1], from: v, to: nv, p: g.p, d: g.p - f.p });
+    var ar = o && D.areas.past.find(function (a) { return a.area === o.area; });
+    if (ar) h += "<li><b>Area:</b> in 2024–2026, papers in " + esc(ar.area) + " had " + Math.exp(ar.effect).toFixed(2) + " times the odds of acceptance of papers with the same scores in other areas (90% interval " +
+      Math.exp(ar.lo).toFixed(2) + "–" + Math.exp(ar.hi).toFixed(2) + "). The forecast does not use this.</li>";
+    h += "</ul></div></div>";
+    h += '<div class="chart" id="spread" style="height:300px;margin-top:14px"></div>';
+    box.innerHTML = h;
+    box.querySelectorAll(".seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.edit[+b.dataset.i] = +b.dataset.l; state.example = false;
+        if (!state.paper) history.replaceState(null, "", "#scores=" + state.edit.join(""));
+        update();
       });
     });
-    levers.sort(function (a, b) { return b.d - a.d; });
-    function who(l) { return l.who.length === 1 ? "Review " + l.who[0] : "Any one of reviews " + l.who.slice(0, -1).join(", ") + " or " + l.who[l.who.length - 1]; }
-    var best = levers.reduce(function (b, l) { return !b || l.d > b.d ? l : b; }, null);
-    levers.forEach(function (l) {
-      html += "<tr" + (l === best && l.d > 0 ? ' style="background:var(--hl)"' : "") + "><td>" + who(l) + "</td><td class=num>" + l.from + " → " + l.to + "</td><td class=num>" + pct(l.p) + '</td><td class="num ' + (l.d >= 0 ? "pos" : "neg") + '">' + pts(l.d) + "</td></tr>";
-    });
-    html += "</tbody></table>";
-    if (best && best.d > 0) html += '<p class="note">The highlighted row is the single change worth the most. Reviewers can still change scores while the area chair discusses the paper with them.</p>';
-    html += "</div></div></div>";
-    box.innerHTML = html;
-
-    box.querySelectorAll(".seg button").forEach(function (b) {
-      b.addEventListener("click", function () { state.edit[+b.dataset.i] = +b.dataset.l; renderPaper(); charts.fieldChart && charts.fieldChart(); });
-    });
-    var rs = $("resetEdit"); if (rs) rs.addEventListener("click", function () { state.edit = o.r.slice(); renderPaper(); charts.fieldChart && charts.fieldChart(); });
-    var ad = $("addRev"); if (ad) ad.addEventListener("click", function () { if (state.edit.length < 6) state.edit.push(2); renderPaper(); });
-    var dl = $("delRev"); if (dl) dl.addEventListener("click", function () { state.edit.pop(); renderPaper(); });
-    if (!o) history.replaceState(null, "", "#manual=" + r.join(""));
-    charts.regChart = function () { drawRegimes(f); };
-    charts.regChart();
+    var x;
+    if ((x = $("addRev"))) x.addEventListener("click", function () { if (state.edit.length < 6) state.edit.push(2); update(); });
+    if ((x = $("delRev"))) x.addEventListener("click", function () { state.edit.pop(); update(); });
+    if ((x = $("reset"))) x.addEventListener("click", function () { state.edit = state.paper.r.slice(); update(); });
+    drawSpread(f);
   }
 
-  function peerCompare(o) {
-    var day0 = o.r0.filter(function (v) { return v != null; }).sort(d3.descending);
-    if (!day0.length) return null;
-    var k = day0.join("");
-    var dist = D.rebuttal.profiles[k];
+  /* ------------------------------------------------------------------ forecast under each past year's model */
+  function drawSpread(f) {
+    if (charts.spread) { charts.spread.dispose(); delete charts.spread; }
+    var ch = chart("spread");
+    var rows = f.per.slice().reverse();
+    var years = rows.map(function (d) { return "Fit on " + d.year; });
+    ch.setOption(Object.assign(baseOpt(), {
+      title: title("Forecast from each past year's regression", "Dot: that year's model, averaged over the nine acceptance rates. Line: lowest to highest rate. Shaded: 80% interval of all 81. Black line: the forecast (" + pct(f.p) + ")."),
+      grid: { left: 92, right: 24, top: 66, bottom: 34 },
+      xAxis: axis("", { type: "value", min: 0, max: 1, interval: 0.1, axisLabel: lab(pctAxis) }),
+      yAxis: { type: "category", data: years, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C("--ink-2"), fontSize: 12, fontFamily: FONT } },
+      tooltip: tip({ trigger: "item", formatter: function (p) {
+        var d = rows[p.dataIndex];
+        if (!d) return "";
+        return "<b>Regression fit on ICLR " + d.year + "</b><br>" + pct(d.p, 1) + " averaged over the nine rates<br>" + pct(d.pmin, 1) + " at the lowest rate, " + pct(d.pmax, 1) + " at the highest";
+      } }),
+      series: [
+        { name: "Range", type: "custom", z: 2, data: rows.map(function (d, i) { return [d.pmin, d.pmax, i]; }),
+          renderItem: function (params, api) {
+            var a = api.coord([api.value(0), api.value(2)]), b = api.coord([api.value(1), api.value(2)]);
+            return { type: "line", shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, style: { stroke: C("--blue"), lineWidth: 3, opacity: 0.45, lineCap: "round" } };
+          } },
+        { name: "Year", type: "scatter", z: 3, data: rows.map(function (d, i) { return [d.p, i]; }), symbolSize: 13,
+          itemStyle: { color: C("--blue"), borderColor: C("--page"), borderWidth: 2 },
+          label: { show: true, position: "right", distance: 8, formatter: function (p) { return pct(p.value[0]); }, color: C("--ink-2"), fontSize: 12 },
+          markArea: { silent: true, itemStyle: { color: C("--blue-soft"), opacity: 0.45 }, data: [[{ xAxis: f.lo }, { xAxis: f.hi }]] },
+          markLine: { silent: true, symbol: "none", lineStyle: { color: C("--ink"), width: 2, type: "solid" }, label: { show: false }, data: [{ xAxis: f.p }] } }
+      ]
+    }), { notMerge: true });
+  }
+  function peer(o) {
+    var key = combo(o.r0).join(""), dist = D.rebuttal.profiles[key];
     if (!dist) return null;
-    var n = 0, below = 0, eq = 0, up = 0, m0 = mean(day0);
+    var n = 0, above = 0, up = 0, same = 0, m0 = mean(o.r0);
     dist.forEach(function (d) {
       n += d[1];
-      // means in the table are rounded to 4 decimals, so compare with a loose tolerance
-      if (d[0] < o.mean - 0.01) below += d[1]; else if (Math.abs(d[0] - o.mean) <= 0.01) eq += d[1];
-      if (d[0] > m0 + 0.01) up += d[1];
+      if (d[0] > o.mean + 0.01) above += d[1];
+      if (d[0] > m0 + 0.01) up += d[1]; else if (Math.abs(d[0] - m0) <= 0.01) same += d[1];
     });
-    return { key: k, n: n, ahead: (below + 0.5 * eq) / n, up: up / n };
+    return { key: key, n: n, above: above / n, up: up / n, same: same / n };
   }
 
-  function tieCompare(r, rate) {
-    var rr = r.filter(function (x) { return x != null; });
-    var n = rr.length, total = rr.reduce(function (s, x) { return s + x; }, 0);
-    if (n < 2 || n > 5) return null;
-    // all multisets of n scores in 1..4 with the same total
-    var alts = [];
-    (function rec(start, left, acc) {
-      if (left === 0) { if (acc.reduce(function (s, x) { return s + x; }, 0) === total) alts.push(acc.slice()); return; }
-      for (var v = start; v >= 1; v--) { acc.push(v); rec(v, left - 1, acc); acc.pop(); }
-    })(4, n, []);
-    if (alts.length < 2) return null;
-    var mine = rr.slice().sort(d3.descending).join("");
-    var scored = alts.map(function (a) { return { a: a, p: model.forecast(a, rate).p }; }).sort(function (x, y) { return y.p - x.p; });
-    var top = scored[0], bot = scored[scored.length - 1];
-    var text = top.a.join("·") + " " + pct(top.p) + " vs " + bot.a.join("·") + " " + pct(bot.p);
-    var me = scored.find(function (s) { return s.a.join("") === mine; });
-    var note = "Same mean of " + fmtMean(total / n) + "; yours (" + mine.split("").join("·") + ") is " + pct(me.p) + ". At equal means, who is in favor still matters: in 2022–2025, four-review papers averaging 6.0 were accepted 87% of the time with four 6s, 60% with 3·5·8·8, and 46% with 5·5·6·8.";
-    return { text: text, note: note };
-  }
-
-  function drawRegimes(f) {
-    var fr = frame("regChart", 74, { t: 10, r: 14, b: 26, l: 14 });
-    var x = d3.scaleLinear().domain([0, 1]).range([0, fr.w]);
-    fr.g.append("line").attr("x1", 0).attr("x2", fr.w).attr("y1", 22).attr("y2", 22).attr("stroke", css("--grid")).attr("stroke-width", 6).attr("stroke-linecap", "round");
-    fr.g.append("line").attr("x1", x(f.lo)).attr("x2", x(f.hi)).attr("y1", 22).attr("y2", 22).attr("stroke", css("--seq-2")).attr("stroke-width", 6).attr("stroke-linecap", "round");
-    [0, 0.25, 0.5, 0.75, 1].forEach(function (t) { fr.g.append("text").attr("x", x(t)).attr("y", 50).attr("text-anchor", "middle").attr("class", "num").text(100 * t + "%"); });
-    fr.g.selectAll("circle.r").data(f.per).enter().append("circle").attr("class", "r")
-      .attr("cx", function (d) { return x(d.p); }).attr("cy", 22).attr("r", 4.5)
-      .attr("fill", css("--s1")).attr("stroke", css("--surface")).attr("stroke-width", 2)
-      .on("mousemove", function (ev, d) { showTip("<b>Decided like ICLR " + d.year + "</b><br>" + pct(d.p), ev); }).on("mouseleave", hideTip);
-    fr.g.append("line").attr("x1", x(f.p)).attr("x2", x(f.p)).attr("y1", 8).attr("y2", 36).attr("stroke", css("--ink")).attr("stroke-width", 2);
-    fr.g.append("text").attr("x", x(f.p)).attr("y", 4).attr("text-anchor", x(f.p) > fr.w - 60 ? "end" : x(f.p) < 60 ? "start" : "middle").attr("class", "lab-strong").text("average " + pct(f.p));
-  }
-
-  /* ------------------------------------------------------------------ field chart */
-  function drawField() {
+  /* ------------------------------------------------------------------ figure 1: score combinations */
+  var heroGroups = [];
+  function drawHero() {
     if (!P) return;
-    var rate = state.rate;
-    var bins = new Map();
-    P.groups.forEach(function (g) {
-      var k = (Math.round(g.mean * 1000) / 1000).toFixed(3);
-      var b = bins.get(k);
-      if (!b) bins.set(k, b = { m: g.mean, n: 0, acc: 0 });
-      b.n += g.n; b.acc += g.n * model.forecast(g.r, rate).p;
+    var ch = chart("hero");
+    heroGroups = P.groups.filter(function (g) { return g.n >= 15; }).map(function (g) {
+      var f = model.forecast(g.r);
+      return { value: [g.mean, f.p, g.n], key: g.key, lo: f.lo, hi: f.hi, exp: g.n * f.p };
     });
-    var data = Array.from(bins.values()).filter(function (b) { return b.n >= 100; }).sort(function (a, b) { return a.m - b.m; });
-    var hidden = d3.sum(Array.from(bins.values()).filter(function (b) { return b.n < 100; }), function (b) { return b.n; });
-    var fr = frame("fieldChart", 320, { l: 52, b: 40, t: 24 });
-    var x = d3.scaleLinear().domain([0.9, 4.1]).range([0, fr.w]);
-    var y = d3.scaleLinear().domain([0, d3.max(data, function (d) { return d.n; }) * 1.08]).nice().range([fr.h, 0]);
-    yGrid(fr, y, 5, d3.format("~s"));
-    xAxis(fr, x, [1, 1.5, 2, 2.5, 3, 3.5, 4], d3.format(".1f"), "mean score");
-    var minGap = d3.min(data.slice(1), function (d, i) { return x(d.m) - x(data[i].m); }) || 20;
-    var bw = Math.max(4, Math.min(18, minGap - 2));
-    var gAcc = css("--acc-2"), gRest = css("--pending");
-    data.forEach(function (d) {
-      var x0 = x(d.m) - bw / 2;
-      var hAll = fr.h - y(d.n), hAcc = fr.h - y(d.acc);
-      // accepted part at the baseline, the rest above it with a 2px surface gap
-      if (hAll - hAcc > 3) fr.g.append("path").attr("d", colPath(x0, y(d.n), bw, hAll - hAcc - 2, 4)).attr("fill", gRest);
-      if (hAcc > 0.5) fr.g.append("path").attr("d", hAll - hAcc > 3 ? "M" + x0 + "," + fr.h + "V" + y(d.acc) + "H" + (x0 + bw) + "V" + fr.h + "Z" : colPath(x0, y(d.acc), bw, hAcc, 4)).attr("fill", gAcc);
-      fr.g.append("rect").attr("x", x0 - 4).attr("y", 0).attr("width", bw + 8).attr("height", fr.h).attr("fill", "transparent")
-        .on("mousemove", function (ev) {
-          showTip("<b>Mean " + fmtMean(d.m) + "</b><br>" + fmtInt(d.n) + ' active papers<br><span class="tk">Expected accepted:</span> ' + fmtInt(Math.round(d.acc)) + " (" + pct(d.acc / d.n) + ")", ev);
-        }).on("mouseleave", hideTip);
-    });
-    if (state.edit) {
-      var mm = mean(state.edit);
-      fr.g.append("line").attr("x1", x(mm)).attr("x2", x(mm)).attr("y1", -10).attr("y2", fr.h).attr("stroke", css("--ink")).attr("stroke-width", 2);
-      fr.g.append("text").attr("x", x(mm)).attr("y", -12).attr("text-anchor", x(mm) > fr.w - 70 ? "end" : "middle").attr("class", "lab-strong").text(state.paper ? "your paper" : "your scores");
-    }
-    var totalAcc = d3.sum(P.groups, function (g) { return g.n * model.forecast(g.r, rate).p; });
-    key("fieldKey", [{ color: gAcc, label: "expected to be accepted" }, { color: gRest, label: "rest of the papers" }]);
-    $("fieldNote").textContent = "At " + pct(rate, 1) + " of 42,789 submissions, about " + fmtInt(Math.round(rate * D.model.n_sub)) + " papers get in. Scores held by fewer than 100 papers (" + fmtInt(hidden) + " papers in total, mostly with 5 or more reviews) are not drawn. Hover a bar for numbers.";
-  }
-
-  /* ------------------------------------------------------------------ rebuttal charts */
-  function drawTimeline() {
-    var T = D.rebuttal.timeline;
+    var maxN = Math.max.apply(null, heroGroups.map(function (g) { return g.value[2]; }));
+    var cur = model.forecast(state.edit), o = state.paper;
+    var f0 = o && o.r0.some(function (v) { return v != null; }) ? model.forecast(o.r0) : null;
+    var name = o ? (state.edit.some(function (v, i) { return v !== o.r[i]; }) ? "Changed scores" : "This paper") : (state.example ? "Example" : "Your scores");
     var series = [
-      { y: "2027", color: css("--s1"), base: new Date(T["2027"].base), rows: T["2027"].rows, label: "ICLR 2027 (from Nov 7, 2026)" },
-      { y: "2026", color: css("--s2"), base: new Date(T["2026"].base), rows: T["2026"].rows, label: "ICLR 2026 (from Nov 15, 2025)" }
+      { name: "Score combinations", type: "scatter", data: heroGroups, symbolSize: function (v) { return 6 + 50 * Math.sqrt(v[2] / maxN); },
+        itemStyle: { color: C("--blue"), opacity: 0.42, borderColor: C("--page"), borderWidth: 1 },
+        emphasis: { itemStyle: { opacity: 0.9, borderColor: C("--ink"), borderWidth: 1.5 } }, z: 2 },
+      { name: "80% interval", type: "custom", silent: true, z: 3, data: [[cur.f.mean, cur.lo, cur.hi]],
+        renderItem: function (params, api) {
+          var a = api.coord([api.value(0), api.value(1)]), b = api.coord([api.value(0), api.value(2)]), st = { stroke: C("--ink"), lineWidth: 2 };
+          return { type: "group", children: [
+            { type: "line", shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, style: st },
+            { type: "line", shape: { x1: a[0] - 6, y1: a[1], x2: a[0] + 6, y2: a[1] }, style: st },
+            { type: "line", shape: { x1: b[0] - 6, y1: b[1], x2: b[0] + 6, y2: b[1] }, style: st }] };
+        } },
+      { name: "Selected", type: "scatter", data: [{ value: [cur.f.mean, cur.p], name: name }], symbolSize: 14, z: 5,
+        itemStyle: { color: C("--ink"), borderColor: C("--page"), borderWidth: 2 },
+        label: { show: true, position: "right", distance: 10, formatter: function (p) { return p.name + ": " + pct(p.value[1]); },
+          color: C("--ink"), fontSize: 13, fontWeight: 650, backgroundColor: C("--page"), padding: [2, 4], borderRadius: 4 } }
     ];
-    series.forEach(function (s) {
-      s.pts = [{ d: 0, up: 0, date: s.base }].concat(s.rows.map(function (r) { var dt = new Date(r.date); return { d: (dt - s.base) / 864e5, up: r.up, date: dt }; }));
+    if (f0 && Math.abs(f0.f.mean - o.mean) > 1e-6) {
+      var now = model.forecast(o.r);
+      series.push({ name: "Day one", type: "scatter", data: [{ value: [f0.f.mean, f0.p], name: "Day one" }], symbolSize: 12, z: 4,
+        itemStyle: { color: C("--page"), borderColor: C("--orange"), borderWidth: 2.5 },
+        label: { show: true, position: "left", distance: 8, formatter: function (p) { return "Day one: " + pct(p.value[1]); }, color: C("--ink-2"), fontSize: 13, backgroundColor: C("--page"), padding: [2, 4] } });
+      series.push({ name: "Rebuttal change", type: "lines", coordinateSystem: "cartesian2d", silent: true, z: 4,
+        data: [{ coords: [[f0.f.mean, f0.p], [o.mean, now.p]] }],
+        lineStyle: { color: C("--orange"), width: 2, type: "dashed", opacity: 0.9 }, symbol: ["none", "arrow"], symbolSize: 9 });
+    }
+    ch.setOption(Object.assign(baseOpt(), {
+      title: title("Every combination of review scores in ICLR 2027", "Circle area: number of active papers with those scores. Height: their forecast."),
+      grid: { left: 60, right: 24, top: 78, bottom: 58 },
+      toolbox: tools({ dataZoom: { title: { zoom: "Box zoom", back: "Undo zoom" } }, brush: { type: ["rect", "clear"], title: { rect: "Select circles", clear: "Clear selection" } },
+        restore: { title: "Reset" }, saveAsImage: { title: "Save PNG", pixelRatio: 2 } }),
+      brush: { toolbox: ["rect", "clear"], xAxisIndex: 0, seriesIndex: 0, brushStyle: { color: "rgba(42,120,214,0.08)", borderColor: C("--blue") }, throttleType: "debounce", throttleDelay: 150 },
+      dataZoom: [{ type: "inside", xAxisIndex: 0, filterMode: "none" }, { type: "inside", yAxisIndex: 0, filterMode: "none" }],
+      xAxis: axis("Mean review score (1 strong reject, 2 weak reject, 3 weak accept, 4 strong accept)", { type: "value", min: 0.75, max: 4.25, interval: 0.25, splitLine: { show: false }, axisLabel: lab(function (v) { return Math.abs(v * 2 - Math.round(v * 2)) < 1e-9 && v >= 1 && v <= 4 ? v.toFixed(1) : ""; }) }),
+      yAxis: axis("Chance of acceptance", { type: "value", min: 0, max: 1, nameGap: 44, axisLabel: lab(pctAxis) }),
+      tooltip: tip({ trigger: "item", formatter: function (p) {
+        if (p.seriesName === "Score combinations") {
+          var d = p.data;
+          return "<b>Scores " + comboLabel(d.key) + "</b> (mean " + m2(d.value[0]) + ")<br>" + fmt(d.value[2]) + " active papers<br>Forecast " + pct(d.value[1]) +
+            " (80% interval " + pct(d.lo) + "–" + pct(d.hi) + ")<br>About " + fmt(d.exp) + " of them accepted<br><span style=\"color:" + C("--ink-3") + "\">Click to load these scores</span>";
+        }
+        if (p.seriesName === "Selected" || p.seriesName === "Day one") return "<b>" + p.name + "</b>: " + pct(p.value[1]);
+        return "";
+      } }),
+      series: series
+    }), { notMerge: true });
+    ch.off("click"); ch.off("brushSelected");
+    ch.on("click", function (p) {
+      if (p.seriesName !== "Score combinations") return;
+      var r = String(p.data.key).split("").map(Number);
+      if (state.paper && r.length === state.paper.r.length) { state.edit = r; update(); }
+      else setManual(r, false);
     });
-    var fr = frame("tlChart", 260, { l: 44, r: 20 });
-    var x = d3.scaleLinear().domain([0, 20]).range([0, fr.w]);
-    var y = d3.scaleLinear().domain([0, 0.16]).range([fr.h, 0]);
-    yGrid(fr, y, 4, d3.format(".0%"));
-    xAxis(fr, x, [0, 5, 10, 15, 20], null, "days after day one");
-    var line = d3.line().x(function (d) { return x(d.d); }).y(function (d) { return y(d.up); });
-    series.forEach(function (s) {
-      fr.g.append("path").datum(s.pts).attr("d", line).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 2).attr("stroke-linejoin", "round").attr("stroke-linecap", "round");
-      fr.g.selectAll(null).data(s.pts).enter().append("circle").attr("cx", function (d) { return x(d.d); }).attr("cy", function (d) { return y(d.up); }).attr("r", 4)
-        .attr("fill", s.color).attr("stroke", css("--surface")).attr("stroke-width", 2);
+    ch.on("brushSelected", function (e) {
+      var sel = e.batch && e.batch[0] && e.batch[0].selected[0], idx = sel ? sel.dataIndex : [];
+      if (!idx.length) { $("heroCap").textContent = heroCaption(); return; }
+      var n = 0, a = 0;
+      idx.forEach(function (i) { n += heroGroups[i].value[2]; a += heroGroups[i].exp; });
+      $("heroCap").textContent = "Selected: " + idx.length + " score combinations, " + fmt(n) + " papers, about " + fmt(a) + " expected to be accepted (" + pct(a / n) + ").";
     });
-    // annotations
-    var dl = (new Date("2026-11-19T12:00:00Z") - series[0].base) / 864e5;
-    fr.g.append("line").attr("x1", x(dl)).attr("x2", x(dl)).attr("y1", 0).attr("y2", fr.h).attr("stroke", css("--axis"));
-    fr.g.append("text").attr("x", x(dl) - 4).attr("y", 10).attr("text-anchor", "end").attr("class", "lab").text("2027 deadline");
-    var peak = series[1].pts.reduce(function (b, p) { return p.up > b.up ? p : b; });
-    fr.g.append("text").attr("x", x(peak.d) + 6).attr("y", y(peak.up) - 8).attr("class", "lab").text("2026: raises undone");
-    // hover
-    var hl = fr.g.append("line").attr("y1", 0).attr("y2", fr.h).attr("stroke", css("--ink-3")).attr("opacity", 0);
-    fr.g.append("rect").attr("width", fr.w).attr("height", fr.h).attr("fill", "transparent")
-      .on("mousemove", function (ev) {
-        var d = Math.round(x.invert(d3.pointer(ev)[0]));
-        hl.attr("x1", x(d)).attr("x2", x(d)).attr("opacity", 1);
-        var html = "<b>Day " + d + "</b>";
-        series.forEach(function (s) {
-          var p = s.pts.reduce(function (b, q) { return Math.abs(q.d - d) < Math.abs(b.d - d) ? q : b; });
-          if (Math.abs(p.d - d) <= 1.5) html += "<br>" + s.y + ": " + pct(p.up, 1) + ' raised <span class="tk">(' + d3.timeFormat("%b %-d")(p.date) + ")</span>";
-        });
-        showTip(html, ev);
-      }).on("mouseleave", function () { hl.attr("opacity", 0); hideTip(); });
-    key("tlKey", series.map(function (s) { return { color: s.color, label: s.label, line: true }; }));
-    var y27 = D.rebuttal.years["2027"];
-    $("tlNote").textContent = "ICLR 2027: " + pct(y27.up, 1) + " of reviews on still-active papers went up and " + pct(y27.down, 1) + " went down; " + pct(y27.papers_up) + " of papers ended with a higher mean. Most raises came in the last three days before the deadline. In 2026, raises stopped and were reversed after the OpenReview security incident of Nov 27, 2025, so final 2026 scores mostly show the reviewers’ first opinion.";
+    $("heroCap").textContent = heroCaption();
+  }
+  function heroCaption() {
+    var big = heroGroups.slice().sort(function (a, b) { return b.value[2] - a.value[2]; })[0];
+    var mid = heroGroups.filter(function (g) { return g.value[1] > 0.2 && g.value[1] < 0.8; }).reduce(function (s, g) { return s + g.value[2]; }, 0);
+    return "The most common scores are " + comboLabel(big.key) + " (" + fmt(big.value[2]) + " papers, forecast " + pct(big.value[1]) + "). " +
+      fmt(mid) + " papers have a forecast between 20% and 80%. Combinations held by fewer than 15 papers are left out.";
   }
 
-  function drawPosition() {
-    var Y = D.rebuttal.years;
-    var years = ["2024", "2025", "2027"];
-    var colors = { "2024": css("--s3"), "2025": css("--s2"), "2027": css("--s1") };
-    var groups = [["below", "Below the others"], ["with", "In line"], ["above", "Above the others"]];
-    var fr = frame("posChart", 260, { l: 112, b: 30 });
-    var y0 = d3.scaleBand().domain(groups.map(function (g) { return g[0]; })).range([0, fr.h]).paddingInner(0.28);
-    var y1 = d3.scaleBand().domain(years).range([0, y0.bandwidth()]).paddingInner(0.15);
-    var x = d3.scaleLinear().domain([0, 0.35]).range([0, fr.w]);
-    x.ticks(4).forEach(function (t) {
-      fr.g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", 0).attr("y2", fr.h).attr("stroke", css("--grid"));
-      fr.g.append("text").attr("x", x(t)).attr("y", fr.h + 18).attr("text-anchor", "middle").attr("class", "num").text(d3.format(".0%")(t));
-    });
-    groups.forEach(function (g) {
-      fr.g.append("text").attr("x", -10).attr("y", y0(g[0]) + y0.bandwidth() / 2).attr("dy", "0.32em").attr("text-anchor", "end").attr("class", "lab").text(g[1]);
-      years.forEach(function (yr) {
-        var v = Y[yr].by_position[g[0]];
-        if (!v) return;
-        var bh = Math.min(16, y1.bandwidth());
-        var yy = y0(g[0]) + y1(yr) + (y1.bandwidth() - bh) / 2;
-        fr.g.append("path").attr("d", barPath(0, yy, x(v.up), bh, 4)).attr("fill", colors[yr])
-          .on("mousemove", function (ev) { showTip("<b>ICLR " + yr + " · " + g[1].toLowerCase() + "</b><br>" + pct(v.up, 1) + " raised · " + pct(v.down, 1) + " lowered<br>" + fmtInt(v.n) + " reviews", ev); })
-          .on("mouseleave", hideTip);
-        if (yr === "2027") fr.g.append("text").attr("x", x(v.up) + 6).attr("y", yy + bh / 2).attr("dy", "0.32em").attr("class", "lab num").text(pct(v.up));
-      });
-    });
-    fr.g.append("line").attr("x1", 0).attr("x2", 0).attr("y1", 0).attr("y2", fr.h).attr("stroke", css("--axis"));
-    key("posKey", years.map(function (yr) { return { color: colors[yr], label: "ICLR " + yr }; }));
-    var b = Y["2027"].by_position;
-    $("posNote").textContent = "In 2027 a reviewer whose score sat below the others on the same paper raised it " + pct(b.below.up) + " of the time, against " + pct(b.above.up) + " for one above. In-line means within a quarter point of the other reviewers’ mean. 2024 and 2025 use the 1–10 scale.";
-  }
-
-  function drawMatrix() {
-    var y27 = D.rebuttal.years["2027"], M = y27.matrix, L = [1, 2, 3, 4];
-    var fr = frame("mxChart", 250, { l: 150, t: 34, b: 10, r: 10 });
-    var cw = Math.min(110, fr.w / 4), ch = (fr.h) / 4;
-    var col = d3.scaleSequential().domain([0, 1]).interpolator(d3.interpolateRgbBasis(["--seq-0", "--seq-1", "--seq-2", "--seq-3", "--seq-4", "--seq-5"].map(css)));
-    L.forEach(function (l, j) {
-      fr.g.append("text").attr("x", j * cw + cw / 2).attr("y", -18).attr("text-anchor", "middle").attr("class", "lab").text(cw >= 80 ? l + " " + LEVEL[l].split(" ")[0] : l);
-    });
-    fr.g.append("text").attr("x", 0).attr("y", -4).attr("class", "small").attr("fill", css("--ink-3")).text("score at the end →");
-    M.forEach(function (row, i) {
-      var tot = d3.sum(row);
-      fr.g.append("text").attr("x", -10).attr("y", i * ch + ch / 2).attr("dy", "0.32em").attr("text-anchor", "end").attr("class", "lab").text("day one " + L[i] + " · " + LEVEL[L[i]]);
-      row.forEach(function (c, j) {
-        var s = c / tot;
-        var fill = col(Math.sqrt(s));
-        fr.g.append("rect").attr("x", j * cw + 1).attr("y", i * ch + 1).attr("width", cw - 2).attr("height", ch - 2).attr("rx", 4).attr("fill", fill)
-          .on("mousemove", function (ev) { showTip("<b>Day one " + L[i] + " → end " + L[j] + "</b><br>" + fmtInt(c) + " of " + fmtInt(tot) + " reviews (" + pct(s, 1) + ")", ev); })
-          .on("mouseleave", hideTip);
-        var lum = d3.hsl(d3.color(fill)).l;
-        fr.g.append("text").attr("x", j * cw + cw / 2).attr("y", i * ch + ch / 2).attr("dy", "0.32em").attr("text-anchor", "middle")
-          .attr("class", "num").style("fill", lum < 0.55 ? "#ffffff" : "#0b0b0b").style("font-size", "13px").style("pointer-events", "none").text(s < 0.0005 ? "0" : pct(s, s < 0.1 ? 1 : 0));
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------ decision curves */
-  function drawCurves() {
-    var C = D.history.curves, sel = +$("yearSel").value;
-    var fr = frame("curveChart", 320, { l: 48, b: 40 });
-    var x = d3.scaleLinear().domain([0, 1]).range([0, fr.w]);
-    var y = d3.scaleLinear().domain([0, 1]).range([fr.h, 0]);
-    yGrid(fr, y, 5, d3.format(".0%"));
-    var narrow = fr.w < 520;
-    xAxis(fr, x, narrow ? [0, 0.25, 0.5, 0.75, 1] : [0, 0.2, 0.4, 0.6, 0.8, 1], function (t) { return (narrow ? "" : "top ") + Math.round(100 * t) + "%"; }, "");
-    fr.g.append("text").attr("x", fr.w).attr("y", fr.h + 34).attr("text-anchor", "end").text("share of reviewed papers ranked above");
-    var line = d3.line().x(function (d) { return x(d[0]); }).y(function (d) { return y(d[1]); }).curve(d3.curveMonotoneX);
-    var years = Object.keys(C).map(Number).sort();
-    years.forEach(function (yr) {
-      if (yr === sel) return;
-      fr.g.append("path").datum(C[yr].filter(function (d) { return d[2] >= 10; })).attr("d", line).attr("fill", "none").attr("stroke", css("--axis")).attr("stroke-width", 1.5);
-    });
-    var hd = C[sel].filter(function (d) { return d[2] >= 10; });
-    fr.g.append("path").datum(hd).attr("d", line).attr("fill", "none").attr("stroke", css("--s1")).attr("stroke-width", 2.5);
-    var last = hd[hd.length - 1];
-    var mid = hd.find(function (d) { return d[1] < 0.5; }) || hd[0];
-    fr.g.append("text").attr("x", x(mid[0]) + 12).attr("y", y(0.5) - 6).attr("class", "lab-strong").text("ICLR " + sel);
-    var dot = fr.g.append("circle").attr("r", 4.5).attr("fill", css("--s1")).attr("stroke", css("--surface")).attr("stroke-width", 2).attr("opacity", 0);
-    fr.g.append("rect").attr("width", fr.w).attr("height", fr.h).attr("fill", "transparent")
-      .on("mousemove", function (ev) {
-        var xv = x.invert(d3.pointer(ev)[0]);
-        var d = hd.reduce(function (b, q) { return Math.abs(q[0] - xv) < Math.abs(b[0] - xv) ? q : b; });
-        dot.attr("cx", x(d[0])).attr("cy", y(d[1])).attr("opacity", 1);
-        showTip("<b>ICLR " + sel + "</b><br>Papers ranked around the top " + Math.round(100 * d[0]) + "%:<br>" + pct(d[1]) + " accepted (" + fmtInt(d[2]) + " decided papers)", ev);
-      }).on("mouseleave", function () { dot.attr("opacity", 0); hideTip(); });
-    var reg = D.model.regimes.find(function (r) { return r.year === sel; });
-    $("curveNote").textContent = "Grey lines are the other years. Withdrawn papers count toward rank but not toward the acceptance share. " +
-      (reg ? "In " + sel + ", scores separated accepted from rejected papers with an AUC of " + reg.auc_actual.toFixed(3) + "." : "") +
-      (sel === 2026 ? " 2026 is the flattest year: its 0–10 scale had no middle score, and its scores were rolled back during the discussion." : "");
-  }
-
-  function drawAUC() {
-    var R = D.model.regimes;
-    var fr = frame("aucChart", 34 * R.length + 40, { l: 48, b: 34, t: 8 });
-    var x = d3.scaleLinear().domain([0.8, 1]).range([0, fr.w]);
-    var y = d3.scaleBand().domain(R.map(function (r) { return r.year; })).range([0, fr.h]).padding(0.3);
-    x.ticks(4).forEach(function (t) {
-      fr.g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", 0).attr("y2", fr.h).attr("stroke", css("--grid"));
-    });
-    xAxis(fr, x, x.ticks(4), d3.format(".2f"), "AUC");
-    R.forEach(function (r) {
-      var cy = y(r.year) + y.bandwidth() / 2;
-      fr.g.append("text").attr("x", -10).attr("y", cy).attr("dy", "0.32em").attr("text-anchor", "end").attr("class", "lab num").text(r.year);
-      fr.g.append("line").attr("x1", x(r.auc_coarse)).attr("x2", x(r.auc_actual)).attr("y1", cy).attr("y2", cy).attr("stroke", css("--axis")).attr("stroke-width", 2);
-      [["auc_coarse", "--s2", "Re-scored to 1–4, three reviews"], ["auc_actual", "--s1", "Real scores"]].forEach(function (k) {
-        fr.g.append("circle").attr("cx", x(r[k[0]])).attr("cy", cy).attr("r", 5.5).attr("fill", css(k[1])).attr("stroke", css("--surface")).attr("stroke-width", 2)
-          .on("mousemove", function (ev) { showTip("<b>ICLR " + r.year + "</b><br>" + k[2] + ": " + r[k[0]].toFixed(3), ev); }).on("mouseleave", hideTip);
-      });
-    });
-    key("aucKey", [{ color: css("--s2"), label: "re-scored to the 2027 scale" }, { color: css("--s1"), label: "real scores" }]);
-    var gap = d3.mean(R, function (r) { return r.auc_actual - r.auc_coarse; });
-    $("aucNote").textContent = "On average the 2027 scale loses " + gap.toFixed(3) + " AUC. Scores alone separate accepted from rejected papers less well, so forecasts for papers near the cut-off sit closer to 50%.";
-  }
-
-  /* ------------------------------------------------------------------ backtest */
-  function drawReliability() {
-    var B = D.history.backtest;
-    var fr = frame("relChart", 300, { l: 44, b: 40, r: 18 });
-    var x = d3.scaleLinear().domain([0, 1]).range([0, fr.w]);
-    var y = d3.scaleLinear().domain([0, 1]).range([fr.h, 0]);
-    yGrid(fr, y, 5, d3.format(".0%"));
-    xAxis(fr, x, [0, 0.25, 0.5, 0.75, 1], d3.format(".0%"), "forecast");
-    fr.g.append("line").attr("x1", 0).attr("y1", fr.h).attr("x2", fr.w).attr("y2", 0).attr("stroke", css("--axis")).attr("stroke-width", 1.5);
-    var rs = d3.scaleSqrt().domain([0, d3.max(B.bins, function (b) { return b.n; })]).range([4, 13]);
-    fr.g.selectAll(null).data(B.bins).enter().append("circle")
-      .attr("cx", function (d) { return x(d.pred); }).attr("cy", function (d) { return y(d.obs); }).attr("r", function (d) { return rs(d.n); })
-      .attr("fill", css("--s1")).attr("fill-opacity", 0.85).attr("stroke", css("--surface")).attr("stroke-width", 2)
-      .on("mousemove", function (ev, d) { showTip("<b>Forecast " + pct(d.lo) + "–" + pct(d.hi) + "</b><br>Average forecast " + pct(d.pred) + "<br>Actually accepted " + pct(d.obs) + "<br>" + fmtInt(d.n) + " papers", ev); })
-      .on("mouseleave", hideTip);
-    fr.g.append("text").attr("x", 4).attr("y", 12).attr("class", "lab").text("share actually accepted");
-    key("relKey", [{ color: css("--s1"), label: "ICLR 2020–2026, each forecast made from earlier years only" }]);
-  }
-
-  function drawBrier() {
-    var Y = D.history.backtest.years;
-    var fr = frame("brChart", 30 * Y.length + 40, { l: 48, b: 34, t: 6 });
-    var x = d3.scaleLinear().domain([0, 0.26]).range([0, fr.w]);
-    var y = d3.scaleBand().domain(Y.map(function (r) { return r.year; })).range([0, fr.h]).padding(0.25);
-    x.ticks(4).forEach(function (t) { fr.g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", 0).attr("y2", fr.h).attr("stroke", css("--grid")); });
-    xAxis(fr, x, x.ticks(4), d3.format(".2f"), "Brier score");
-    Y.forEach(function (r) {
-      var y0 = y(r.year), bh = Math.min(10, y.bandwidth() / 2 - 1);
-      fr.g.append("text").attr("x", -10).attr("y", y0 + y.bandwidth() / 2).attr("dy", "0.32em").attr("text-anchor", "end").attr("class", "lab num").text(r.year);
-      fr.g.append("path").attr("d", barPath(0, y0 + y.bandwidth() / 2 - bh - 1, x(r.base_brier), bh, 4)).attr("fill", css("--rej"));
-      fr.g.append("path").attr("d", barPath(0, y0 + y.bandwidth() / 2 + 1, x(r.brier), bh, 4)).attr("fill", css("--s1"));
-      fr.g.append("rect").attr("x", 0).attr("y", y0).attr("width", fr.w).attr("height", y.bandwidth()).attr("fill", "transparent")
-        .on("mousemove", function (ev) { showTip("<b>ICLR " + r.year + "</b><br>Guessing the rate: " + r.base_brier.toFixed(3) + "<br>This forecast: " + r.brier.toFixed(3) + "<br>AUC " + r.auc.toFixed(3) + "<br>Assumed rate " + pct(r.rate_prev, 1) + " (actual " + pct(r.rate_true, 1) + ")", ev); })
-        .on("mouseleave", hideTip);
-    });
-    key("brKey", [{ color: css("--rej"), label: "guess the acceptance rate" }, { color: css("--s1"), label: "this forecast" }]);
-    var gain = d3.mean(Y, function (r) { return 1 - r.brier / r.base_brier; });
-    $("brNote").textContent = "On average the forecast cuts the error by " + pct(gain) + ". The worst year is 2026, when scores told the least about decisions.";
-  }
-
-  /* ------------------------------------------------------------------ translator */
-  function drawRosetta() {
-    var R = D.history.rosetta, tops = R.tops, years = Object.keys(R.years).map(Number).sort(function (a, b) { return b - a; });
-    var S = {}; D.meta.summary.forEach(function (s) { S[s.year] = s; });
-    var show = [0.1, 0.3, 0.5], cols = { 0.1: css("--s1"), 0.3: css("--s2"), 0.5: css("--s3") };
-    var fr = frame("roChart", 30 * years.length + 30, { l: 48, r: 140, t: 10, b: 20 });
-    var row = fr.h / years.length;
-    years.forEach(function (yr, i) {
-      var sc = S[yr].scale, lo = Math.min.apply(null, sc), hi = Math.max.apply(null, sc);
-      var x = d3.scaleLinear().domain([lo, hi]).range([0, fr.w]);
-      var cy = i * row + row / 2;
-      fr.g.append("text").attr("x", -10).attr("y", cy).attr("dy", "0.32em").attr("text-anchor", "end").attr("class", (yr === 2027 ? "lab-strong" : "lab") + " num").text(yr);
-      fr.g.append("line").attr("x1", 0).attr("x2", fr.w).attr("y1", cy).attr("y2", cy).attr("stroke", css("--grid")).attr("stroke-width", 6).attr("stroke-linecap", "round");
-      sc.forEach(function (v) {
-        fr.g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", cy - 6).attr("y2", cy + 6).attr("stroke", css("--axis"));
-      });
-      fr.g.append("text").attr("x", 0).attr("y", cy - 8).attr("class", "num").style("font-size", "10px").text(lo);
-      fr.g.append("text").attr("x", fr.w).attr("y", cy - 8).attr("text-anchor", "end").attr("class", "num").style("font-size", "10px").text(hi);
-      var vals = [];
-      show.forEach(function (t) {
-        var v = R.years[yr][tops.indexOf(t)];
-        vals.push(v);
-        fr.g.append("circle").attr("cx", x(v)).attr("cy", cy).attr("r", 5.5).attr("fill", cols[t]).attr("stroke", css("--surface")).attr("stroke-width", 2)
-          .on("mousemove", function (ev) { showTip("<b>ICLR " + yr + "</b><br>Top " + 100 * t + "% of reviewed papers: mean ≥ " + v.toFixed(2) + '<br><span class="tk">Scale: ' + sc.join(", ") + "</span>", ev); })
-          .on("mouseleave", hideTip);
-      });
-      fr.g.append("text").attr("x", fr.w + 14).attr("y", cy).attr("dy", "0.32em").attr("class", "lab num").text(vals.map(function (v) { return v.toFixed(2); }).join("  ·  "));
-    });
-    fr.g.append("text").attr("x", fr.w + 14).attr("y", -2).attr("class", "small").text("top 10 · 30 · 50%");
-    key("roKey", show.map(function (t) { return { color: cols[t], label: "top " + 100 * t + "%" }; }));
-    $("roNote").textContent = "Each row uses that year’s own scale, drawn end to end. Ticks mark the allowed scores. In 2027 a mean of " + R.years[2027][tops.indexOf(0.3)].toFixed(2) + " put a paper in the top 30%; in 2025 that took " + R.years[2025][tops.indexOf(0.3)].toFixed(2) + " on the 1–10 scale.";
-  }
-
-  /* ------------------------------------------------------------------ growth */
-  function drawGrowth() {
-    var S = D.meta.summary;
-    var cats = [
-      ["oral", "oral", "--acc-1"], ["spotlight", "spotlight", "--acc-2"], ["poster", "poster", "--acc-3"],
-      ["rejected", "rejected", "--rej"], ["active", "awaiting decision", "--pending"], ["withdrawn", "withdrawn", "--wd"], ["desk", "desk-rejected", "--desk"]
-    ];
-    var fr = frame("grChart", 320, { l: 52, b: 34, t: 20 });
-    var x = d3.scaleBand().domain(S.map(function (s) { return s.year; })).range([0, fr.w]).padding(0.25);
-    var y = d3.scaleLinear().domain([0, d3.max(S, function (s) { return s.N; }) * 1.05]).nice().range([fr.h, 0]);
-    yGrid(fr, y, 5, d3.format("~s"));
-    var bw = Math.min(28, x.bandwidth());
-    S.forEach(function (s) {
-      var x0 = x(s.year) + (x.bandwidth() - bw) / 2, acc = 0;
-      var parts = cats.map(function (c) { return { c: c, v: s[c[0]] || 0 }; }).filter(function (p) { return p.v > 0; });
-      parts.forEach(function (p, i) {
-        var top = y(acc + p.v), bot = y(acc);
-        var h = bot - top - (i < parts.length - 1 ? 2 : 0);
-        if (i === parts.length - 1) fr.g.append("path").attr("d", colPath(x0, top, bw, Math.max(0, bot - top - (i > 0 ? 2 : 0)), 4)).attr("fill", css(p.c[2]));
-        else fr.g.append("rect").attr("x", x0).attr("y", top + 2 * (i > 0 ? 0 : 0)).attr("width", bw).attr("height", Math.max(0, bot - top - (i > 0 ? 2 : 0))).attr("fill", css(p.c[2]));
-        acc += p.v;
-      });
-      fr.g.append("text").attr("x", x(s.year) + x.bandwidth() / 2).attr("y", fr.h + 18).attr("text-anchor", "middle").attr("class", "num").text("'" + String(s.year).slice(2));
-      if (s.year === 2017 || s.year >= 2025) fr.g.append("text").attr("x", x(s.year) + x.bandwidth() / 2).attr("y", y(s.N) - 6).attr("text-anchor", "middle").attr("class", "lab num").text(d3.format(".3~s")(s.N));
-      fr.g.append("rect").attr("x", x(s.year)).attr("y", 0).attr("width", x.bandwidth()).attr("height", fr.h).attr("fill", "transparent")
-        .on("mousemove", function (ev) {
-          var html = "<b>ICLR " + s.year + "</b> · " + fmtInt(s.N) + " submissions";
-          cats.forEach(function (c) { if (s[c[0]]) html += "<br>" + c[1] + ": " + fmtInt(s[c[0]]) + ' <span class="tk">(' + pct(s[c[0]] / s.N) + ")</span>"; });
-          if (s.accepted) html += "<br><b>accepted: " + pct(s.accepted / s.N, 1) + "</b>";
-          showTip(html, ev);
-        }).on("mouseleave", hideTip);
-    });
-    var s27 = S[S.length - 1], exp = state.rate * s27.N;
-    var bigger = S.filter(function (s) { return s.year < s27.year && s.N < exp; }).pop();
-    fr.g.append("line").attr("x1", 0).attr("x2", x(s27.year) + x.bandwidth()).attr("y1", y(exp)).attr("y2", y(exp)).attr("stroke", css("--ink")).attr("stroke-width", 1.5).attr("stroke-dasharray", "4 3");
-    fr.g.append("text").attr("x", 4).attr("y", y(exp) - 8).attr("class", "lab-strong num").text("2027 at " + pct(state.rate, 1) + ": ~" + fmtInt(Math.round(exp)) + " accepted" +
-      (bigger ? ", more than every paper submitted to ICLR " + bigger.year : ""));
-    key("grKey", cats.map(function (c) { return { color: css(c[2]), label: c[1] }; }));
-  }
-
-  /* ------------------------------------------------------------------ areas */
-  function rowsChart(id, rows, opts) {
-    var rh = 40;
-    var fr = frame(id, rows.length * rh + 34, { l: 8, r: 52, t: 4, b: 30 });
-    var x = opts.x.range([0, fr.w]);
-    opts.ticks.forEach(function (t) {
-      fr.g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", 0).attr("y2", fr.h).attr("stroke", css(t === opts.ref ? "--axis" : "--grid"));
-      fr.g.append("text").attr("x", x(t)).attr("y", fr.h + 18).attr("text-anchor", "middle").attr("class", "num").text(opts.fmt(t));
-    });
-    rows.forEach(function (r, i) {
-      var y0 = i * rh;
-      var name = r.area.length > 58 ? r.area.slice(0, 56) + "…" : r.area;
-      fr.g.append("text").attr("x", 0).attr("y", y0 + 12).attr("class", "lab").text(name);
-      opts.draw(fr.g, r, x, y0 + 24);
-      fr.g.append("rect").attr("x", 0).attr("y", y0).attr("width", fr.w).attr("height", rh).attr("fill", "transparent")
-        .on("mousemove", function (ev) { showTip(opts.tip(r), ev); }).on("mouseleave", hideTip);
-    });
-  }
-  function drawAreas() {
-    var past = D.areas.past.slice().reverse();
-    rowsChart("arPast", past, {
-      x: d3.scaleLog().domain([0.55, 1.75]), ticks: [0.6, 0.8, 1, 1.25, 1.5], ref: 1, fmt: function (t) { return "×" + t; },
-      draw: function (g, r, x, cy) {
-        g.append("line").attr("x1", x(Math.exp(r.lo))).attr("x2", x(Math.exp(r.hi))).attr("y1", cy).attr("y2", cy).attr("stroke", css("--seq-2")).attr("stroke-width", 4).attr("stroke-linecap", "round");
-        g.append("circle").attr("cx", x(Math.exp(r.effect))).attr("cy", cy).attr("r", 5).attr("fill", css("--s1")).attr("stroke", css("--surface")).attr("stroke-width", 2);
-        g.append("text").attr("x", x(Math.exp(r.hi)) + 8).attr("y", cy).attr("dy", "0.32em").attr("class", "num").text("×" + Math.exp(r.effect).toFixed(2));
-      },
-      tip: function (r) { return "<b>" + esc(r.area) + "</b><br>Odds ×" + Math.exp(r.effect).toFixed(2) + " (90%: ×" + Math.exp(r.lo).toFixed(2) + "–×" + Math.exp(r.hi).toFixed(2) + ")<br>" + fmtInt(r.n) + " decided papers, 2024–2026"; }
-    });
-    drawAreasNow();
-  }
-  function drawAreasNow() {
+  /* ------------------------------------------------------------------ figure 2: rebuttal flow */
+  function drawFlow() {
     if (!P) return;
-    var rate = state.rate, by = new Map();
+    var ch = chart("flow");
+    var links = new Map(), left = new Map(), right = new Map(), n = 0, up = 0, down = 0;
     P.rows.forEach(function (o) {
-      if (!o.area || isNaN(o.mean)) return;
-      var a = by.get(o.area); if (!a) by.set(o.area, a = { area: o.area, n: 0, acc: 0, sum: 0 });
-      a.n++; a.sum += o.mean; a.acc += model.forecast(o.r, rate).p;
+      if (o.r.length !== 3 || o.r0.some(function (v) { return v == null; }) || o.r.some(function (v) { return v == null; })) return;
+      var a = m2(mean(o.r0)), b = m2(o.mean), k = a + ">" + b;
+      links.set(k, (links.get(k) || 0) + 1);
+      left.set(a, (left.get(a) || 0) + 1); right.set(b, (right.get(b) || 0) + 1);
+      n++; if (+b > +a) up++; else if (+b < +a) down++;
     });
-    var rows = Array.from(by.values()).filter(function (a) { return a.n >= 200; }).map(function (a) { a.share = a.acc / a.n; a.mean = a.sum / a.n; return a; })
-      .sort(function (a, b) { return b.share - a.share; });
-    var mx = d3.max(rows, function (r) { return r.share; });
-    rowsChart("arNow", rows, {
-      x: d3.scaleLinear().domain([0, Math.min(1, mx * 1.1)]), ticks: d3.ticks(0, Math.min(1, mx * 1.1), 4), ref: -1, fmt: d3.format(".0%"),
-      draw: function (g, r, x, cy) {
-        g.append("path").attr("d", barPath(0, cy - 6, x(r.share), 12, 4)).attr("fill", css("--s1"));
-        g.append("text").attr("x", x(r.share) + 6).attr("y", cy).attr("dy", "0.32em").attr("class", "num").text(pct(r.share));
-      },
-      tip: function (r) { return "<b>" + esc(r.area) + "</b><br>" + fmtInt(r.n) + " active papers · mean score " + r.mean.toFixed(2) + "<br>Expected accepted: " + fmtInt(Math.round(r.acc)) + " (" + pct(r.share) + ")"; }
+    var o = state.paper, mine = null;
+    if (o && o.r.length === 3 && o.r0.every(function (v) { return v != null; })) mine = m2(mean(o.r0)) + ">" + m2(o.mean);
+    function nodes(m, side, depth) {
+      return Array.from(m.keys()).sort(function (a, b) { return b - a; }).map(function (k) {
+        return { name: side + k, depth: depth, value: m.get(k), label: { position: depth === 0 ? "left" : "right", distance: 6, overflow: "none", width: 80, align: depth === 0 ? "right" : "left" }, itemStyle: { color: echarts.color.lerp((k - 1) / 3, [C("--gray-bar"), C("--blue")]), borderColor: C("--page") } };
+      });
+    }
+    var leftTot = {}; left.forEach(function (v, k) { leftTot[k] = v; });
+    var linkData = Array.from(links.entries()).map(function (e) {
+      var p = e[0].split(">"), dir = +p[1] > +p[0] ? 1 : +p[1] < +p[0] ? -1 : 0, isMine = e[0] === mine;
+      return { source: "Day one " + p[0], target: "Now " + p[1], value: e[1], a: p[0], b: p[1],
+        lineStyle: { color: dir > 0 ? C("--blue") : dir < 0 ? C("--orange") : C("--gray-bar"), opacity: isMine ? 0.95 : (dir === 0 ? 0.35 : 0.5) } };
     });
+    var top = linkData.filter(function (l) { return l.a !== l.b; }).sort(function (a, b) { return b.value - a.value; })[0];
+    ch.setOption(Object.assign(baseOpt(), {
+      title: title("Mean score on day one (left) and now (right)", fmt(n) + " active papers with three reviews. Blue: rose. Orange: fell. Grey: unchanged." + (mine ? " Darker band: the selected paper." : "")),
+      tooltip: tip({ trigger: "item", formatter: function (p) {
+        if (p.dataType === "edge") return "<b>" + p.data.a + " to " + p.data.b + "</b><br>" + fmt(p.data.value) + " papers, " + pct(p.data.value / leftTot[p.data.a], 1) + " of those that started at " + p.data.a;
+        return "<b>" + p.name.replace("Day one ", "Day one: ").replace("Now ", "Now: ") + "</b><br>" + fmt(p.value) + " papers";
+      } }),
+      series: [{ type: "sankey", left: 56, right: 56, top: 72, bottom: 8, nodeWidth: 16, nodeGap: 7, layoutIterations: 0, draggable: false,
+        data: nodes(left, "Day one ", 0).concat(nodes(right, "Now ", 1)), links: linkData, emphasis: { focus: "adjacency" },
+        label: { color: C("--ink"), fontSize: 13, fontFamily: FONT, overflow: "none", formatter: function (p) { return p.name.replace("Day one ", "").replace("Now ", ""); } },
+        }]
+    }), { notMerge: true });
+    $("flowCap").textContent = pct(up / n) + " of these papers ended with a higher mean and " + pct(down / n, 1) + " with a lower one. The most common change was " +
+      top.a + " to " + top.b + " (" + fmt(top.value) + " papers). Day one is the Nov 7, 2026 snapshot and the rebuttal closed on Nov 19. Each review is matched to the same reviewer on both dates.";
   }
 
-  /* ------------------------------------------------------------------ header + method */
-  function renderStats() {
-    var s = D.meta.summary.find(function (x) { return x.year === D.meta.current; });
-    var y27 = D.rebuttal.years[String(D.meta.current)];
-    var items = [
-      ["Submissions", fmtInt(s.N)], ["Still in the running", fmtInt(s.active)], ["Withdrawn or desk-rejected", fmtInt(s.withdrawn + s.desk)],
-      ["Reviews", fmtInt(s.reviews)], ["Reviews raised in the rebuttal", pct(y27.up)]
-    ];
-    $("stats").innerHTML = items.map(function (it) { return '<div class="stat"><div class="label">' + it[0] + '</div><div class="value">' + it[1] + "</div></div>"; }).join("");
-    $("genTime").textContent = "Data last built " + D.meta.generated + ". ICLR 2027 scores as of that date; day-one scores from the " + D.meta.first_snapshot + " snapshot.";
-    $("betaV").textContent = D.history.backtest.beta;
+  /* ------------------------------------------------------------------ math */
+  function renderMath() {
+    var f = model.forecast(state.edit);
+    if (!f) return;
+    var R = D.model.rate, N = D.model.n_reviewed, nAct = D.model.n_active, beta = D.model.beta;
+    var z = f.f.z, rk = f.f.ranks, names = ["mean", "min", "max"];
+    var who = state.paper ? "paper #" + state.paper.number : "the scores " + state.edit.join(", ");
+    var h = '<p class="small">Numbers below are for ' + who + ".</p>";
+    h += '<div class="math"><h3>1. Rank the scores among 2027 submissions</h3>';
+    h += "<p>All " + fmt(N) + " reviewed 2027 submissions are ranked three ways: by mean score, by lowest score and by highest score. Tied papers share the average rank. Each rank becomes a normal score:</p>";
+    h += '<div class="eq">' + tex("z_k = \\Phi^{-1}\\!\\left(\\frac{\\operatorname{rank}_k - \\tfrac12}{N}\\right),\\quad k \\in \\{\\text{mean},\\text{min},\\text{max}\\},\\quad N = " + texNum(fmt(N))) + "</div>";
+    h += '<div class="eq">' + tex(names.map(function (k, i) {
+      return "z_{\\text{" + k + "}} = \\Phi^{-1}\\!\\left(\\tfrac{" + texNum(fmt(rk[i].mid)) + "}{" + texNum(fmt(rk[i].n)) + "}\\right) = " + z[i].toFixed(2);
+    }).join(",\\quad ")) + "</div>";
+    h += '<p class="small">Using ranks makes years with different rating scales comparable. ICLR used 1–10 until 2021, {1, 3, 5, 6, 8, 10} in 2022–2025, {0, 2, 4, 6, 8, 10} in 2026 and 1–4 in 2027.</p></div>';
+
+    h += '<div class="math"><h3>2. Fit one logistic regression per past year</h3>';
+    h += "<p>For each year y from 2018 to 2026, a logistic regression predicts accept or reject from the same three normal scores. Before fitting, past reviews are moved to the 2027 scale (each review keeps its rank among that year's reviews and takes the 2027 score at the same rank), and each paper keeps three reviews chosen at random, as in 2027.</p>";
+    h += '<div class="eq">' + tex("\\tilde s = F_{2027}^{-1}\\big(\\hat F_y(s)\\big),\\qquad P_y(\\text{accept}) = \\sigma\\!\\big(a_y + \\beta\\,(w_{y,1} z_{\\text{mean}} + w_{y,2} z_{\\text{min}} + w_{y,3} z_{\\text{max}})\\big),\\qquad \\sigma(x) = \\tfrac{1}{1+e^{-x}}") + "</div>";
+    h += "<p>β = " + beta + " shrinks all weights so the forecasts are not overconfident. It was chosen by log-loss on 2020–2026, with each year scored by a value chosen without it. The intercepts a<sub>y</sub> come from step 4.</p></div>";
+
+    h += '<div class="math"><h3>3. Forecast how many papers ICLR 2027 will accept</h3>';
+    h += "<p>Let r<sub>t</sub> be the share of reviewed submissions (submissions minus desk rejections) accepted in year t. If log r<sub>t</sub> for 2018–2026 are independent draws from a normal distribution with unknown mean and variance, the forecast for 2027 is a Student-t distribution:</p>";
+    h += '<div class="eq">' + tex("\\log r_{2027} \\sim t_{" + R.df + "}\\!\\left(m,\\ s\\sqrt{1+\\tfrac{1}{" + R.n + "}}\\right),\\qquad m = \\frac{1}{" + R.n + "}\\sum_{t=2018}^{2026}\\log r_t = \\log " + R.median.toFixed(3) + ",\\qquad s = " + R.s.toFixed(3)) + "</div>";
+    h += "<p>Median " + pct(R.median, 1) + ", 80% interval " + pct(R.q10, 1) + "–" + pct(R.q90, 1) + ": about " + fmt(R.median * N) + " accepted papers (" + fmt(R.q10 * N) + "–" + fmt(R.q90 * N) +
+      "). The distribution is represented by nine equally likely rates r<sub>1</sub>, …, r<sub>9</sub>. Of four ways to forecast next year's rate, this one had the smallest error on 2019–2026:</p>";
+    h += '<table class="yrs num"><tr><th>Forecast of next year\'s rate</th><th>RMS error of log rate</th></tr>' + R.candidates.map(function (c) { return "<tr><td>" + esc(c.name) + "</td><td>" + c.rmse.toFixed(3) + "</td></tr>"; }).join("") + "</table>";
+    h += '<div class="chart" id="rateChart" style="height:300px;margin-top:12px"></div></div>';
+
+    h += '<div class="math"><h3>4. Set each intercept from the number of acceptances</h3>';
+    h += "<p>For each year's regression and each rate r<sub>j</sub>, the intercept is chosen so that the " + fmt(nAct) + " active papers are expected to produce r<sub>j</sub>N acceptances:</p>";
+    h += '<div class="eq">' + tex("\\sum_{i\\,\\in\\,\\text{active}} \\sigma\\!\\big(a_y(r_j) + \\beta\\,\\mathbf{w}_y^{\\top}\\mathbf{z}_i\\big) = r_j N") + "</div>";
+    h += '<p class="small">Papers that will still withdraw are counted as active. Most have low scores and add little to the sum.</p></div>';
+
+    h += '<div class="math"><h3>5. Average</h3>';
+    h += '<div class="eq">' + tex("P(\\text{accept}) = \\frac{1}{81}\\sum_{y=2018}^{2026}\\ \\sum_{j=1}^{9} \\sigma\\!\\big(a_y(r_j) + \\beta\\,\\mathbf{w}_y^{\\top}\\mathbf{z}\\big) = " + f.p.toFixed(3)) + "</div>";
+    h += "<p>The 80% interval (" + pct(f.lo) + "–" + pct(f.hi) + ") is the 10th to 90th percentile of the 81 terms. By year:</p>";
+    h += '<table class="yrs num"><tr><th>Regression fit on</th><th>β w<sub>y</sub>·z</th><th>a<sub>y</sub> at median r</th><th>P<sub>y</sub>, averaged over r</th></tr>' +
+      f.per.map(function (d) { return "<tr><td>ICLR " + d.year + "</td><td>" + d.lin.toFixed(2) + "</td><td>" + d.aMid.toFixed(2) + "</td><td>" + pct(d.p, 1) + "</td></tr>"; }).join("") + "</table></div>";
+    $("mathBody").innerHTML = h;
+    drawRate();
   }
 
-  function renderRate() {
-    var r = state.rate;
-    $("ratev").textContent = pct(r, 1);
-    $("ratec").textContent = "≈ " + fmtInt(Math.round(r * D.model.n_sub)) + " papers";
+  function drawRate() {
+    var R = D.model.rate;
+    if (charts.rateChart) { charts.rateChart.dispose(); delete charts.rateChart; }
+    var ch = chart("rateChart");
+    ch.setOption(Object.assign(baseOpt(), {
+      title: title("Share of reviewed submissions accepted", "2018–2026 actual. 2027: 80% interval (bar) and the nine rates used (dots)."),
+      grid: { left: 58, right: 20, top: 66, bottom: 36 },
+      xAxis: axis("", { type: "value", min: 2017.5, max: 2027.5, interval: 1, splitLine: { show: false }, axisLabel: lab(function (v) { return Number.isInteger(v) ? String(v) : ""; }) }),
+      yAxis: axis("", { type: "value", min: 0.2, max: 0.4, axisLabel: lab(pctAxis) }),
+      tooltip: tip({ trigger: "item", formatter: function (p) {
+        if (p.seriesName === "Actual") return "<b>ICLR " + p.value[0] + "</b><br>" + pct(p.value[1], 1) + " of reviewed submissions accepted";
+        if (p.seriesName === "Rates used") return "<b>2027, one of nine equally likely rates</b><br>" + pct(p.value[1], 1) + " (" + fmt(p.value[1] * D.model.n_reviewed) + " papers)";
+        if (p.seriesName === "Interval") return "<b>2027 forecast</b><br>Median " + pct(R.median, 1) + "<br>80% interval " + pct(R.q10, 1) + "–" + pct(R.q90, 1);
+        return "";
+      } }),
+      series: [
+        { name: "Mean of 2018–2026", type: "line", data: [[2017.6, R.median], [2027.4, R.median]], symbol: "none", silent: true, lineStyle: { color: C("--ink-3"), width: 1, type: "dashed" } },
+        { name: "Actual", type: "line", data: R.years.map(function (y, i) { return [y, R.rates[i]]; }), symbolSize: 9, lineStyle: { color: C("--blue"), width: 2 }, itemStyle: { color: C("--blue"), borderColor: C("--page"), borderWidth: 2 } },
+        { name: "Interval", type: "custom", data: [[2027, R.q10, R.q90]], z: 3, renderItem: function (params, api) {
+          var a = api.coord([2027, api.value(1)]), b = api.coord([2027, api.value(2)]);
+          return { type: "rect", shape: { x: a[0] - 9, y: b[1], width: 18, height: a[1] - b[1], r: 4 }, style: { fill: C("--blue-soft") } };
+        } },
+        { name: "Rates used", type: "scatter", data: R.nodes.map(function (v) { return [2027, v]; }), symbolSize: 7, z: 4, itemStyle: { color: C("--orange"), borderColor: C("--page"), borderWidth: 1 } }
+      ]
+    }), { notMerge: true });
   }
 
-  function rerenderAll() { Object.keys(charts).forEach(function (k) { try { charts[k](); } catch (e) { console.error(k, e); } }); }
+  /* ------------------------------------------------------------------ figure 3: calibration */
+  function drawCalib() {
+    var B = D.history.backtest, ch = chart("calib");
+    var maxN = Math.max.apply(null, B.bins.map(function (b) { return b.n; }));
+    ch.setOption(Object.assign(baseOpt(), {
+      title: title("Forecast vs. share accepted", "ICLR 2020–2026, each year forecast from earlier years only"),
+      grid: { left: 58, right: 20, top: 66, bottom: 52 },
+      xAxis: axis("Forecast", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
+      yAxis: axis("Accepted", { type: "value", min: 0, max: 1, nameGap: 44, axisLabel: lab(pctAxis) }),
+      tooltip: tip({ trigger: "item", formatter: function (p) {
+        if (p.seriesName !== "Groups of papers") return "";
+        var b = p.data.b;
+        return "<b>Forecast " + pct(b.lo) + "–" + pct(b.hi) + "</b><br>" + fmt(b.n) + " papers<br>Average forecast " + pct(b.pred, 1) + "<br>Accepted " + pct(b.obs, 1);
+      } }),
+      series: [
+        { name: "Forecast = outcome", type: "line", data: [[0, 0], [1, 1]], symbol: "none", silent: true, lineStyle: { color: C("--line-2"), width: 1.5 } },
+        { name: "Groups of papers", type: "scatter", data: B.bins.map(function (b) { return { value: [b.pred, b.obs], b: b }; }),
+          symbolSize: function (v, p) { return 8 + 22 * Math.sqrt(p.data.b.n / maxN); },
+          itemStyle: { color: C("--blue"), opacity: 0.85, borderColor: C("--page"), borderWidth: 1.5 } }
+      ]
+    }), { notMerge: true });
+    var Y = B.years, avg = function (k) { return Y.reduce(function (s, r) { return s + r[k]; }, 0) / Y.length; };
+    var b3 = B.bins.find(function (b) { return Math.abs(b.lo - 0.3) < 1e-9; }), b8 = B.bins.find(function (b) { return Math.abs(b.lo - 0.8) < 1e-9; });
+    $("calibText").textContent = "Each year from 2020 to 2026 was forecast using only earlier years, including the acceptance-rate forecast. Of papers given 30–40%, " + pct(b3.obs) + " were accepted; of papers given 80–90%, " + pct(b8.obs) +
+      ". The mean Brier score was " + avg("brier").toFixed(3) + ", against " + avg("base_brier").toFixed(3) + " for giving every paper its year's acceptance rate. 2026 was the hardest year (" + Y[Y.length - 1].brier.toFixed(3) + ").";
+    $("calibTable").innerHTML = "<tr><th>Year</th><th>Rate forecast</th><th>Actual rate</th><th>AUC</th><th>Brier</th></tr>" + Y.map(function (r) {
+      return "<tr><td>" + r.year + "</td><td>" + pct(r.rate_pred, 1) + "</td><td>" + pct(r.rate_true, 1) + "</td><td>" + r.auc.toFixed(3) + "</td><td>" + r.brier.toFixed(3) + "</td></tr>";
+    }).join("");
+  }
+
+  /* ------------------------------------------------------------------ figure 4: acceptance by rank */
+  function rebin(rows, w) {
+    var out = [];
+    for (var i = 0; i * w < 1 - 1e-9; i++) {
+      var a = i * w, sel = rows.filter(function (r) { return r[0] >= a && r[0] < a + w; });
+      var n = sel.reduce(function (s, r) { return s + r[2]; }, 0);
+      if (n >= 15) out.push([+(a + w / 2).toFixed(3), sel.reduce(function (s, r) { return s + r[1] * r[2]; }, 0) / n, n]);
+    }
+    return out;
+  }
+  function band(y, a, b) {
+    var rows = D.history.curves[y].filter(function (r) { return r[0] >= a && r[0] < b; }), n = rows.reduce(function (s, r) { return s + r[2]; }, 0);
+    return rows.reduce(function (s, r) { return s + r[1] * r[2]; }, 0) / n;
+  }
+  function drawCurves() {
+    var Cv = D.history.curves, ch = chart("curves"), years = Object.keys(Cv).sort();
+    var ramp = function (i) { return echarts.color.lerp(0.2 + 0.8 * i / (years.length - 1), [C("--blue-soft"), C("--blue"), "#0d366b"]); };
+    ch.setOption(Object.assign(baseOpt(), {
+      title: title("Share of decided papers accepted, by rank within their year", "Rank by mean score among reviewed submissions. Darker blue: later years. 2026 in orange."),
+      grid: { left: 60, right: 54, top: 70, bottom: 92 },
+      legend: { bottom: 0, type: "scroll", textStyle: { color: C("--ink-2"), fontSize: 12 }, itemWidth: 18, itemHeight: 4 },
+      toolbox: tools({ dataZoom: { yAxisIndex: "none", title: { zoom: "Box zoom", back: "Undo zoom" } }, restore: { title: "Reset" }, saveAsImage: { title: "Save PNG", pixelRatio: 2 } }),
+      dataZoom: [{ type: "inside", xAxisIndex: 0, filterMode: "none" }],
+      xAxis: axis("Rank, as the share of papers ranked higher", { type: "value", min: 0, max: 1, nameGap: 30, axisLabel: lab(pctAxis) }),
+      yAxis: axis("Accepted", { type: "value", min: 0, max: 1, nameGap: 44, axisLabel: lab(pctAxis) }),
+      tooltip: tip({ trigger: "axis", axisPointer: { type: "line", lineStyle: { color: C("--ink-3") } }, formatter: function (ps) {
+        if (!ps.length) return "";
+        var x = ps[0].value[0];
+        return "<b>Papers with " + Math.round((x - 0.025) * 100) + "–" + Math.round((x + 0.025) * 100) + "% ranked above them</b><br>" + ps.slice().sort(function (a, b) { return b.value[1] - a.value[1]; }).map(function (p) {
+          return '<span style="display:inline-block;width:12px;height:4px;background:' + p.color + ';margin-right:6px;vertical-align:middle"></span>' + p.seriesName + ": " + pct(p.value[1]) + " accepted";
+        }).join("<br>");
+      } }),
+      series: years.map(function (y, i) {
+        var hl = y === "2025" || y === "2026", col = y === "2026" ? C("--orange") : ramp(i);
+        return { name: y, type: "line", data: rebin(Cv[y], 0.05), smooth: 0.25, showSymbol: false, symbolSize: 7,
+          lineStyle: { width: hl ? 3 : 1.6, color: col }, itemStyle: { color: col },
+          emphasis: { focus: "series", lineStyle: { width: 4 } }, blur: { lineStyle: { opacity: 0.15 } },
+          endLabel: { show: hl, formatter: y, color: C("--ink"), fontSize: 12 } };
+      })
+    }), { notMerge: true });
+    $("curvesCap").textContent = "In 2025, " + pct(band("2025", 0, 0.1)) + " of papers in the top 10% were accepted, " + pct(band("2025", 0.3, 0.4)) + " of papers ranked 30–40%, and " + pct(band("2025", 0.5, 0.6)) +
+      " of papers ranked 50–60%. 2026 had the shallowest curve: " + pct(band("2026", 0.1, 0.2)) + " at 10–20% and " + pct(band("2026", 0.5, 0.6)) +
+      " at 50–60%. Its scale had no middle score (0, 2, 4, 6, 8, 10), and rebuttal score increases were reversed after the Nov 27, 2025 OpenReview security incident. Withdrawn papers count toward rank but not toward the share accepted.";
+  }
+
+  /* ------------------------------------------------------------------ text */
+  function renderText() {
+    var s = D.meta.summary.find(function (x) { return x.year === D.meta.current; }), R = D.model.rate, N = D.model.n_reviewed;
+    $("lede").textContent = fmt(s.active) + " of the " + fmt(s.N) + " ICLR 2027 submissions are still under review. Based on 2018–2026, ICLR should accept about " + fmt(R.median * N) +
+      " of them (80% interval " + fmt(R.q10 * N) + "–" + fmt(R.q90 * N) + "). Look up a paper to see its chance of acceptance, how its scores changed in the rebuttal, and how the number is computed.";
+    var aucs = D.history.backtest.years.map(function (r) { return r.auc; });
+    $("limitsText").textContent = "The forecast uses only numeric scores. Area chairs also read the reviews and the discussion, which is why papers with identical scores get different decisions; in the backtests, scores alone separated accepted from rejected papers with an AUC of " +
+      Math.min.apply(null, aucs).toFixed(2) + "–" + Math.max.apply(null, aucs).toFixed(2) + ". Reviewers can still change scores before decisions. ICLR 2026 is included even though its rebuttal increases were reversed, which makes it the least predictable year.";
+    $("genTime").textContent = "Data built " + D.meta.generated + ".";
+  }
+
+  /* ------------------------------------------------------------------ theme */
+  function redrawAll() {
+    Object.keys(charts).forEach(function (k) { charts[k].dispose(); delete charts[k]; });
+    if (!model) return;
+    drawCalib(); drawCurves();
+    if (P) update(); else renderMath();
+  }
+  (function () {
+    var t = "light";
+    try { t = localStorage.getItem("pf-theme") || "light"; } catch (e) { /* storage unavailable */ }
+    document.documentElement.setAttribute("data-theme", t);
+    $("theme").textContent = t === "dark" ? "Light mode" : "Dark mode";
+    $("theme").addEventListener("click", function () {
+      var nt = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nt);
+      $("theme").textContent = nt === "dark" ? "Light mode" : "Dark mode";
+      try { localStorage.setItem("pf-theme", nt); } catch (e) { /* storage unavailable */ }
+      redrawAll();
+    });
+  })();
 
   /* ------------------------------------------------------------------ boot */
   bindSearch();
   Promise.all(["meta", "model", "history", "rebuttal", "areas"].map(load)).then(function (res) {
     D.meta = res[0]; D.model = res[1]; D.history = res[2]; D.rebuttal = res[3]; D.areas = res[4];
     model = new PF.Model(D.model);
-    state.rate = D.model.default_rate;
-    $("rate").value = state.rate;
-    renderRate(); renderStats();
-    var sel = $("yearSel");
-    Object.keys(D.history.curves).sort().reverse().forEach(function (y) { var o = document.createElement("option"); o.value = y; o.textContent = "ICLR " + y; sel.appendChild(o); });
-    sel.value = "2025";
-    sel.addEventListener("change", function () { charts.curveChart(); });
-    charts.tlChart = drawTimeline; charts.posChart = drawPosition; charts.mxChart = drawMatrix;
-    charts.curveChart = drawCurves; charts.aucChart = drawAUC; charts.relChart = drawReliability; charts.brChart = drawBrier;
-    charts.roChart = drawRosetta; charts.grChart = drawGrowth; charts.arPast = drawAreas;
-    rerenderAll();
-    $("rate").addEventListener("input", function () {
-      state.rate = +$("rate").value; renderRate(); renderPaper();
-      charts.fieldChart && charts.fieldChart(); drawGrowth(); drawAreasNow();
-    });
+    renderText(); drawCalib(); drawCurves(); renderMath();
     return load("papers");
   }).then(function (raw) {
     P = prepPapers(raw);
-    $("loadstate").textContent = fmtInt(P.rows.length) + " active papers loaded.";
-    charts.fieldChart = drawField;
-    drawField(); drawAreasNow();
+    $("loadstate").textContent = fmt(P.rows.length) + " papers loaded.";
     var h = decodeURIComponent(location.hash.slice(1));
     if (/^\d+$/.test(h) && P.byNum.get(h)) pick(P.byNum.get(h));
-    else if (/^manual=[1-4]{1,6}$/.test(h)) startManual(h.slice(7).split("").map(Number));
+    else if (/^scores=[1-4]{1,6}$/.test(h)) setManual(h.slice(7).split("").map(Number), false);
+    else update();
   }).catch(function (e) {
     console.error(e);
     $("loadstate").textContent = "Could not load the data: " + e.message;
   });
-
   var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(rerenderAll, 150); });
-
-  // highlight the section in view
-  var links = Array.from(document.querySelectorAll("nav.toc a"));
-  var io = new IntersectionObserver(function (ents) {
-    ents.forEach(function (e) {
-      if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  document.querySelectorAll("section.block").forEach(function (s) { io.observe(s); });
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { Object.keys(charts).forEach(function (k) { charts[k].resize(); }); }, 120); });
 })();

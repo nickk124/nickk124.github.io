@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import brentq
 from scipy.stats import norm, rankdata
+from scipy.stats import t as student_t
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 
@@ -51,6 +52,9 @@ TIMELINE = {
 }
 RATE_GRID = [round(x, 3) for x in np.arange(0.15, 0.4001, 0.005)]
 N_DRAWS = 6
+BT_DRAWS = 3
+RATE_NODES = 9
+RATE_FROM = 2018
 RNG = np.random.default_rng(20261121)
 
 
@@ -178,6 +182,52 @@ def quota_intercept(s, k):
     return brentq(lambda a: sigmoid(a + s).sum() - k, -60, 60)
 
 
+def reviewed_rate(s):
+    return s["accepted"] / (s["N"] - s["desk"])
+
+
+def rate_model(by_year, upto):
+    """Predictive distribution for year `upto`'s acceptance rate from years RATE_FROM..upto-1.
+
+    log r_t ~ Normal(mu, sigma^2) independently across years, with the usual noninformative
+    prior, gives a Student-t predictive for the next year:
+        log r_next ~ t_{n-1}( m, s * sqrt(1 + 1/n) ),
+    where m and s are the sample mean and standard deviation of log r_t.
+    The distribution is represented by RATE_NODES equally likely quantile nodes.
+    """
+    ys = list(range(RATE_FROM, upto))
+    r = np.array([reviewed_rate(by_year[y]) for y in ys])
+    l = np.log(r)
+    n = len(l)
+    m = float(l.mean())
+    s = float(l.std(ddof=1)) if n > 1 else 0.1
+    df = max(n - 1, 1)
+    scale = s * math.sqrt(1 + 1 / n)
+    q = (np.arange(RATE_NODES) + 0.5) / RATE_NODES
+    nodes = np.clip(np.exp(m + scale * student_t.ppf(q, df)), RATE_GRID[0], RATE_GRID[-1])
+    return {"years": ys, "rates": r, "n": n, "m": m, "s": s, "df": df, "scale": scale, "nodes": nodes,
+            "q10": float(np.exp(m + scale * student_t.ppf(0.1, df))), "q90": float(np.exp(m + scale * student_t.ppf(0.9, df)))}
+
+
+def rate_candidates(by_year):
+    """One-year-ahead errors of simple rate forecasts, 2019-2026 (log scale)."""
+    ys = list(range(RATE_FROM, CUR))
+    r = np.array([reviewed_rate(by_year[y]) for y in ys])
+    N = np.array([by_year[y]["N"] for y in ys], float)
+    cands = {
+        "Last year's rate": lambda i: r[i - 1],
+        "Mean of the last 3 years": lambda i: r[max(0, i - 3):i].mean(),
+        "Mean of all years since 2018 (used)": lambda i: math.exp(np.log(r[:i]).mean()),
+        "Trend on conference size": lambda i: math.exp(np.polyval(np.polyfit(np.log(N[:i]), np.log(r[:i]), 1), math.log(N[i]))) if i >= 3 else r[i - 1],
+    }
+    out = []
+    for name, f in cands.items():
+        e = [math.log(f(i) / r[i]) for i in range(1, len(ys))]
+        out.append({"name": name, "rmse": round(float(np.sqrt(np.mean(np.square(e)))), 4),
+                    "mae": round(float(np.mean(np.abs(e))), 4)})
+    return out
+
+
 # ----------------------------------------------------------------------------- main build
 
 def main():
@@ -237,29 +287,37 @@ def main():
         })
         print("regime", y, regimes[-1], flush=True)
 
-    # ---- backtest: forecast year Y from regimes of years < Y, on the 2027 scale.
-    # The decided pool plays the role of 2027's still-active papers. The quota uses the
-    # previous year's acceptance rate, as a forecaster would have to. One temperature
-    # (beta, which shrinks all weights) is chosen leave-one-year-out by log-loss.
+    # ---- acceptance-rate model: share of reviewed (not desk-rejected) submissions accepted.
+    # log r_t is treated as exchangeable across years since 2018; the forecast for the next
+    # year is the Student-t predictive distribution, represented by equally likely nodes.
     by_year = {s["year"]: s for s in summary}
+    rate_cands = rate_candidates(by_year)
+
+    # ---- backtest: forecast year Y from regimes of years < Y, on the 2027 scale.
+    # The decided pool plays the role of 2027's still-active papers. The number of
+    # acceptances comes from the rate model fit on years < Y. One temperature (beta,
+    # which shrinks all weights) is chosen leave-one-year-out by log-loss.
     cases = []
     for Y in range(2020, CUR):
         prev = [np.array(r["w_coarse"]) for r in regimes if r["year"] < Y]
-        rate_prev = by_year[Y - 1]["accepted"] / by_year[Y - 1]["N"]
-        for cd in coarse_cache[Y]:
+        rm = rate_model(by_year, Y)
+        n_rev = by_year[Y]["N"] - by_year[Y]["desk"]
+        for cd in coarse_cache[Y][:BT_DRAWS]:
             dd = cd[cd.status.isin(DECIDED) & cd.z_mean.notna()]
             cases.append({"Y": Y, "Z": dd[["z_mean", "z_mn", "z_mx"]].values, "y": dd.acc.values.astype(int),
-                          "k_prev": rate_prev * len(cd), "k_true": float(dd.acc.sum()), "prev": prev})
+                          "ks": [float(r) * n_rev for r in rm["nodes"]], "prev": prev, "rm": rm})
 
-    def predict(case, beta, k):
+    def predict(case, beta):
         ps = []
         for w in case["prev"]:
             s = case["Z"] @ (beta * w)
-            ps.append(sigmoid(quota_intercept(s, k) + s))
+            for k in case["ks"]:
+                ps.append(sigmoid(quota_intercept(s, k) + s))
         return np.mean(ps, axis=0)
 
-    betas = [round(b, 2) for b in np.arange(0.5, 1.21, 0.05)]
-    preds = {b: [predict(c, b, c["k_prev"]) for c in cases] for b in betas}
+    betas = [round(b, 2) for b in np.arange(0.6, 1.01, 0.1)]
+    preds = {b: [predict(c, b) for c in cases] for b in betas}
+    print("backtest predictions done", flush=True)
     ll = {b: {} for b in betas}
     for b in betas:
         for c, p in zip(cases, preds[b]):
@@ -274,8 +332,11 @@ def main():
         p = np.concatenate([preds[bY][i] for i in idx]); yv = np.concatenate([cases[i]["y"] for i in idx])
         p1 = np.concatenate([preds[1.0][i] for i in idx])
         pooled.append((p, yv)); pooled_raw.append((p1, yv))
-        row = {"year": Y, "beta": bY, "rate_prev": round(by_year[Y - 1]["accepted"] / by_year[Y - 1]["N"], 4),
-               "rate_true": round(by_year[Y]["accepted"] / by_year[Y]["N"], 4),
+        rm = cases[idx[0]]["rm"]
+        row = {"year": Y, "beta": bY,
+               "rate_pred": round(float(np.median(rm["nodes"])), 4),
+               "rate_lo": round(float(rm["q10"]), 4), "rate_hi": round(float(rm["q90"]), 4),
+               "rate_true": round(by_year[Y]["accepted"] / (by_year[Y]["N"] - by_year[Y]["desk"]), 4),
                "auc": round(float(roc_auc_score(yv, p)), 4), "brier": round(float(brier_score_loss(yv, p)), 4),
                "brier_uncal": round(float(brier_score_loss(yv, p1)), 4),
                "base_brier": round(float(brier_score_loss(yv, np.full(len(yv), yv.mean()))), 4),
@@ -288,27 +349,35 @@ def main():
         for lo, hi in zip(edges[:-1], edges[1:]):
             m = (p >= lo) & (p < hi)
             if m.sum():
-                backtest[key].append({"lo": lo, "hi": min(hi, 1), "n": int(round(m.sum() / N_DRAWS)),
+                backtest[key].append({"lo": lo, "hi": min(hi, 1), "n": int(round(m.sum() / BT_DRAWS)),
                                       "pred": round(float(p[m].mean()), 4), "obs": round(float(yv[m].mean()), 4)})
     print("beta*", beta_star, flush=True)
 
-    # ---- 2027 pool tables and quota intercepts (weights already scaled by beta*)
+    # ---- 2027: rate model, pool tables and quota intercepts (weights scaled by beta*)
+    rm27 = rate_model(by_year, CUR)
     for reg in regimes:
         reg["w"] = [round(float(x) * beta_star, 4) for x in reg["w_coarse"]]
     zt = {c: ecdf_table(cur_pool[c].values) for c in ("mean", "mn", "mx")}
     active = cur[(cur.status == "active") & cur.z_mean.notna()]
     Z_active = active[["z_mean", "z_mn", "z_mx"]].values
     n_sub = len(cur)
+    n_reviewed = int(len(cur) - (cur.status == "desk").sum())
     for reg in regimes:
         s = Z_active @ np.array(reg["w"])
-        reg["a"] = [round(quota_intercept(s, r * n_sub), 4) for r in RATE_GRID]
+        reg["a"] = [round(quota_intercept(s, r * n_reviewed), 4) for r in RATE_GRID]
+        reg["a_nodes"] = [round(quota_intercept(s, float(r) * n_reviewed), 4) for r in rm27["nodes"]]
 
-    # ---- per-paper forecast at the default rate (used for area summaries)
-    # ICLR accepted 27-32% of all submissions in 2022-2026; 0.28 sits toward the recent end.
-    default_rate = 0.28
-    i_def = RATE_GRID.index(default_rate)
-    P = np.mean([sigmoid(reg["a"][i_def] + Z_active @ np.array(reg["w"])) for reg in regimes], axis=0)
+    # ---- per-paper forecast averaged over regimes and rate nodes (used for area summaries)
+    P = np.mean([sigmoid(a + Z_active @ np.array(reg["w"])) for reg in regimes for a in reg["a_nodes"]], axis=0)
     active = active.assign(p=P)
+    rate_out = {
+        "basis": "accepted / (submissions - desk rejections)", "from": RATE_FROM,
+        "years": rm27["years"], "rates": [round(float(r), 4) for r in rm27["rates"]],
+        "m": round(float(rm27["m"]), 5), "s": round(float(rm27["s"]), 5), "n": rm27["n"], "df": rm27["df"],
+        "scale": round(float(rm27["scale"]), 5), "nodes": [round(float(r), 4) for r in rm27["nodes"]],
+        "median": round(float(np.exp(rm27["m"])), 4), "q10": round(float(rm27["q10"]), 4), "q90": round(float(rm27["q90"]), 4),
+        "n_reviewed": n_reviewed, "candidates": rate_cands,
+    }
 
     # ---- acceptance curves per year (actual scale): accept share by rank-from-top bins
     curves = {}
@@ -350,12 +419,12 @@ def main():
 
     meta = {
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "current": CUR, "summary": summary, "default_rate": default_rate, "rate_grid": RATE_GRID,
+        "current": CUR, "summary": summary, "rate_grid": RATE_GRID,
         "shares2027": [round(float(s), 4) for s in shares],
         "first_snapshot": FIRST_SNAPSHOT[CUR],
     }
-    model = {"z": zt, "regimes": regimes, "n_sub": n_sub, "n_active": int(len(active)),
-             "rate_grid": RATE_GRID, "default_rate": default_rate}
+    model = {"z": zt, "regimes": regimes, "n_sub": n_sub, "n_reviewed": n_reviewed, "n_active": int(len(active)),
+             "rate_grid": RATE_GRID, "rate": rate_out, "beta": beta_star}
     history = {"curves": curves, "outcomes": outcomes, "rosetta": {"tops": tops, "years": rosetta},
                "backtest": backtest}
 

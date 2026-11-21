@@ -23,9 +23,13 @@
 
   function sigmoid(x) { return 1 / (1 + Math.exp(-x)); }
   function round4(x) { return Math.round(x * 10000) / 10000; }
+  function quantile(sorted, q) {
+    var i = (sorted.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
+  }
 
-  // Mid-rank normal score of value v in a value/count table (same as scipy rankdata average).
-  function zOf(tab, v) {
+  // Mid-rank of value v in a value/count table, and its normal score (scipy rankdata "average").
+  function rankOf(tab, v) {
     v = round4(v);
     var below = 0, eq = 0, n = 0;
     for (var i = 0; i < tab.v.length; i++) {
@@ -34,53 +38,46 @@
       if (tab.v[i] < v - 1e-9) below += c;
       else if (Math.abs(tab.v[i] - v) < 1e-9) eq += c;
     }
-    var u = eq > 0 ? (below + 0.5 * eq) / n : (below + 0.5) / (n + 1);
-    u = Math.min(Math.max(u, 0.5 / n), 1 - 0.5 / n);
-    return invNorm(u);
+    var mid = eq > 0 ? below + 0.5 * eq : below + 0.5;   // rank - 1/2
+    var u = Math.min(Math.max(mid / n, 0.5 / n), 1 - 0.5 / n);
+    return { mid: mid, n: n, u: u, z: invNorm(u) };
   }
 
-  function Model(m) {
-    this.m = m;
-    this.grid = m.rate_grid;
-    this.cache = {};
-  }
-
-  Model.prototype.intercept = function (reg, rate) {
-    var g = this.grid, a = reg.a;
-    if (rate <= g[0]) return a[0];
-    if (rate >= g[g.length - 1]) return a[a.length - 1];
-    var i = 0;
-    while (g[i + 1] < rate) i++;
-    var t = (rate - g[i]) / (g[i + 1] - g[i]);
-    return a[i] * (1 - t) + a[i + 1] * t;
-  };
+  function Model(m) { this.m = m; this.cache = {}; }
 
   Model.prototype.features = function (ratings) {
     var r = ratings.filter(function (x) { return x != null && !isNaN(x); });
     if (!r.length) return null;
     var mean = r.reduce(function (s, x) { return s + x; }, 0) / r.length;
-    var key = mean.toFixed(4) + "|" + Math.min.apply(null, r) + "|" + Math.max.apply(null, r);
-    if (this.cache[key]) return this.cache[key];
-    var z = [zOf(this.m.z.mean, mean), zOf(this.m.z.mn, Math.min.apply(null, r)), zOf(this.m.z.mx, Math.max.apply(null, r))];
-    this.cache[key] = { mean: mean, min: Math.min.apply(null, r), max: Math.max.apply(null, r), z: z };
+    var mn = Math.min.apply(null, r), mx = Math.max.apply(null, r);
+    var key = mean.toFixed(4) + "|" + mn + "|" + mx;
+    if (!this.cache[key]) {
+      var rk = [rankOf(this.m.z.mean, mean), rankOf(this.m.z.mn, mn), rankOf(this.m.z.mx, mx)];
+      this.cache[key] = { mean: mean, min: mn, max: mx, ranks: rk, z: rk.map(function (x) { return x.z; }) };
+    }
     return this.cache[key];
   };
 
-  // Forecast for one score vector at an assumed acceptance rate (share of all submissions).
-  Model.prototype.forecast = function (ratings, rate) {
+  // P(accept) averaged over past-year decision rules (regimes) and the acceptance-rate
+  // forecast (equally likely nodes). lo/hi: 10th/90th percentile over all combinations.
+  Model.prototype.forecast = function (ratings) {
     var f = this.features(ratings);
     if (!f) return null;
-    var self = this;
-    var per = this.m.regimes.map(function (reg) {
-      var s = reg.w[0] * f.z[0] + reg.w[1] * f.z[1] + reg.w[2] * f.z[2];
-      return { year: reg.year, p: sigmoid(self.intercept(reg, rate) + s) };
+    var all = [], per = [];
+    this.m.regimes.forEach(function (reg) {
+      var lin = reg.w[0] * f.z[0] + reg.w[1] * f.z[1] + reg.w[2] * f.z[2];
+      var ps = reg.a_nodes.map(function (a) { return sigmoid(a + lin); });
+      var py = ps.reduce(function (s, x) { return s + x; }, 0) / ps.length;
+      per.push({ year: reg.year, lin: lin, aMid: reg.a_nodes[Math.floor(reg.a_nodes.length / 2)], p: py,
+        pmin: Math.min.apply(null, ps), pmax: Math.max.apply(null, ps) });
+      all.push.apply(all, ps);
     });
-    var ps = per.map(function (d) { return d.p; });
+    var sorted = all.slice().sort(function (a, b) { return a - b; });
     return {
-      p: ps.reduce(function (s, x) { return s + x; }, 0) / ps.length,
-      lo: Math.min.apply(null, ps), hi: Math.max.apply(null, ps), per: per, f: f
+      p: all.reduce(function (s, x) { return s + x; }, 0) / all.length,
+      lo: quantile(sorted, 0.1), hi: quantile(sorted, 0.9), per: per, f: f
     };
   };
 
-  global.PF = { Model: Model, invNorm: invNorm, sigmoid: sigmoid, zOf: zOf };
+  global.PF = { Model: Model, invNorm: invNorm, sigmoid: sigmoid, quantile: quantile };
 })(window);
