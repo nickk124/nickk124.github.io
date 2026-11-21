@@ -280,7 +280,7 @@
       });
     });
     levers.sort(function (a, b) { return b.d - a.d; });
-    function who(l) { return l.who.length === 1 ? "Review " + l.who[0] : "Any of reviews " + l.who.slice(0, -1).join(", ") + " or " + l.who[l.who.length - 1]; }
+    function who(l) { return l.who.length === 1 ? "Review " + l.who[0] : "Any one of reviews " + l.who.slice(0, -1).join(", ") + " or " + l.who[l.who.length - 1]; }
     var best = levers.reduce(function (b, l) { return !b || l.d > b.d ? l : b; }, null);
     levers.forEach(function (l) {
       html += "<tr" + (l === best && l.d > 0 ? ' style="background:var(--hl)"' : "") + "><td>" + who(l) + "</td><td class=num>" + l.from + " → " + l.to + "</td><td class=num>" + pct(l.p) + '</td><td class="num ' + (l.d >= 0 ? "pos" : "neg") + '">' + pts(l.d) + "</td></tr>";
@@ -476,7 +476,7 @@
     var cw = Math.min(110, fr.w / 4), ch = (fr.h) / 4;
     var col = d3.scaleSequential().domain([0, 1]).interpolator(d3.interpolateRgbBasis(["--seq-0", "--seq-1", "--seq-2", "--seq-3", "--seq-4", "--seq-5"].map(css)));
     L.forEach(function (l, j) {
-      fr.g.append("text").attr("x", j * cw + cw / 2).attr("y", -18).attr("text-anchor", "middle").attr("class", "lab").text(l + " " + LEVEL[l].split(" ")[0]);
+      fr.g.append("text").attr("x", j * cw + cw / 2).attr("y", -18).attr("text-anchor", "middle").attr("class", "lab").text(cw >= 80 ? l + " " + LEVEL[l].split(" ")[0] : l);
     });
     fr.g.append("text").attr("x", 0).attr("y", -4).attr("class", "small").attr("fill", css("--ink-3")).text("score at the end →");
     M.forEach(function (row, i) {
@@ -502,7 +502,8 @@
     var x = d3.scaleLinear().domain([0, 1]).range([0, fr.w]);
     var y = d3.scaleLinear().domain([0, 1]).range([fr.h, 0]);
     yGrid(fr, y, 5, d3.format(".0%"));
-    xAxis(fr, x, [0, 0.2, 0.4, 0.6, 0.8, 1], function (t) { return "top " + Math.round(100 * t) + "%"; }, "");
+    var narrow = fr.w < 520;
+    xAxis(fr, x, narrow ? [0, 0.25, 0.5, 0.75, 1] : [0, 0.2, 0.4, 0.6, 0.8, 1], function (t) { return (narrow ? "" : "top ") + Math.round(100 * t) + "%"; }, "");
     fr.g.append("text").attr("x", fr.w).attr("y", fr.h + 34).attr("text-anchor", "end").text("share of reviewed papers ranked above");
     var line = d3.line().x(function (d) { return x(d[0]); }).y(function (d) { return y(d[1]); }).curve(d3.curveMonotoneX);
     var years = Object.keys(C).map(Number).sort();
