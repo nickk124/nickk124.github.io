@@ -12,3 +12,5 @@ vendor
 # Paper Forecast pipeline cache (raw downloads)
 paper-forecast/_pipeline/cache/
 paper-forecast/_devlog/
+paper-forecast/_poster/fig/
+paper-forecast/_poster/poster_filled.html
