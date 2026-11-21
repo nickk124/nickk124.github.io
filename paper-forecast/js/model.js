@@ -79,5 +79,17 @@
     };
   };
 
+  // P(tier | accepted) for "oral" or "spotlight_or_oral", averaged over past-year models and share nodes.
+  Model.prototype.tier = function (ratings, name) {
+    var f = this.features(ratings), T = this.m.tiers && this.m.tiers[name];
+    if (!f || !T) return null;
+    var all = [];
+    T.regimes.forEach(function (reg) {
+      var lin = reg.w[0] * f.z[0] + reg.w[1] * f.z[1] + reg.w[2] * f.z[2];
+      reg.b_nodes.forEach(function (b) { all.push(sigmoid(b + lin)); });
+    });
+    return all.reduce(function (s, x) { return s + x; }, 0) / all.length;
+  };
+
   global.PF = { Model: Model, invNorm: invNorm, sigmoid: sigmoid, quantile: quantile };
 })(window);

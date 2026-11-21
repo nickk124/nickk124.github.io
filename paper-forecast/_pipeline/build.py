@@ -231,6 +231,90 @@ def rate_model(by_year, upto):
             "q10": float(np.exp(m + scale * student_t.ppf(0.1, df))), "q90": float(np.exp(m + scale * student_t.ppf(0.9, df)))}
 
 
+def share_model(ys, vals, target):
+    """Linear trend on the log of a share over years, Student-t predictive at `target`.
+
+    Same model as rate_model, for any yearly share (e.g. orals among accepted papers).
+    """
+    ys = np.array(ys, float); l = np.log(np.array(vals, float)); n = len(l)
+    tbar = float(ys.mean()); sxx = float(((ys - tbar) ** 2).sum())
+    if n >= 4:
+        gamma, alpha = np.polyfit(ys - tbar, l, 1)
+        df = n - 2
+        s = float(np.sqrt(((l - (alpha + gamma * (ys - tbar))) ** 2).sum() / df))
+        sc = s * math.sqrt(1 + 1 / n + (target - tbar) ** 2 / sxx)
+    else:
+        gamma, alpha = 0.0, float(l.mean()); df = max(n - 1, 1)
+        s = float(l.std(ddof=1)) if n > 1 else 0.2
+        sc = s * math.sqrt(1 + 1 / n)
+    m = float(alpha + gamma * (target - tbar))
+    q = (np.arange(RATE_NODES) + 0.5) / RATE_NODES
+    nodes = np.clip(np.exp(m + sc * student_t.ppf(q, df)), 0.005, 0.6)
+    return {"median": float(np.exp(m)), "q10": float(np.exp(m + sc * student_t.ppf(0.1, df))),
+            "q90": float(np.exp(m + sc * student_t.ppf(0.9, df))), "nodes": nodes, "gamma": float(gamma), "df": df}
+
+
+def fit_tier(cd, tiers):
+    """Logistic regression of 'tier in tiers' among accepted papers on the three normal scores."""
+    d = cd[cd.status.isin(ACCEPTED) & cd.z_mean.notna()]
+    y = d.status.isin(tiers).astype(int)
+    if y.sum() < 10:
+        return None
+    m = LogisticRegression(C=100, max_iter=5000).fit(d[["z_mean", "z_mn", "z_mx"]].values, y)
+    return m.coef_[0]
+
+
+TIERS = {"oral": {"oral"}, "spotlight_or_oral": {"oral", "spotlight"}}
+TIER_YEARS = {"oral": list(range(2018, CUR)), "spotlight_or_oral": [2020, 2021, 2022, 2023, 2024, 2025]}
+
+
+def build_tiers(by_year, coarse_cache, Z_active, P_active):
+    """Tier models (oral; spotlight or oral) among accepted papers, with backtests and 2027 intercepts."""
+    out = {}
+    for name, tiers in TIERS.items():
+        yrs = TIER_YEARS[name]
+        share = {y: sum(by_year[y][t] for t in tiers) / by_year[y]["accepted"] for y in yrs}
+        regs = {}
+        for y in yrs:
+            ws = [w for w in (fit_tier(cd, tiers) for cd in coarse_cache[y]) if w is not None]
+            regs[y] = np.mean(ws, axis=0)
+        # backtest: P(tier | accepted) for year Y from earlier years only
+        bt = []
+        for Y in yrs:
+            prev = [y for y in yrs if y < Y]
+            if len(prev) < 2:
+                continue
+            sm = share_model(prev, [share[y] for y in prev], Y)
+            ps, ys_ = [], []
+            for cd in coarse_cache[Y][:BT_DRAWS]:
+                d = cd[cd.status.isin(ACCEPTED) & cd.z_mean.notna()]
+                Z = d[["z_mean", "z_mn", "z_mx"]].values
+                terms = []
+                for y in prev:
+                    lin = Z @ regs[y]
+                    for sh in sm["nodes"]:
+                        terms.append(sigmoid(quota_intercept(lin, float(sh) * len(d)) + lin))
+                ps.append(np.mean(terms, axis=0)); ys_.append(d.status.isin(tiers).values.astype(int))
+            p = np.concatenate(ps); yv = np.concatenate(ys_)
+            bt.append({"year": Y, "share_pred": round(sm["median"], 4), "share_true": round(share[Y], 4),
+                       "auc": round(float(roc_auc_score(yv, p)), 4), "brier": round(float(brier_score_loss(yv, p)), 4),
+                       "base_brier": round(float(brier_score_loss(yv, np.full(len(yv), yv.mean()))), 4)})
+            print("tier backtest", name, bt[-1], flush=True)
+        # 2027: share forecast and intercepts so expected tier count = share x expected acceptances
+        sm = share_model(yrs, [share[y] for y in yrs], CUR)
+        exp_acc = float(P_active.sum())
+        regimes = []
+        for y in yrs:
+            lin = Z_active @ regs[y]
+            regimes.append({"year": y, "w": [round(float(x), 4) for x in regs[y]],
+                            "b_nodes": [round(brentq(lambda b: (P_active * sigmoid(b + lin)).sum() - float(sh) * exp_acc, -60, 60), 4)
+                                        for sh in sm["nodes"]]})
+        out[name] = {"years": yrs, "share": {str(y): round(share[y], 4) for y in yrs},
+                     "share_median": round(sm["median"], 4), "share_q10": round(sm["q10"], 4), "share_q90": round(sm["q90"], 4),
+                     "regimes": regimes, "backtest": bt}
+    return out
+
+
 def rate_candidates(by_year):
     """One-year-ahead errors of simple rate forecasts, 2019-2026 (log scale)."""
     ys = list(range(RATE_FROM, CUR))
@@ -393,6 +477,7 @@ def main():
     # ---- per-paper forecast averaged over regimes and rate nodes (used for area summaries)
     P = np.mean([sigmoid(a + Z_active @ np.array(reg["w"])) for reg in regimes for a in reg["a_nodes"]], axis=0)
     active = active.assign(p=P)
+    tiers = build_tiers(by_year, coarse_cache, Z_active, P)
     rate_out = {
         "basis": "accepted / (submissions - desk rejections)", "from": RATE_FROM,
         "years": rm27["years"], "rates": [round(float(r), 4) for r in rm27["rates"]],
@@ -448,7 +533,7 @@ def main():
         "first_snapshot": FIRST_SNAPSHOT[CUR],
     }
     model = {"z": zt, "regimes": regimes, "n_sub": n_sub, "n_reviewed": n_reviewed, "n_active": int(len(active)),
-             "rate_grid": RATE_GRID, "rate": rate_out, "beta": beta_star}
+             "rate_grid": RATE_GRID, "rate": rate_out, "beta": beta_star, "tiers": tiers}
     history = {"curves": curves, "outcomes": outcomes, "rosetta": {"tops": tops, "years": rosetta},
                "backtest": backtest}
 

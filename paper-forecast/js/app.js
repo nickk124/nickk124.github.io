@@ -173,6 +173,9 @@
     else h += '<div class="ptitle">' + (state.example ? "Example scores" : "Your scores") + '</div><div class="small">Search above to load a real paper.</div>';
     h += '<div class="big num">' + pct(f.p) + (edited ? "<small>with changed scores (actual " + pct(base.p) + ")</small>" : "") + "</div>";
     h += "<p>Chance of acceptance. 80% interval: <b class=\"num\">" + pct(f.lo) + "–" + pct(f.hi) + "</b>.</p>";
+    var po = model.tier(r, "oral"), ps = model.tier(r, "spotlight_or_oral");
+    if (po != null) h += '<p class="num"><b>Oral:</b> ' + pct(f.p * po, 1) + ' <span class="small">(' + pct(po, 1) + ' if accepted)</span><br><b>Spotlight or oral:</b> ' + pct(f.p * ps, 1) +
+      ' <span class="small">(' + pct(ps, 1) + " if accepted), if ICLR 2027 has spotlights</span></p>";
     h += '<p class="small">The interval covers uncertainty in how many papers ICLR will accept and in how closely decisions will follow scores.</p>';
     h += "</div><div>";
     h += '<div class="small">Scores' + (o ? " (orange underline: initial review score)" : "") + ". Click a number to change a score.</div><div class=\"reviews\">";
@@ -423,6 +426,17 @@
     h += "<p>The 80% interval (" + pct(f.lo) + "–" + pct(f.hi) + ") is the 10th to 90th percentile of the 81 terms. By year:</p>";
     h += '<table class="yrs num"><tr><th>Regression fit on</th><th>β w<sub>y</sub>·z</th><th>a<sub>y</sub> at median r</th><th>P<sub>y</sub>, averaged over r</th></tr>' +
       f.per.map(function (d) { return "<tr><td>ICLR " + d.year + "</td><td>" + d.lin.toFixed(2) + "</td><td>" + d.aMid.toFixed(2) + "</td><td>" + pct(d.p, 1) + "</td></tr>"; }).join("") + "</table></div>";
+    var T = D.model.tiers;
+    if (T) {
+      var po = model.tier(state.edit, "oral"), ps = model.tier(state.edit, "spotlight_or_oral");
+      var bo = T.oral.backtest, bs = T.spotlight_or_oral.backtest;
+      var rng = function (a, k) { var v = a.map(function (x) { return x[k]; }); return Math.min.apply(null, v).toFixed(2) + "–" + Math.max.apply(null, v).toFixed(2); };
+      h += '<div class="math"><h3>6. Oral and spotlight</h3>';
+      h += "<p>Among accepted papers, a second logistic regression per year predicts an oral (2018–2026) or a spotlight-or-oral (2020–2025, the years ICLR had both). The share of accepted papers in each tier is forecast with the same linear trend as the acceptance rate, and the intercepts b<sub>y</sub> are set from it:</p>";
+      h += '<div class="eq">' + tex("P(\\text{oral}) = P(\\text{accept}) \\cdot \\frac{1}{|Y|\\,9}\\sum_{y}\\sum_{k=1}^{9} \\sigma\\!\\big(b_y(q_k) + \\mathbf{v}_y^{\\top}\\mathbf{z}\\big),\\qquad \\sum_i P_i(\\text{accept})\\,\\sigma\\!\\big(b_y(q_k) + \\mathbf{v}_y^{\\top}\\mathbf{z}_i\\big) = q_k \\sum_i P_i(\\text{accept})") + "</div>";
+      h += "<p>Forecast share of accepted papers: orals " + pct(T.oral.share_median, 1) + " (80% interval " + pct(T.oral.share_q10, 1) + "–" + pct(T.oral.share_q90, 1) + "), spotlight or oral " + pct(T.spotlight_or_oral.share_median, 1) +
+        ". For these scores: " + pct(f.p * po, 1) + " oral, " + pct(f.p * ps, 1) + " spotlight or oral. Backtest AUC among accepted papers: " + rng(bo, "auc") + " for orals (" + bo[0].year + "–" + bo[bo.length - 1].year + "), " + rng(bs, "auc") + " for spotlight or oral. Tiers are harder to predict from scores than acceptance.</p></div>";
+    }
     $("mathBody").innerHTML = h;
     drawRate();
   }
