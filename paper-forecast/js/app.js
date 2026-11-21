@@ -493,7 +493,7 @@
   }
 
   /* ------------------------------------------------------------------ 24-hour score rises */
-  var POS_LABEL = { below: "below the other reviewers", "with": "in line with them", above: "above them" };
+  var POS_LABEL = { below: "review started below the other reviews", "with": "review started in line with the other reviews", above: "review started above the other reviews" };
   function posOf(v, others) {
     if (!others.length) return "with";
     var m = mean(others);
@@ -528,8 +528,8 @@
     });
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Share of reviews raised per day during the rebuttal", "Solid: ICLR 2027. Dashed: ICLR 2025. Color: where the review started compared with the paper's other reviews."),
-      grid: { left: 60, right: 24, top: 96, bottom: 96 },
-      legend: { bottom: 0, type: "scroll", textStyle: { color: C("--ink-2"), fontSize: 12 }, itemWidth: 18, itemHeight: 4 },
+      grid: { left: 60, right: 24, top: 96, bottom: 120 },
+      legend: { bottom: 0, left: 0, right: 0, type: "plain", textStyle: { color: C("--ink-2"), fontSize: 12 }, itemWidth: 18, itemHeight: 4, itemGap: 12 },
       toolbox: tools({ dataZoom: { title: { zoom: "Box zoom", back: "Undo zoom" } }, restore: { title: "Reset" }, saveAsImage: { title: "Save PNG", pixelRatio: 2 } }),
       xAxis: axis("Days before the rebuttal deadline", { type: "value", inverse: true, axisLine: { onZero: false, lineStyle: { color: C("--line-2") } }, min: -2, max: 16, interval: 2, nameGap: 30, axisLabel: lab(function (v) { return v === 0 ? "deadline" : v < 0 ? "after" : v; }) }),
       yAxis: yAx("Share of reviews whose score was raised that day", { type: "value", min: 0, axisLine: { onZero: false, lineStyle: { color: C("--line-2") } }, position: "left", axisLabel: lab(function (v) { return (v * 100).toFixed(0) + "%"; }) }),
@@ -598,7 +598,7 @@
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Share of decided papers accepted, by rank within their year", "Rank by mean score among reviewed submissions. Darker blue: later years. 2026 in orange."),
       grid: { left: 60, right: 54, top: 96, bottom: 92 },
-      legend: { bottom: 0, type: "scroll", textStyle: { color: C("--ink-2"), fontSize: 12 }, itemWidth: 18, itemHeight: 4 },
+      legend: { bottom: 0, left: 0, right: 0, type: "plain", textStyle: { color: C("--ink-2"), fontSize: 12 }, itemWidth: 18, itemHeight: 4, itemGap: 12 },
       toolbox: tools({ dataZoom: { yAxisIndex: "none", title: { zoom: "Box zoom", back: "Undo zoom" } }, restore: { title: "Reset" }, saveAsImage: { title: "Save PNG", pixelRatio: 2 } }),
       dataZoom: [{ type: "inside", xAxisIndex: 0, filterMode: "none" }],
       xAxis: axis("Share of that year's reviewed papers with a higher mean review score", { type: "value", min: 0, max: 1, nameGap: 30, axisLabel: lab(pctAxis) }),
