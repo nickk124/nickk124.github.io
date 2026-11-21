@@ -52,6 +52,13 @@
     return axis(name, Object.assign({ nameLocation: "end", nameGap: 14,
       nameTextStyle: { color: C("--ink-2"), fontSize: 13, fontFamily: FONT, align: "left", padding: [0, 0, 0, -48] } }, extra || {}));
   }
+  // Shaded band between lower and upper values, drawn as one polygon. pts: [[x, lo, hi], ...]
+  function bandSeries(name, pts) {
+    return { name: name, type: "custom", silent: true, z: 1, data: [0], renderItem: function (params, api) {
+      var up = pts.map(function (d) { return api.coord([d[0], d[2]]); }), dn = pts.slice().reverse().map(function (d) { return api.coord([d[0], d[1]]); });
+      return { type: "polygon", shape: { points: up.concat(dn) }, style: { fill: C("--blue"), opacity: 0.14 } };
+    } };
+  }
   function lab(formatter) { return { color: C("--ink-3"), fontSize: 12, fontFamily: FONT, formatter: formatter }; }
   function tip(extra) {
     return Object.assign({
@@ -256,8 +263,7 @@
         return "";
       } }),
       series: [
-        { name: "Band low", type: "line", stack: "band", data: T.line.map(function (d) { return [d.year, d.lo]; }), symbol: "none", silent: true, lineStyle: { opacity: 0 } },
-        { name: "80% prediction band", type: "line", stack: "band", data: T.line.map(function (d) { return [d.year, d.hi - d.lo]; }), symbol: "none", silent: true, lineStyle: { opacity: 0 }, areaStyle: { color: C("--blue"), opacity: 0.14 } },
+        bandSeries("80% prediction band", T.line.map(function (d) { return [d.year, d.lo, d.hi]; })),
         { name: "Trend", type: "line", data: T.line.map(function (d) { return [d.year, d.p]; }), symbol: "none", silent: true, lineStyle: { color: C("--ink-3"), type: "dashed", width: 1.5 } },
         { name: "Range", type: "custom", silent: true, data: f.per.map(function (d) { return [d.year, d.pmin, d.pmax]; }), renderItem: function (params, api) {
           var a = api.coord([api.value(0), api.value(1)]), b = api.coord([api.value(0), api.value(2)]);
@@ -474,9 +480,7 @@
         return "";
       } }),
       series: [
-        { name: "Band low", type: "line", data: R.band.map(function (b) { return [b[0], b[2]]; }), stack: "band", symbol: "none", silent: true, lineStyle: { opacity: 0 } },
-        { name: "80% prediction band", type: "line", data: R.band.map(function (b) { return [b[0], b[3] - b[2]]; }), stack: "band", symbol: "none", silent: true,
-          lineStyle: { opacity: 0 }, areaStyle: { color: C("--blue"), opacity: 0.14 } },
+        bandSeries("80% prediction band", R.band.map(function (b) { return [b[0], b[2], b[3]]; })),
         { name: "Trend", type: "line", data: R.band.map(function (b) { return [b[0], b[1]]; }), symbol: "none", silent: true, lineStyle: { color: C("--ink-3"), width: 1.5, type: "dashed" } },
         { name: "Actual", type: "line", data: R.years.map(function (y, i) { return [y, R.rates[i]]; }), symbolSize: 9, lineStyle: { color: C("--blue"), width: 2 }, itemStyle: { color: C("--blue"), borderColor: C("--page"), borderWidth: 2 } },
         { name: "Interval", type: "custom", data: [[2027, R.q10, R.q90]], z: 3, renderItem: function (params, api) {
