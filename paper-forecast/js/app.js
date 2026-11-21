@@ -368,7 +368,7 @@
     });
     var top = linkData.filter(function (l) { return l.a !== l.b; }).sort(function (a, b) { return b.value - a.value; })[0];
     ch.setOption(Object.assign(baseOpt(), {
-      title: title("Mean score in the initial reviews (left) and after the rebuttal (right)", fmt(n) + " active papers with three reviews. Blue: rose. Orange: fell. Grey: unchanged." + (mine ? " Darker band: the selected paper." : "")),
+      title: title("Changes from initial mean review score to now", fmt(n) + " active papers with three reviews. Left: initial mean. Right: mean now. Blue: rose. Orange: fell. Grey: unchanged." + (mine ? " Darker band: the selected paper." : "")),
       tooltip: tip({ trigger: "item", formatter: function (p) {
         if (p.dataType === "edge") return "<b>" + p.data.a + " to " + p.data.b + "</b><br>" + fmt(p.data.value) + " papers, " + pct(p.data.value / leftTot[p.data.a], 1) + " of those with an initial mean of " + p.data.a;
         return "<b>" + p.name.replace("Initial ", "Initial reviews: ").replace("After ", "After the rebuttal: ") + "</b><br>" + fmt(p.value) + " papers";
