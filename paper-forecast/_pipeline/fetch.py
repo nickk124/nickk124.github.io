@@ -68,6 +68,9 @@ SNAPSHOTS = {
     ],
 }
 
+# Conferences whose public data covers accepted papers only (scores and tiers).
+OTHER_VENUES = ["nips/nips2021", "nips/nips2023", "nips/nips2024", "nips/nips2025", "icml/icml2025", "icml/icml2026"]
+
 SCORE_FIELDS = ["rating", "recommendation", "confidence", "soundness", "presentation",
                 "contribution", "informativeness"]
 
@@ -117,6 +120,16 @@ def main():
         base = MEDIA if y in LFS_YEARS else RAW
         print("final", y, flush=True)
         download(f"{base}/main/iclr/iclr{y}.json", dest)
+
+    os.makedirs(os.path.join(cache, "other"), exist_ok=True)
+    for f in OTHER_VENUES:
+        dest = os.path.join(cache, "other", f.split("/")[1] + ".json")
+        if not os.path.exists(dest):
+            print("venue", f, flush=True)
+            download(f"{RAW}/main/{f}.json", dest)
+            with open(dest, "rb") as fh:
+                if fh.read(64).startswith(b"version https://git-lfs"):
+                    download(f"{MEDIA}/main/{f}.json", dest)
 
     for name in ("iclr2024_threshold6_7407_reviewers.json", "iclr2025_threshold6_11677_reviewers.json"):
         dest = os.path.join(cache, "insights", name)

@@ -99,6 +99,11 @@ details.more > .pop table.yrs { margin-bottom: 6px; }
 .slider-row { display: flex; align-items: center; gap: 8px; max-width: 380px; font-size: 12px; color: var(--ink-3); }
 .slider-row input { flex: 1; accent-color: var(--blue); }
 @keyframes pfIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+.venue-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; margin-bottom: 10px; font-size: 14px; color: var(--ink-2); }
+.venue-controls label { display: flex; flex-direction: column; gap: 4px; }
+.venue-controls select, .venue-controls input { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--page); color: var(--ink); }
+.venue-controls input { width: 200px; }
+.venue-out { font-size: 16px; margin: 4px 0 8px; min-height: 24px; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
 @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
@@ -172,6 +177,20 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
   <div class="panel twocol">
     <div class="chart" id="calib" style="height:340px"></div>
     <div><details class="more"><summary>Details and math</summary><div class="pop"><p id="calibText" class="cap"></p><table class="yrs num" id="calibTable"></table><div id="calibEq"></div></div></details></div>
+  </div>
+</section>
+
+<section id="venues">
+  <h2>NeurIPS and ICML: chance of a spotlight or oral if accepted</h2>
+  <div class="panel">
+    <div class="venue-controls">
+      <label>Conference <select id="venueSel"></select></label>
+      <label>Your review scores <input id="venueScores" type="text" inputmode="decimal" placeholder="e.g. 5 4 4 3" autocomplete="off"></label>
+      <span class="small" id="venueScale"></span>
+    </div>
+    <div id="venueOut" class="venue-out"></div>
+    <div class="chart" id="venueChart" style="height:380px"></div>
+    <details class="more"><summary>Details and math</summary><div class="pop"><p class="cap" id="venueCap"></p><div id="venueEq"></div></div></details>
   </div>
 </section>
 

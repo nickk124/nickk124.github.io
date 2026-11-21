@@ -591,7 +591,8 @@ def main():
     history = {"curves": curves, "outcomes": outcomes, "rosetta": {"tops": tops, "years": rosetta},
                "backtest": backtest}
 
-    for name, obj in (("meta", meta), ("model", model), ("history", history), ("rebuttal", rebut),
+    venues = build_venues(cache)
+    for name, obj in (("meta", meta), ("model", model), ("history", history), ("rebuttal", rebut), ("venues", venues),
                       ("areas", areas), ("papers", papers)):
         with open(os.path.join(out, f"{name}.json"), "w") as f:
             json.dump(obj, f, separators=(",", ":"), allow_nan=False)
@@ -901,6 +902,72 @@ def build_hazard(cache, final_cur):
     out["coef"] = [round(float(c), 5) for c in m.coef_[0]]
     out["intercept"] = round(float(m.intercept_[0]), 5)
     out["tests"] = tests
+    return out
+
+
+# ----------------------------------------------------------------------------- other conferences (accepted papers only)
+
+VENUES = [("NeurIPS", 2021, "nips2021"), ("NeurIPS", 2023, "nips2023"), ("NeurIPS", 2024, "nips2024"), ("NeurIPS", 2025, "nips2025"),
+          ("ICML", 2025, "icml2025"), ("ICML", 2026, "icml2026")]
+TIER_RANK = {"Poster": 0, "Spotlight": 1, "Oral": 2}
+
+
+def load_venue(cache, fname):
+    with open(os.path.join(cache, "other", fname + ".json")) as f:
+        raw = json.load(f)
+    rows = []
+    for p in raw:
+        if p.get("track", "main") != "main" or p.get("status") not in TIER_RANK:
+            continue
+        r = clean(parse_list(p.get("rating") or p.get("recommendation")))
+        if not r:
+            continue
+        rows.append({"mean": float(np.mean(r)), "mn": min(r), "mx": max(r), "tier": TIER_RANK[p["status"]], "key": ";".join(str(int(x)) if float(x).is_integer() else str(x) for x in sorted(r, reverse=True))})
+    d = pd.DataFrame(rows)
+    for c in ("mean", "mn", "mx"):
+        d["z_" + c] = rank_normal(d[c].values)
+    return d
+
+
+def build_venues(cache):
+    out = []
+    data = {}
+    for name, year, f in VENUES:
+        if not os.path.exists(os.path.join(cache, "other", f + ".json")):
+            continue
+        d = load_venue(cache, f)
+        data[(name, year)] = d
+        scale = sorted({float(x) for k in d.key for x in k.split(";")})
+        rec = {"venue": name, "year": year, "n": int(len(d)), "scale": scale,
+               "counts": {"poster": int((d.tier == 0).sum()), "spotlight": int((d.tier == 1).sum()), "oral": int((d.tier == 2).sum())},
+               "z": {c: ecdf_table(d[c].values) for c in ("mean", "mn", "mx")}, "models": {}}
+        for tname, thr in (("spotlight_or_oral", 1), ("oral", 2)):
+            y = (d.tier >= thr).astype(int)
+            if y.sum() < 20:
+                continue
+            m = LogisticRegression(C=100, max_iter=5000).fit(d[["z_mean", "z_mn", "z_mx"]].values, y)
+            rec["models"][tname] = {"w": [round(float(x), 4) for x in m.coef_[0]], "b": round(float(m.intercept_[0]), 4),
+                                    "auc_in": round(float(roc_auc_score(y, m.decision_function(d[["z_mean", "z_mn", "z_mx"]].values))), 4)}
+        # tier shares by mean-score bin, for the chart
+        b = (np.floor(d["mean"] * 2) / 2).round(2)
+        t = d.groupby([b, d.tier]).size().unstack(fill_value=0)
+        rec["bins"] = [[float(k)] + [int(t.loc[k].get(i, 0)) for i in (0, 1, 2)] for k in t.index]
+        out.append(rec)
+        print("venue", name, year, rec["n"], rec["counts"], {k: v["auc_in"] for k, v in rec["models"].items()}, flush=True)
+    # next-year test: fit on one year of a conference, score the next year it has
+    for i, rec in enumerate(out):
+        nxt = next((r for r in out[i + 1:] if r["venue"] == rec["venue"]), None)
+        if not nxt:
+            continue
+        d1 = data[(nxt["venue"], nxt["year"])]
+        for tname, thr in (("spotlight_or_oral", 1), ("oral", 2)):
+            if tname not in rec["models"]:
+                continue
+            w = np.array(rec["models"][tname]["w"]); y = (d1.tier >= thr).astype(int)
+            if y.sum() < 20:
+                continue
+            rec["models"][tname]["auc_next"] = round(float(roc_auc_score(y, d1[["z_mean", "z_mn", "z_mx"]].values @ w)), 4)
+            rec["models"][tname]["next_year"] = nxt["year"]
     return out
 
 

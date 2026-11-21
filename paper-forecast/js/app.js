@@ -548,6 +548,59 @@
       "h<sub>i</sub>: chance review i is raised by the next day; d: days before the deadline; pos: below, in line with, or above the other reviews; z<sub>i</sub>: rank of the score among all initial reviews. A logistic regression on daily snapshots of ICLR 2025 and 2027.");
   }
 
+  /* ------------------------------------------------------------------ other conferences */
+  function venueRec() { return D.venues[+$("venueSel").value]; }
+  function venueScores() {
+    var V = venueRec(), lo = Math.min.apply(null, V.scale), hi = Math.max.apply(null, V.scale);
+    return $("venueScores").value.split(/[\s,;]+/).map(Number).filter(function (x) { return !isNaN(x) && x >= lo && x <= hi && String(x) !== ""; });
+  }
+  function venueForecast(V, r) {
+    var mean_ = mean(r), z = [PF.rankOf(V.z.mean, mean_).z, PF.rankOf(V.z.mn, Math.min.apply(null, r)).z, PF.rankOf(V.z.mx, Math.max.apply(null, r)).z];
+    var out = { mean: mean_, below: PF.rankOf(V.z.mean, mean_).u };
+    Object.keys(V.models).forEach(function (k) { var M = V.models[k]; out[k] = PF.sigmoid(M.b + M.w[0] * z[0] + M.w[1] * z[1] + M.w[2] * z[2]); });
+    return out;
+  }
+  function drawVenue() {
+    var V = venueRec(), r = venueScores(), ch = chart("venueChart");
+    var lo = Math.min.apply(null, V.scale), hi = Math.max.apply(null, V.scale), name = V.venue + " " + V.year;
+    $("venueScale").textContent = name + " scores run from " + lo + " to " + hi + ".";
+    var fc = r.length ? venueForecast(V, r) : null;
+    $("venueOut").innerHTML = fc ? "Mean " + m2(fc.mean) + ": higher than <b>" + pct(fc.below) + "</b> of accepted " + name + " papers. If accepted: <b>" +
+      pct(fc.spotlight_or_oral, 1) + "</b> spotlight or oral" + (fc.oral != null ? ", <b>" + pct(fc.oral, 1) + "</b> oral" : " (" + name + " had no orals)") + "." : '<span class="small">Type your review scores to see where they fall.</span>';
+    var x = V.bins.map(function (b) { return m2(b[0]) + "–" + m2(b[0] + 0.5); });
+    var mine = fc ? V.bins.findIndex(function (b) { return fc.mean >= b[0] && fc.mean < b[0] + 0.5; }) : -1;
+    var tiers = [["Poster", 1, C("--gray-bar")], ["Spotlight", 2, C("--blue")], ["Oral", 3, "#0d366b"]];
+    ch.setOption(Object.assign(baseOpt(), {
+      title: title("Accepted " + name + " papers by mean review score and tier", "Main track. Scores of rejected papers are not public, so this chart shows accepted papers only."),
+      grid: { left: 60, right: 24, top: 96, bottom: 76 },
+      legend: { bottom: 0, textStyle: { color: C("--ink-2"), fontSize: 12 } },
+      xAxis: axis("Mean review score (" + name + " scale, " + lo + " to " + hi + ")", { type: "category", data: x, nameGap: 32, axisLabel: lab(function (v) { return v; }) }),
+      yAxis: yAx("Number of accepted papers", { type: "value" }),
+      tooltip: tip({ trigger: "axis", axisPointer: { type: "shadow" }, formatter: function (ps) {
+        var i = ps[0].dataIndex, b = V.bins[i], n = b[1] + b[2] + b[3];
+        return "<b>Mean score " + x[i] + "</b><br>" + fmt(n) + " accepted papers<br>Poster " + fmt(b[1]) + " (" + pct(b[1] / n) + ")<br>Spotlight " + fmt(b[2]) + " (" + pct(b[2] / n) + ")<br>Oral " + fmt(b[3]) + " (" + pct(b[3] / n) + ")";
+      } }),
+      series: tiers.map(function (t) {
+        return { name: t[0], type: "bar", stack: "tiers", data: V.bins.map(function (b, i) { return { value: b[t[1]], itemStyle: { opacity: mine < 0 || i === mine ? 1 : 0.45 } }; }),
+          itemStyle: { color: t[2] }, barMaxWidth: 34 };
+      })
+    }), { notMerge: true });
+    var M = V.models.spotlight_or_oral, O = V.models.oral;
+    $("venueCap").textContent = name + ": " + fmt(V.n) + " accepted main-track papers, " + fmt(V.counts.spotlight) + " spotlights and " + fmt(V.counts.oral) + " orals. " +
+      (M.auc_next ? "Fit on " + V.year + " and tested on " + V.venue + " " + M.next_year + ", the spotlight-or-oral model had an AUC of " + M.auc_next.toFixed(2) + (O && O.auc_next ? " (orals: " + O.auc_next.toFixed(2) + ")" : "") + ". " : "This is the latest year, so there is no later year to test on. ") +
+      "NeurIPS and ICML publish scores for accepted papers only, so the chance of acceptance itself cannot be estimated. CVPR, WACV and AAAI publish no review scores.";
+    $("venueEq").innerHTML = eqs(["P(\\text{spotlight or oral}\\mid\\text{accepted}) = \\sigma\\!\\big(b + w_1 z_{\\text{mean}} + w_2 z_{\\text{min}} + w_3 z_{\\text{max}}\\big)"],
+      "A logistic regression on that year's accepted papers; z: the normal score of each paper's rank among accepted papers by mean, lowest and highest score.");
+  }
+  function initVenues() {
+    var sel = $("venueSel");
+    D.venues.forEach(function (v, i) { var o = document.createElement("option"); o.value = i; o.textContent = v.venue + " " + v.year; sel.appendChild(o); });
+    sel.value = String(D.venues.findIndex(function (v) { return v.venue === "NeurIPS" && v.year === 2025; }));
+    sel.addEventListener("change", drawVenue);
+    $("venueScores").addEventListener("input", drawVenue);
+    drawVenue();
+  }
+
   /* ------------------------------------------------------------------ figure 3: calibration */
   function drawCalib() {
     var B = D.history.backtest, ch = chart("calib");
@@ -642,7 +695,7 @@
   function redrawAll() {
     Object.keys(charts).forEach(function (k) { charts[k].dispose(); delete charts[k]; });
     if (!model) return;
-    drawCalib(); drawCurves(); drawRate(); drawRise();
+    drawCalib(); drawCurves(); drawRate(); drawRise(); drawVenue();
     if (P) update();
   }
   (function () {
@@ -679,10 +732,10 @@
 
   /* ------------------------------------------------------------------ boot */
   bindSearch();
-  Promise.all(["meta", "model", "history", "rebuttal", "areas"].map(load)).then(function (res) {
-    D.meta = res[0]; D.model = res[1]; D.history = res[2]; D.rebuttal = res[3]; D.areas = res[4];
+  Promise.all(["meta", "model", "history", "rebuttal", "areas", "venues"].map(load)).then(function (res) {
+    D.meta = res[0]; D.model = res[1]; D.history = res[2]; D.rebuttal = res[3]; D.areas = res[4]; D.venues = res[5];
     model = new PF.Model(D.model);
-    renderText(); renderGeneralEqs(); drawCalib(); drawCurves(); drawRate(); drawRise();
+    renderText(); renderGeneralEqs(); drawCalib(); drawCurves(); drawRate(); drawRise(); initVenues();
     return load("papers");
   }).then(function (raw) {
     P = prepPapers(raw);

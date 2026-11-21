@@ -103,5 +103,5 @@
     return all.reduce(function (s, x) { return s + x; }, 0) / all.length;
   };
 
-  global.PF = { Model: Model, invNorm: invNorm, sigmoid: sigmoid, quantile: quantile };
+  global.PF = { Model: Model, invNorm: invNorm, sigmoid: sigmoid, quantile: quantile, rankOf: rankOf };
 })(window);
