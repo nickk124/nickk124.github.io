@@ -209,8 +209,9 @@
         (pc.above < 0.005 ? "None" : pct(pc.above)) + " ended above this paper.</li>";
     }
     var initial = o && o.r0.some(function (v) { return v != null; }) ? o.r0 : r;
-    h += '<li><b>During a rebuttal:</b> with ' + (o ? "this paper's initial scores" : "these scores") + ', chance that at least one rises within 24 hours, <span id="riseDl">1</span> day(s) before the deadline: <b class="num" id="riseP"></b>' +
-      '<br><input type="range" id="riseSlider" min="0" max="14" step="1" value="1" aria-label="Days before the rebuttal deadline" style="width:100%;max-width:320px;accent-color:var(--blue)">' + det('<div class="cap" id="riseDetail"></div><div class="cap">Tested across years (trained on 2025, tested on 2027 and the reverse), this model was no more accurate than the average daily rate, because the timing of raises differed between years. Treat it as a rough guide.</div>') + "</li>";
+    h += '<li><b>During a rebuttal:</b> chance that at least one of ' + (o ? "this paper's initial scores" : "these scores") + ' rises within the next 24 hours: <b class="num" id="riseP"></b>' +
+      '<label class="slider-label" for="riseSlider">Days before the rebuttal deadline: <b class="num" id="riseDl">1</b></label>' +
+      '<div class="slider-row"><span>0 (deadline day)</span><input type="range" id="riseSlider" min="0" max="14" step="1" value="1"><span>14</span></div>' + det('<div class="cap" id="riseDetail"></div><div class="cap">Tested across years (trained on 2025, tested on 2027 and the reverse), this model was no more accurate than the average daily rate, because the timing of raises differed between years. Treat it as a rough guide.</div>') + "</li>";
     var ar = o && D.areas.past.find(function (a) { return a.area === o.area; });
     if (ar) h += "<li><b>Area:</b> in 2024–2026, papers in " + esc(ar.area) + " had " + Math.exp(ar.effect).toFixed(2) + " times the odds of acceptance of papers with the same scores in other areas (90% interval " +
       Math.exp(ar.lo).toFixed(2) + "–" + Math.exp(ar.hi).toFixed(2) + "). The forecast does not use this.</li>";
@@ -242,34 +243,38 @@
   /* ------------------------------------------------------------------ forecast under each past year's model */
   function drawSpread(f) {
     if (charts.spread) { charts.spread.dispose(); delete charts.spread; }
-    var ch = chart("spread");
-    var rows = f.per.slice().reverse();
-    var years = rows.map(function (d) { return "Fit on " + d.year; });
+    var ch = chart("spread"), T = f.trend, last = T.line[T.line.length - 1];
     ch.setOption(Object.assign(baseOpt(), {
-      title: title("Forecast from each past year's regression", "Dot: that year's model, averaged over the nine acceptance rates. Line: lowest to highest rate. Shaded: 80% interval of all 81. Black line: the forecast (" + pct(f.p) + ")."),
-      grid: { left: 92, right: 24, top: 90, bottom: 52 },
-      xAxis: axis("Forecast chance of acceptance at ICLR 2027", { type: "value", min: 0, max: 1, interval: 0.1, nameGap: 28, axisLabel: lab(pctAxis) }),
-      yAxis: { type: "category", data: years, name: "Year of ICLR data the regression was fit on", nameLocation: "end", nameGap: 10,
-        nameTextStyle: { color: C("--ink-2"), fontSize: 13, fontFamily: FONT, align: "left", padding: [0, 0, 0, -84] }, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C("--ink-2"), fontSize: 12, fontFamily: FONT } },
+      title: title("Forecast from each past year's regression, and the trend to 2027", "Blue dots: one regression per year (bar: lowest to highest acceptance rate). Dashed: trend. Shaded: 80% prediction band. Black: the 2027 forecast."),
+      grid: { left: 60, right: 24, top: 96, bottom: 52 },
+      xAxis: axis("Year of ICLR data the regression was fit on", { type: "value", min: 2017, max: 2028, interval: 1, splitLine: { show: false },
+        axisLabel: lab(function (v) { return v === 2017 || v === 2028 ? "" : v === 2027 ? "2027 forecast" : String(v); }) }),
+      yAxis: yAx("Forecast chance of acceptance at ICLR 2027", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "item", formatter: function (p) {
-        var d = rows[p.dataIndex];
-        if (!d) return "";
-        return "<b>Regression fit on ICLR " + d.year + "</b><br>" + pct(d.p, 1) + " averaged over the nine rates<br>" + pct(d.pmin, 1) + " at the lowest rate, " + pct(d.pmax, 1) + " at the highest";
+        if (p.seriesName === "Past-year regressions") { var d = f.per[p.dataIndex]; return "<b>Regression fit on ICLR " + d.year + "</b><br>" + pct(d.p, 1) + " (" + pct(d.pmin, 1) + " to " + pct(d.pmax, 1) + " across the nine acceptance rates)"; }
+        if (p.seriesName === "2027 forecast") return "<b>2027 forecast</b><br>" + pct(f.p, 1) + " (80% interval " + pct(f.lo) + "–" + pct(f.hi) + ")";
+        return "";
       } }),
       series: [
-        { name: "Range", type: "custom", z: 2, data: rows.map(function (d, i) { return [d.pmin, d.pmax, i]; }),
-          renderItem: function (params, api) {
-            var a = api.coord([api.value(0), api.value(2)]), b = api.coord([api.value(1), api.value(2)]);
-            return { type: "line", shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, style: { stroke: C("--blue"), lineWidth: 3, opacity: 0.45, lineCap: "round" } };
-          } },
-        { name: "Year", type: "scatter", z: 3, data: rows.map(function (d, i) { return [d.p, i]; }), symbolSize: 13,
-          itemStyle: { color: C("--blue"), borderColor: C("--page"), borderWidth: 2 },
-          label: { show: true, position: "right", distance: 8, formatter: function (p) { return pct(p.value[0]); }, color: C("--ink-2"), fontSize: 12 },
-          markArea: { silent: true, itemStyle: { color: C("--blue-soft"), opacity: 0.45 }, data: [[{ xAxis: f.lo }, { xAxis: f.hi }]] },
-          markLine: { silent: true, symbol: "none", lineStyle: { color: C("--ink"), width: 2, type: "solid" }, label: { show: false }, data: [{ xAxis: f.p }] } }
+        { name: "Band low", type: "line", stack: "band", data: T.line.map(function (d) { return [d.year, d.lo]; }), symbol: "none", silent: true, lineStyle: { opacity: 0 } },
+        { name: "80% prediction band", type: "line", stack: "band", data: T.line.map(function (d) { return [d.year, d.hi - d.lo]; }), symbol: "none", silent: true, lineStyle: { opacity: 0 }, areaStyle: { color: C("--blue"), opacity: 0.14 } },
+        { name: "Trend", type: "line", data: T.line.map(function (d) { return [d.year, d.p]; }), symbol: "none", silent: true, lineStyle: { color: C("--ink-3"), type: "dashed", width: 1.5 } },
+        { name: "Range", type: "custom", silent: true, data: f.per.map(function (d) { return [d.year, d.pmin, d.pmax]; }), renderItem: function (params, api) {
+          var a = api.coord([api.value(0), api.value(1)]), b = api.coord([api.value(0), api.value(2)]);
+          return { type: "line", shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, style: { stroke: C("--blue"), lineWidth: 3, opacity: 0.4, lineCap: "round" } };
+        } },
+        { name: "Past-year regressions", type: "scatter", data: f.per.map(function (d) { return [d.year, d.p]; }), symbolSize: 11, itemStyle: { color: C("--blue"), borderColor: C("--page"), borderWidth: 2 } },
+        { name: "2027 forecast", type: "scatter", data: [[2027, f.p]], symbolSize: 15, z: 5, itemStyle: { color: C("--ink"), borderColor: C("--page"), borderWidth: 2 },
+          label: { show: true, position: "left", distance: 10, formatter: pct(f.p), color: C("--ink"), fontSize: 13, fontWeight: 650, backgroundColor: C("--page"), padding: [2, 4] } },
+        { name: "2027 interval", type: "custom", silent: true, data: [[2027, f.lo, f.hi]], renderItem: function (params, api) {
+          var a = api.coord([2027, api.value(1)]), b = api.coord([2027, api.value(2)]), st = { stroke: C("--ink"), lineWidth: 2 };
+          return { type: "group", children: [{ type: "line", shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, style: st },
+            { type: "line", shape: { x1: a[0] - 6, y1: a[1], x2: a[0] + 6, y2: a[1] }, style: st }, { type: "line", shape: { x1: b[0] - 6, y1: b[1], x2: b[0] + 6, y2: b[1] }, style: st }] };
+        } }
       ]
     }), { notMerge: true });
   }
+
   function peer(o) {
     var key = combo(o.r0).join(""), dist = D.rebuttal.profiles[key];
     if (!dist) return null;
@@ -410,13 +415,17 @@
   }
 
   /* ------------------------------------------------------------------ equations shown under results */
-  function det(inner) { return '<details class="more"><summary>Details and math</summary>' + inner + "</details>"; }
+  function det(inner) { return '<details class="more"><summary>Details and math</summary><div class="pop">' + inner + "</div></details>"; }
   function eqs(list, note) {
     return '<div class="eqs">' + list.map(tex).join("") + (note ? "<p>" + note + "</p>" : "") + "</div>";
   }
   function eqForecast(f) {
-    return eqs(["P(\\text{accept}) = \\frac{1}{81}\\sum_{y=2018}^{2026}\\sum_{j=1}^{9} \\sigma\\!\\big(a_y(r_j) + \\beta\\,\\mathbf{w}_y^{\\top}\\mathbf{z}\\big) = " + f.p.toFixed(3) + ",\\qquad \\sigma(x) = \\tfrac{1}{1+e^{-x}}"],
-      "y: the year each logistic regression was fit on (chart below). r<sub>j</sub>: nine equally likely acceptance rates (rate chart further down). β = " + D.model.beta + ". The 80% interval is the 10th to 90th percentile of the 81 terms.");
+    var T = f.trend, bt = D.history.backtest.trend || [];
+    var diff = bt.length ? Math.max.apply(null, bt.map(function (r) { return Math.abs(r.brier_trend - r.brier_mean); })) : null;
+    return eqs(["P_y = \\frac{1}{9}\\sum_{j=1}^{9} \\sigma\\!\\big(a_y(r_j) + \\beta\\,\\mathbf{w}_y^{\\top}\\mathbf{z}\\big),\\qquad \\operatorname{logit} P_y = a + b\\,(y - \\bar y) + \\varepsilon_y",
+      "P(\\text{accept}) = \\mathbb{E}\\big[\\sigma(T)\\big],\\quad T \\sim t_{" + (T.n - 2) + "}\\!\\left(\\hat a + \\hat b\\,(2027 - \\bar y),\\ s\\sqrt{1 + \\tfrac{1}{" + T.n + "} + \\tfrac{(2027-\\bar y)^2}{\\sum_y (y-\\bar y)^2}}\\right) = " + f.p.toFixed(3)],
+      "P<sub>y</sub>: the forecast from the logistic regression fit on year y, averaged over nine equally likely acceptance rates r<sub>j</sub>. A straight line in year is fit through logit P<sub>y</sub> for 2018–2026 (slope " + T.b.toFixed(3) + " per year) and extended to 2027; the 80% interval is its prediction band. β = " + D.model.beta + "." +
+      (diff != null ? " On 2022–2026, this trend and a plain average of the P<sub>y</sub> differed by at most " + diff.toFixed(3) + " in Brier score." : ""));
   }
   function eqRank(f) {
     var nm = ["mean", "min", "max"];
@@ -456,7 +465,7 @@
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Share of reviewed submissions accepted", "Dots: actual. Dashed: fitted trend. Shaded: 80% prediction band for a new year. 2027: the nine rates used (orange)."),
       grid: { left: 58, right: 20, top: 92, bottom: 52 },
-      xAxis: axis("ICLR year", { type: "value", min: 2017.5, max: 2027.5, interval: 1, splitLine: { show: false }, axisLabel: lab(function (v) { return Number.isInteger(v) ? String(v) : ""; }) }),
+      xAxis: axis("ICLR year", { type: "value", min: 2017, max: 2028, interval: 1, splitLine: { show: false }, axisLabel: lab(function (v) { return v === 2017 || v === 2028 ? "" : String(v); }) }),
       yAxis: yAx("Accepted papers as a share of reviewed submissions", { type: "value", min: 0.2, max: 0.4, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "item", formatter: function (p) {
         if (p.seriesName === "Actual") return "<b>ICLR " + p.value[0] + "</b><br>" + pct(p.value[1], 1) + " of reviewed submissions accepted";
@@ -467,7 +476,7 @@
       series: [
         { name: "Band low", type: "line", data: R.band.map(function (b) { return [b[0], b[2]]; }), stack: "band", symbol: "none", silent: true, lineStyle: { opacity: 0 } },
         { name: "80% prediction band", type: "line", data: R.band.map(function (b) { return [b[0], b[3] - b[2]]; }), stack: "band", symbol: "none", silent: true,
-          lineStyle: { opacity: 0 }, areaStyle: { color: C("--blue-soft"), opacity: 0.55 } },
+          lineStyle: { opacity: 0 }, areaStyle: { color: C("--blue"), opacity: 0.14 } },
         { name: "Trend", type: "line", data: R.band.map(function (b) { return [b[0], b[1]]; }), symbol: "none", silent: true, lineStyle: { color: C("--ink-3"), width: 1.5, type: "dashed" } },
         { name: "Actual", type: "line", data: R.years.map(function (y, i) { return [y, R.rates[i]]; }), symbolSize: 9, lineStyle: { color: C("--blue"), width: 2 }, itemStyle: { color: C("--blue"), borderColor: C("--page"), borderWidth: 2 } },
         { name: "Interval", type: "custom", data: [[2027, R.q10, R.q90]], z: 3, renderItem: function (params, api) {
@@ -645,6 +654,24 @@
       redrawAll();
     });
   })();
+
+  /* ------------------------------------------------------------------ detail windows */
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (!d.classList || !d.classList.contains("more") || !d.open) return;
+    document.querySelectorAll("details.more[open]").forEach(function (o) { if (o !== d && !o.contains(d)) o.open = false; });
+    var pop = d.querySelector(":scope > .pop");
+    if (!pop) return;
+    pop.style.left = "0px";
+    var r = pop.getBoundingClientRect(), over = r.right - (window.innerWidth - 16);
+    if (over > 0) pop.style.left = -Math.min(over, d.getBoundingClientRect().left - 16) + "px";
+  }, true);
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll("details.more[open]").forEach(function (o) { if (!o.contains(e.target)) o.open = false; });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") document.querySelectorAll("details.more[open]").forEach(function (o) { o.open = false; });
+  });
 
   /* ------------------------------------------------------------------ boot */
   bindSearch();

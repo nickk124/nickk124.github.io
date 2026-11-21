@@ -182,6 +182,33 @@ def quota_intercept(s, k):
     return brentq(lambda a: sigmoid(a + s).sum() - k, -60, 60)
 
 
+def combine_trend(P, yrs, target, nodes=9):
+    """Combine per-year forecasts with a linear trend in year on the log-odds scale.
+
+    P: array (n_years, n_papers). For each paper, logit P_y = a + b (y - ybar) + e is fit by
+    least squares; the forecast for `target` averages sigma over the Student-t predictive
+    (n - 2 degrees of freedom) at equally likely quantiles. With fewer than 4 years it
+    returns the plain mean.
+    """
+    P = np.clip(np.asarray(P, float), 1e-6, 1 - 1e-6)
+    n = P.shape[0]
+    if n < 4:
+        return P.mean(axis=0), None, None
+    y = np.array(yrs, float); yb = y.mean(); tt = y - yb; sxx = float((tt ** 2).sum())
+    L = np.log(P / (1 - P))
+    b = (tt[:, None] * (L - L.mean(axis=0))).sum(axis=0) / sxx
+    a = L.mean(axis=0)
+    resid = L - (a + b * tt[:, None])
+    s = np.sqrt((resid ** 2).sum(axis=0) / (n - 2))
+    t0 = target - yb
+    m = a + b * t0
+    sc = s * math.sqrt(1 + 1 / n + t0 ** 2 / sxx)
+    q = student_t.ppf((np.arange(nodes) + 0.5) / nodes, n - 2)
+    p = sigmoid(m[None, :] + sc[None, :] * q[:, None]).mean(axis=0)
+    lo = sigmoid(m + sc * student_t.ppf(0.1, n - 2)); hi = sigmoid(m + sc * student_t.ppf(0.9, n - 2))
+    return p, lo, hi
+
+
 def reviewed_rate(s):
     return s["accepted"] / (s["N"] - s["desk"])
 
@@ -450,8 +477,32 @@ def main():
                "logloss": round(float(log_loss(yv, np.clip(p, 1e-6, 1 - 1e-6))), 4)}
         backtest["years"].append(row)
         print("backtest", row, flush=True)
+    # trend combination (years with at least 4 earlier regressions), same beta
+    trend_rows, pooled_trend = [], []
+    for Y in bt_years:
+        idx = [i for i, c in enumerate(cases) if c["Y"] == Y]
+        prevY = [r["year"] for r in regimes if r["year"] < Y]
+        if len(prevY) < 4:
+            continue
+        pt, pm, yy = [], [], []
+        for i in idx:
+            c = cases[i]
+            per = []
+            for w in c["prev"]:
+                sv = c["Z"] @ (beta_star * w)
+                per.append(np.mean([sigmoid(quota_intercept(sv, k) + sv) for k in c["ks"]], axis=0))
+            per = np.array(per)
+            pt.append(combine_trend(per, prevY, Y)[0]); pm.append(per.mean(axis=0)); yy.append(c["y"])
+        pt = np.concatenate(pt); pm = np.concatenate(pm); yy = np.concatenate(yy)
+        pooled_trend.append((pt, yy))
+        trend_rows.append({"year": Y, "brier_trend": round(float(brier_score_loss(yy, pt)), 4), "brier_mean": round(float(brier_score_loss(yy, pm)), 4),
+                           "auc_trend": round(float(roc_auc_score(yy, pt)), 4), "auc_mean": round(float(roc_auc_score(yy, pm)), 4),
+                           "logloss_trend": round(float(log_loss(yy, np.clip(pt, 1e-6, 1 - 1e-6))), 4), "logloss_mean": round(float(log_loss(yy, np.clip(pm, 1e-6, 1 - 1e-6))), 4)})
+        print("trend backtest", trend_rows[-1], flush=True)
+    backtest["trend"] = trend_rows
+    backtest["bins_trend"] = []
     edges = [0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, .95, 1.0001]
-    for key, pl in (("bins", pooled), ("bins_raw", pooled_raw)):
+    for key, pl in (("bins", pooled), ("bins_raw", pooled_raw), ("bins_trend", pooled_trend)):
         p = np.concatenate([a for a, _ in pl]); yv = np.concatenate([b for _, b in pl])
         for lo, hi in zip(edges[:-1], edges[1:]):
             m = (p >= lo) & (p < hi)
@@ -534,7 +585,9 @@ def main():
         "first_snapshot": FIRST_SNAPSHOT[CUR],
     }
     model = {"z": zt, "regimes": regimes, "n_sub": n_sub, "n_reviewed": n_reviewed, "n_active": int(len(active)),
-             "rate_grid": RATE_GRID, "rate": rate_out, "beta": beta_star, "tiers": tiers}
+             "rate_grid": RATE_GRID, "rate": rate_out, "beta": beta_star, "tiers": tiers,
+             "trend": {"df": len(regimes) - 2, "q": [round(float(x), 5) for x in student_t.ppf((np.arange(9) + 0.5) / 9, len(regimes) - 2)],
+                       "t90": round(float(student_t.ppf(0.9, len(regimes) - 2)), 5)}}
     history = {"curves": curves, "outcomes": outcomes, "rosetta": {"tops": tops, "years": rosetta},
                "backtest": backtest}
 

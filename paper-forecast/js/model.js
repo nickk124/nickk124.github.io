@@ -63,20 +63,32 @@
   Model.prototype.forecast = function (ratings) {
     var f = this.features(ratings);
     if (!f) return null;
-    var all = [], per = [];
+    var per = [];
     this.m.regimes.forEach(function (reg) {
       var lin = reg.w[0] * f.z[0] + reg.w[1] * f.z[1] + reg.w[2] * f.z[2];
       var ps = reg.a_nodes.map(function (a) { return sigmoid(a + lin); });
       var py = ps.reduce(function (s, x) { return s + x; }, 0) / ps.length;
       per.push({ year: reg.year, lin: lin, aMid: reg.a_nodes[Math.floor(reg.a_nodes.length / 2)], p: py,
         pmin: Math.min.apply(null, ps), pmax: Math.max.apply(null, ps) });
-      all.push.apply(all, ps);
     });
-    var sorted = all.slice().sort(function (a, b) { return a - b; });
-    return {
-      p: all.reduce(function (s, x) { return s + x; }, 0) / all.length,
-      lo: quantile(sorted, 0.1), hi: quantile(sorted, 0.9), per: per, f: f
-    };
+    // Linear trend in year through logit P_y, Student-t predictive at the forecast year.
+    var T = this.m.trend, n = per.length, ys = per.map(function (d) { return d.year; });
+    var yb = ys.reduce(function (s, x) { return s + x; }, 0) / n;
+    var L = per.map(function (d) { var q = Math.min(Math.max(d.p, 1e-6), 1 - 1e-6); return Math.log(q / (1 - q)); });
+    var Lb = L.reduce(function (s, x) { return s + x; }, 0) / n, sxx = 0, sxy = 0;
+    ys.forEach(function (y, i) { sxx += (y - yb) * (y - yb); sxy += (y - yb) * (L[i] - Lb); });
+    var b = sxy / sxx, a = Lb, sse = 0;
+    ys.forEach(function (y, i) { var e = L[i] - (a + b * (y - yb)); sse += e * e; });
+    var s = Math.sqrt(sse / (n - 2)), target = this.m.trend_target || 2027;
+    var band = function (y) { return s * Math.sqrt(1 + 1 / n + (y - yb) * (y - yb) / sxx); };
+    var m = a + b * (target - yb), sc = band(target);
+    var p = T.q.reduce(function (acc, q) { return acc + sigmoid(m + sc * q); }, 0) / T.q.length;
+    var line = ys.concat([target]).map(function (y) {
+      var c = a + b * (y - yb), w = band(y);
+      return { year: y, p: sigmoid(c), lo: sigmoid(c - T.t90 * w), hi: sigmoid(c + T.t90 * w) };
+    });
+    return { p: p, lo: sigmoid(m - T.t90 * sc), hi: sigmoid(m + T.t90 * sc), per: per, f: f,
+      trend: { a: a, b: b, s: s, yb: yb, sxx: sxx, n: n, m: m, sc: sc, line: line } };
   };
 
   // P(tier | accepted) for "oral" or "spotlight_or_oral", averaged over past-year models and share nodes.

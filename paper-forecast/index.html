@@ -88,7 +88,16 @@ details.more summary { cursor: pointer; display: inline-block; color: var(--ink-
 details.more summary::-webkit-details-marker { display: none; }
 details.more summary::before { content: "+ "; }
 details.more[open] summary::before { content: "− "; }
-details.more[open] > :not(summary) { animation: pfIn .12s ease-out; }
+details.more { position: relative; }
+details.more > .pop { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: min(760px, calc(100vw - 32px));
+  max-height: 70vh; overflow: auto; background: var(--page); color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(0,0,0,.16); padding: 12px 14px; font-size: 13px; animation: pfIn .12s ease-out; }
+details.more > .pop .cap { margin-top: 0; max-width: none; }
+details.more > .pop .eqs { overflow: visible; }
+details.more > .pop table.yrs { margin-bottom: 6px; }
+.slider-label { display: block; font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+.slider-row { display: flex; align-items: center; gap: 8px; max-width: 380px; font-size: 12px; color: var(--ink-3); }
+.slider-row input { flex: 1; accent-color: var(--blue); }
 @keyframes pfIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
 @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
@@ -127,42 +136,42 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
 <section id="combos">
   <div class="panel">
     <div class="chart" id="hero" style="height:470px"></div>
-    <p class="small" id="heroSel"></p><details class="more"><summary>Details and math</summary><p class="cap" id="heroCap"></p><div id="heroEq"></div></details>
+    <p class="small" id="heroSel"></p><details class="more"><summary>Details and math</summary><div class="pop"><p class="cap" id="heroCap"></p><div id="heroEq"></div></div></details>
   </div>
 </section>
 
 <section id="rebuttal">
   <div class="panel">
     <div class="chart" id="flow" style="height:540px"></div>
-    <details class="more"><summary>Details and math</summary><p class="cap" id="flowCap"></p></details>
+    <details class="more"><summary>Details and math</summary><div class="pop"><p class="cap" id="flowCap"></p></div></details>
   </div>
 </section>
 
 <section id="rise">
   <div class="panel">
     <div class="chart" id="riseChart" style="height:380px"></div>
-    <details class="more"><summary>Details and math</summary><p class="cap" id="riseCap"></p><div id="riseEq"></div></details>
+    <details class="more"><summary>Details and math</summary><div class="pop"><p class="cap" id="riseCap"></p><div id="riseEq"></div></div></details>
   </div>
 </section>
 
 <section id="rate">
   <div class="panel">
     <div class="chart" id="rateChart" style="height:320px"></div>
-    <details class="more"><summary>Details and math</summary><p class="cap" id="rateCap"></p><div id="rateEq"></div></details>
+    <details class="more"><summary>Details and math</summary><div class="pop"><p class="cap" id="rateCap"></p><div id="rateEq"></div></div></details>
   </div>
 </section>
 
 <section id="history">
   <div class="panel">
     <div class="chart" id="curves" style="height:400px"></div>
-    <details class="more"><summary>Details and math</summary><p class="cap" id="curvesCap"></p><div id="curvesEq"></div></details>
+    <details class="more"><summary>Details and math</summary><div class="pop"><p class="cap" id="curvesCap"></p><div id="curvesEq"></div></div></details>
   </div>
 </section>
 
 <section id="accuracy">
   <div class="panel twocol">
     <div class="chart" id="calib" style="height:340px"></div>
-    <div><details class="more"><summary>Details and math</summary><p id="calibText" class="cap"></p><table class="yrs num" id="calibTable"></table><div id="calibEq"></div></details></div>
+    <div><details class="more"><summary>Details and math</summary><div class="pop"><p id="calibText" class="cap"></p><table class="yrs num" id="calibTable"></table><div id="calibEq"></div></div></details></div>
   </div>
 </section>
 
