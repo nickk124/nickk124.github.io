@@ -83,8 +83,13 @@ table.yrs th { color: var(--ink-3); font-weight: 600; }
 .eqs .katex-display { margin: 2px 0; text-align: left; }
 .eqs .katex-display > .katex { text-align: left; font-size: 1.02em; }
 .eqs p { margin: 2px 0 4px; font-size: 13px; color: var(--ink-3); }
-details.more { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
-details.more summary { cursor: pointer; }
+details.more { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+details.more summary { cursor: pointer; display: inline-block; color: var(--ink-3); font-size: 12.5px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; list-style: none; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+ "; }
+details.more[open] summary::before { content: "− "; }
+details.more[open] > :not(summary) { animation: pfIn .12s ease-out; }
+@keyframes pfIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
 @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
@@ -122,38 +127,42 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
 <section id="combos">
   <div class="panel">
     <div class="chart" id="hero" style="height:470px"></div>
-    <p class="cap" id="heroCap"></p>
-    <div id="heroEq"></div>
+    <p class="small" id="heroSel"></p><details class="more"><summary>Details and math</summary><p class="cap" id="heroCap"></p><div id="heroEq"></div></details>
   </div>
 </section>
 
 <section id="rebuttal">
   <div class="panel">
     <div class="chart" id="flow" style="height:540px"></div>
-    <p class="cap" id="flowCap"></p>
+    <details class="more"><summary>Details and math</summary><p class="cap" id="flowCap"></p></details>
+  </div>
+</section>
+
+<section id="rise">
+  <div class="panel">
+    <div class="chart" id="riseChart" style="height:380px"></div>
+    <details class="more"><summary>Details and math</summary><p class="cap" id="riseCap"></p><div id="riseEq"></div></details>
   </div>
 </section>
 
 <section id="rate">
   <div class="panel">
     <div class="chart" id="rateChart" style="height:320px"></div>
-    <p class="cap" id="rateCap"></p>
-    <div id="rateEq"></div>
+    <details class="more"><summary>Details and math</summary><p class="cap" id="rateCap"></p><div id="rateEq"></div></details>
   </div>
 </section>
 
 <section id="history">
   <div class="panel">
     <div class="chart" id="curves" style="height:400px"></div>
-    <p class="cap" id="curvesCap"></p>
-    <div id="curvesEq"></div>
+    <details class="more"><summary>Details and math</summary><p class="cap" id="curvesCap"></p><div id="curvesEq"></div></details>
   </div>
 </section>
 
 <section id="accuracy">
   <div class="panel twocol">
     <div class="chart" id="calib" style="height:340px"></div>
-    <div><p id="calibText"></p><table class="yrs num" id="calibTable"></table><div id="calibEq"></div></div>
+    <div><details class="more"><summary>Details and math</summary><p id="calibText" class="cap"></p><table class="yrs num" id="calibTable"></table><div id="calibEq"></div></details></div>
   </div>
 </section>
 

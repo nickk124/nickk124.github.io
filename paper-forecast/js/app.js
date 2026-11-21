@@ -48,6 +48,10 @@
       splitLine: { lineStyle: { color: C("--line") } }
     }, extra || {});
   }
+  function yAx(name, extra) {
+    return axis(name, Object.assign({ nameLocation: "end", nameGap: 14,
+      nameTextStyle: { color: C("--ink-2"), fontSize: 13, fontFamily: FONT, align: "left", padding: [0, 0, 0, -48] } }, extra || {}));
+  }
   function lab(formatter) { return { color: C("--ink-3"), fontSize: 12, fontFamily: FONT, formatter: formatter }; }
   function tip(extra) {
     return Object.assign({
@@ -176,11 +180,11 @@
     else h += '<div class="ptitle">Scores entered by hand</div>';
     h += '<div class="actions small"><button class="link" id="clearSel">Clear</button></div>';
     h += '<div class="big num">' + pct(f.p) + (edited ? "<small>with changed scores (actual " + pct(base.p) + ")</small>" : "") + "</div>";
-    h += "<p>Chance of acceptance. 80% interval: <b class=\"num\">" + pct(f.lo) + "–" + pct(f.hi) + "</b>.</p>" + eqForecast(f);
+    h += "<p>Chance of acceptance. 80% interval: <b class=\"num\">" + pct(f.lo) + "–" + pct(f.hi) + "</b>.</p>";
     var po = model.tier(r, "oral"), ps = model.tier(r, "spotlight_or_oral");
     if (po != null) h += '<p class="num"><b>Oral:</b> ' + pct(f.p * po, 1) + ' <span class="small">(' + pct(po, 1) + ' if accepted)</span><br><b>Spotlight or oral:</b> ' + pct(f.p * ps, 1) +
-      ' <span class="small">(' + pct(ps, 1) + " if accepted), if ICLR 2027 has spotlights</span></p>" + eqTier(f, po);
-    h += '<p class="small">The interval covers uncertainty in how many papers ICLR will accept and in how closely decisions will follow scores.</p>';
+      ' <span class="small">(' + pct(ps, 1) + " if accepted), if ICLR 2027 has spotlights</span></p>";
+    h += det('<p class="cap">The interval covers uncertainty in how many papers ICLR will accept and in how closely decisions will follow scores.</p>' + eqForecast(f) + (po != null ? eqTier(f, po) : ""));
     h += "</div><div>";
     h += '<div class="small">Scores' + (o ? " (orange underline: initial review score)" : "") + ". Click a number to change a score.</div><div class=\"reviews\">";
     r.forEach(function (v, i) {
@@ -196,7 +200,7 @@
     if (!o) h += '<div class="actions small"><button class="link" id="addRev">Add a review</button>' + (r.length > 1 ? '<button class="link" id="delRev">Remove a review</button>' : "") + "</div>";
     if (edited) h += '<div class="actions small"><button class="link" id="reset">Back to the real scores</button></div>';
     h += '<ul class="facts">';
-    h += "<li><b>Rank " + (rk.best === rk.worst ? fmt(rk.best) : fmt(rk.best) + "–" + fmt(rk.worst)) + "</b> of " + fmt(rk.n) + " active papers by mean score (" + m2(f.f.mean) + "). " + fmt(rk.eq) + " papers have this mean." + eqRank(f) + "</li>";
+    h += "<li><b>Rank " + (rk.best === rk.worst ? fmt(rk.best) : fmt(rk.best) + "–" + fmt(rk.worst)) + "</b> of " + fmt(rk.n) + " active papers by mean score (" + m2(f.f.mean) + "). " + fmt(rk.eq) + " papers have this mean." + det(eqRank(f)) + "</li>";
     if (o && o.r0.some(function (v) { return v != null; })) {
       var f0 = model.forecast(o.r0), m0 = mean(o.r0);
       h += "<li><b>Rebuttal:</b> mean " + m2(m0) + " in the initial reviews, " + m2(o.mean) + " after the rebuttal. With the initial scores the forecast would be " + pct(f0.p) + ".</li>";
@@ -204,11 +208,14 @@
       if (pc) h += "<li><b>Papers whose initial scores were " + comboLabel(pc.key) + ":</b> " + fmt(pc.n) + ". " + pct(pc.up) + " ended with a higher mean and " + pct(pc.same) + " were unchanged. " +
         (pc.above < 0.005 ? "None" : pct(pc.above)) + " ended above this paper.</li>";
     }
+    var initial = o && o.r0.some(function (v) { return v != null; }) ? o.r0 : r;
+    h += '<li><b>During a rebuttal:</b> with ' + (o ? "this paper's initial scores" : "these scores") + ', chance that at least one rises within 24 hours, <span id="riseDl">1</span> day(s) before the deadline: <b class="num" id="riseP"></b>' +
+      '<br><input type="range" id="riseSlider" min="0" max="14" step="1" value="1" aria-label="Days before the rebuttal deadline" style="width:100%;max-width:320px;accent-color:var(--blue)">' + det('<div class="cap" id="riseDetail"></div><div class="cap">Tested across years (trained on 2025, tested on 2027 and the reverse), this model was no more accurate than the average daily rate, because the timing of raises differed between years. Treat it as a rough guide.</div>') + "</li>";
     var ar = o && D.areas.past.find(function (a) { return a.area === o.area; });
     if (ar) h += "<li><b>Area:</b> in 2024–2026, papers in " + esc(ar.area) + " had " + Math.exp(ar.effect).toFixed(2) + " times the odds of acceptance of papers with the same scores in other areas (90% interval " +
       Math.exp(ar.lo).toFixed(2) + "–" + Math.exp(ar.hi).toFixed(2) + "). The forecast does not use this.</li>";
     h += "</ul></div></div>";
-    h += '<div class="chart" id="spread" style="height:300px;margin-top:14px"></div>' + eqRegression();
+    h += '<div class="chart" id="spread" style="height:300px;margin-top:14px"></div>' + det(eqRegression());
     box.innerHTML = h;
     box.querySelectorAll(".seg button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -223,6 +230,13 @@
     if ((x = $("delRev"))) x.addEventListener("click", function () { state.edit.pop(); update(); });
     if ((x = $("reset"))) x.addEventListener("click", function () { state.edit = state.paper.r.slice(); update(); });
     drawSpread(f);
+    var sl = $("riseSlider");
+    function upd() {
+      var dl = +sl.value, hs = hazards(initial, dl);
+      $("riseDl").textContent = dl; $("riseP").textContent = pct(riseAny(hs), 1);
+      $("riseDetail").textContent = hs.map(function (d) { return "score " + d.v + " (" + (d.pos === "with" ? "in line" : d.pos) + "): " + pct(d.h, 1); }).join(" · ");
+    }
+    sl.addEventListener("input", upd); upd();
   }
 
   /* ------------------------------------------------------------------ forecast under each past year's model */
@@ -233,9 +247,10 @@
     var years = rows.map(function (d) { return "Fit on " + d.year; });
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Forecast from each past year's regression", "Dot: that year's model, averaged over the nine acceptance rates. Line: lowest to highest rate. Shaded: 80% interval of all 81. Black line: the forecast (" + pct(f.p) + ")."),
-      grid: { left: 92, right: 24, top: 66, bottom: 34 },
-      xAxis: axis("", { type: "value", min: 0, max: 1, interval: 0.1, axisLabel: lab(pctAxis) }),
-      yAxis: { type: "category", data: years, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C("--ink-2"), fontSize: 12, fontFamily: FONT } },
+      grid: { left: 92, right: 24, top: 90, bottom: 52 },
+      xAxis: axis("Forecast chance of acceptance at ICLR 2027", { type: "value", min: 0, max: 1, interval: 0.1, nameGap: 28, axisLabel: lab(pctAxis) }),
+      yAxis: { type: "category", data: years, name: "Year of ICLR data the regression was fit on", nameLocation: "end", nameGap: 10,
+        nameTextStyle: { color: C("--ink-2"), fontSize: 13, fontFamily: FONT, align: "left", padding: [0, 0, 0, -84] }, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C("--ink-2"), fontSize: 12, fontFamily: FONT } },
       tooltip: tip({ trigger: "item", formatter: function (p) {
         var d = rows[p.dataIndex];
         if (!d) return "";
@@ -309,13 +324,13 @@
     }
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Every combination of review scores in ICLR 2027", "Circle area: number of active papers with those scores. Height: their forecast."),
-      grid: { left: 60, right: 24, top: 78, bottom: 58 },
+      grid: { left: 60, right: 24, top: 100, bottom: 58 },
       toolbox: tools({ dataZoom: { title: { zoom: "Box zoom", back: "Undo zoom" } }, brush: { type: ["rect", "clear"], title: { rect: "Select circles", clear: "Clear selection" } },
         restore: { title: "Reset" }, saveAsImage: { title: "Save PNG", pixelRatio: 2 } }),
       brush: { toolbox: ["rect", "clear"], xAxisIndex: 0, seriesIndex: 0, brushStyle: { color: "rgba(42,120,214,0.08)", borderColor: C("--blue") }, throttleType: "debounce", throttleDelay: 150 },
       dataZoom: [{ type: "inside", xAxisIndex: 0, filterMode: "none" }, { type: "inside", yAxisIndex: 0, filterMode: "none" }],
       xAxis: axis("Mean review score (1 strong reject, 2 weak reject, 3 weak accept, 4 strong accept)", { type: "value", min: 0.75, max: 4.25, interval: 0.25, splitLine: { show: false }, axisLabel: lab(function (v) { return Math.abs(v * 2 - Math.round(v * 2)) < 1e-9 && v >= 1 && v <= 4 ? v.toFixed(1) : ""; }) }),
-      yAxis: axis("Chance of acceptance", { type: "value", min: 0, max: 1, nameGap: 44, axisLabel: lab(pctAxis) }),
+      yAxis: yAx("Forecast chance of acceptance at ICLR 2027", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "item", formatter: function (p) {
         if (p.seriesName === "Score combinations") {
           var d = p.data;
@@ -336,10 +351,10 @@
     });
     ch.on("brushSelected", function (e) {
       var sel = e.batch && e.batch[0] && e.batch[0].selected[0], idx = sel ? sel.dataIndex : [];
-      if (!idx.length) { $("heroCap").textContent = heroCaption(); return; }
+      if (!idx.length) { $("heroSel").textContent = ""; return; }
       var n = 0, a = 0;
       idx.forEach(function (i) { n += heroGroups[i].value[2]; a += heroGroups[i].exp; });
-      $("heroCap").textContent = "Selected: " + idx.length + " score combinations, " + fmt(n) + " papers, about " + fmt(a) + " expected to be accepted (" + pct(a / n) + ").";
+      $("heroSel").textContent = "Selected: " + idx.length + " score combinations, " + fmt(n) + " papers, about " + fmt(a) + " expected to be accepted (" + pct(a / n) + ").";
     });
     $("heroCap").textContent = heroCaption();
   }
@@ -382,7 +397,10 @@
         if (p.dataType === "edge") return "<b>" + p.data.a + " to " + p.data.b + "</b><br>" + fmt(p.data.value) + " papers, " + pct(p.data.value / leftTot[p.data.a], 1) + " of those with an initial mean of " + p.data.a;
         return "<b>" + p.name.replace("Initial ", "Initial reviews: ").replace("After ", "After the rebuttal: ") + "</b><br>" + fmt(p.value) + " papers";
       } }),
-      series: [{ type: "sankey", left: 56, right: 56, top: 72, bottom: 8, nodeWidth: 16, nodeGap: 7, layoutIterations: 0, draggable: false,
+      graphic: [
+        { type: "text", left: 8, top: 62, style: { text: "Initial mean review score", fill: C("--ink-2"), font: "13px " + FONT } },
+        { type: "text", right: 8, top: 62, style: { text: "Mean review score now", fill: C("--ink-2"), font: "13px " + FONT, textAlign: "right" } }],
+      series: [{ type: "sankey", left: 56, right: 56, top: 86, bottom: 8, nodeWidth: 16, nodeGap: 7, layoutIterations: 0, draggable: false,
         data: nodes(left, "Initial ", 0).concat(nodes(right, "After ", 1)), links: linkData, emphasis: { focus: "adjacency" },
         label: { color: C("--ink"), fontSize: 13, fontFamily: FONT, overflow: "none", formatter: function (p) { return p.name.replace("Initial ", "").replace("After ", ""); } },
         }]
@@ -392,6 +410,7 @@
   }
 
   /* ------------------------------------------------------------------ equations shown under results */
+  function det(inner) { return '<details class="more"><summary>Details and math</summary>' + inner + "</details>"; }
   function eqs(list, note) {
     return '<div class="eqs">' + list.map(tex).join("") + (note ? "<p>" + note + "</p>" : "") + "</div>";
   }
@@ -436,9 +455,9 @@
     var ch = chart("rateChart");
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Share of reviewed submissions accepted", "Dots: actual. Dashed: fitted trend. Shaded: 80% prediction band for a new year. 2027: the nine rates used (orange)."),
-      grid: { left: 58, right: 20, top: 66, bottom: 36 },
-      xAxis: axis("", { type: "value", min: 2017.5, max: 2027.5, interval: 1, splitLine: { show: false }, axisLabel: lab(function (v) { return Number.isInteger(v) ? String(v) : ""; }) }),
-      yAxis: axis("", { type: "value", min: 0.2, max: 0.4, axisLabel: lab(pctAxis) }),
+      grid: { left: 58, right: 20, top: 92, bottom: 52 },
+      xAxis: axis("ICLR year", { type: "value", min: 2017.5, max: 2027.5, interval: 1, splitLine: { show: false }, axisLabel: lab(function (v) { return Number.isInteger(v) ? String(v) : ""; }) }),
+      yAxis: yAx("Accepted papers as a share of reviewed submissions", { type: "value", min: 0.2, max: 0.4, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "item", formatter: function (p) {
         if (p.seriesName === "Actual") return "<b>ICLR " + p.value[0] + "</b><br>" + pct(p.value[1], 1) + " of reviewed submissions accepted";
         if (p.seriesName === "Rates used") return "<b>2027, one of nine equally likely rates</b><br>" + pct(p.value[1], 1) + " (" + fmt(p.value[1] * D.model.n_reviewed) + " papers)";
@@ -460,15 +479,71 @@
     }), { notMerge: true });
   }
 
+  /* ------------------------------------------------------------------ 24-hour score rises */
+  var POS_LABEL = { below: "below the other reviewers", "with": "in line with them", above: "above them" };
+  function posOf(v, others) {
+    if (!others.length) return "with";
+    var m = mean(others);
+    return v < m - 0.25 ? "below" : v > m + 0.25 ? "above" : "with";
+  }
+  function hazards(scores, dl) {
+    var H = D.rebuttal.hazard, zmap = H.years[String(D.meta.current)].zmap, r = scores.filter(function (x) { return x != null; });
+    return r.map(function (v, i) {
+      var others = r.filter(function (_, j) { return j !== i; }), pos = posOf(v, others);
+      var x = [];
+      for (var k = H.dl_min; k <= H.dl_max; k++) x.push(Math.min(Math.max(dl, H.dl_min), H.dl_max) === k ? 1 : 0);
+      x.push(pos === "with" ? 1 : 0, pos === "above" ? 1 : 0, zmap[v.toFixed(1)] || 0, 0);
+      var lin = H.intercept;
+      x.forEach(function (xi, k) { lin += xi * H.coef[k]; });
+      return { v: v, pos: pos, h: PF.sigmoid(lin) };
+    });
+  }
+  function riseAny(hs) { return 1 - hs.reduce(function (p, d) { return p * (1 - d.h); }, 1); }
+  function drawRise() {
+    var H = D.rebuttal.hazard, ch = chart("riseChart");
+    var cols = { below: C("--blue"), "with": C("--ink-3"), above: C("--orange") }, series = [];
+    Object.keys(H.years).sort().reverse().forEach(function (Y) {
+      ["below", "with", "above"].forEach(function (pos) {
+        var data = H.years[Y].intervals.filter(function (iv) { return iv.by_pos[pos][0] > 200; }).map(function (iv) {
+          var n = iv.by_pos[pos][0], k = iv.by_pos[pos][1];
+          return [iv.days_left, 1 - Math.pow(1 - k / n, 1 / iv.gap), n, k, iv.date];
+        });
+        series.push({ name: "ICLR " + Y + ", " + POS_LABEL[pos], type: "line", data: data, symbolSize: 6, showSymbol: true,
+          lineStyle: { color: cols[pos], width: Y === String(D.meta.current) ? 2.5 : 1.5, type: Y === String(D.meta.current) ? "solid" : "dashed" },
+          itemStyle: { color: cols[pos] }, emphasis: { focus: "series" }, blur: { lineStyle: { opacity: 0.15 } } });
+      });
+    });
+    ch.setOption(Object.assign(baseOpt(), {
+      title: title("Share of reviews raised per day during the rebuttal", "Solid: ICLR 2027. Dashed: ICLR 2025. Color: where the review started compared with the paper's other reviews."),
+      grid: { left: 60, right: 24, top: 96, bottom: 96 },
+      legend: { bottom: 0, type: "scroll", textStyle: { color: C("--ink-2"), fontSize: 12 }, itemWidth: 18, itemHeight: 4 },
+      toolbox: tools({ dataZoom: { title: { zoom: "Box zoom", back: "Undo zoom" } }, restore: { title: "Reset" }, saveAsImage: { title: "Save PNG", pixelRatio: 2 } }),
+      xAxis: axis("Days before the rebuttal deadline", { type: "value", inverse: true, axisLine: { onZero: false, lineStyle: { color: C("--line-2") } }, min: -2, max: 16, interval: 2, nameGap: 30, axisLabel: lab(function (v) { return v === 0 ? "deadline" : v < 0 ? "after" : v; }) }),
+      yAxis: yAx("Share of reviews whose score was raised that day", { type: "value", min: 0, axisLine: { onZero: false, lineStyle: { color: C("--line-2") } }, position: "left", axisLabel: lab(function (v) { return (v * 100).toFixed(0) + "%"; }) }),
+      tooltip: tip({ trigger: "item", formatter: function (p) {
+        var d = p.data;
+        return "<b>" + p.seriesName + "</b><br>" + (d[0] === 0 ? "Deadline day" : d[0] < 0 ? "After the deadline" : d[0] + " days before the deadline") + " (" + d[4] + ")<br>" + pct(d[1], 1) + " raised per day<br>" + fmt(d[3]) + " of " + fmt(d[2]) + " reviews";
+      } }),
+      series: series
+    }), { notMerge: true });
+    var cur = H.years[String(D.meta.current)].intervals, last = cur.filter(function (iv) { return iv.days_left === 1; })[0] || cur[cur.length - 2];
+    var t = H.tests;
+    $("riseCap").textContent = "In ICLR 2027, on the day before the deadline, " + pct(last.by_pos.below[1] / last.by_pos.below[0], 1) + " of reviews that started below the paper's other reviews were raised, against " +
+      pct(last.by_pos.above[1] / last.by_pos.above[0], 1) + " of reviews that started above them. 2025 has two peaks because its deadline was extended from late November to Dec 2. A model trained on one year and tested on the other ranks daily raises with an AUC of " +
+      t[0].auc.toFixed(2) + " (2025 to 2027) and " + t[1].auc.toFixed(2) + " (2027 to 2025), but its Brier score (" + t[0].brier.toFixed(4) + ") was no better than always predicting the average daily rate (" + t[0].base_brier.toFixed(4) + "). 2025 reviews have no reviewer ids in the snapshots, so they are matched day to day by their sub-scores.";
+    $("riseEq").innerHTML = eqs(["h_i = \\sigma\\big(c + \\delta_{d} + \\theta_{\\text{pos}(i)} + \\lambda z_i + \\rho\\,\\mathbb{1}[\\text{already raised}]\\big),\\qquad P(\\text{a score rises within 24 h}) = 1 - \\prod_i (1 - h_i)"],
+      "h<sub>i</sub>: chance review i is raised by the next day; d: days before the deadline; pos: below, in line with, or above the other reviews; z<sub>i</sub>: rank of the score among all initial reviews. A logistic regression on daily snapshots of ICLR 2025 and 2027.");
+  }
+
   /* ------------------------------------------------------------------ figure 3: calibration */
   function drawCalib() {
     var B = D.history.backtest, ch = chart("calib");
     var maxN = Math.max.apply(null, B.bins.map(function (b) { return b.n; }));
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Forecast vs. share accepted", "ICLR 2020–2026, each year forecast from earlier years only"),
-      grid: { left: 58, right: 20, top: 66, bottom: 52 },
-      xAxis: axis("Forecast", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
-      yAxis: axis("Accepted", { type: "value", min: 0, max: 1, nameGap: 44, axisLabel: lab(pctAxis) }),
+      grid: { left: 58, right: 20, top: 92, bottom: 52 },
+      xAxis: axis("Forecast chance of acceptance, made from earlier years only", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
+      yAxis: yAx("Share of those papers actually accepted", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "item", formatter: function (p) {
         if (p.seriesName !== "Groups of papers") return "";
         var b = p.data.b;
@@ -509,12 +584,12 @@
     var ramp = function (i) { return echarts.color.lerp(0.2 + 0.8 * i / (years.length - 1), [C("--blue-soft"), C("--blue"), "#0d366b"]); };
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Share of decided papers accepted, by rank within their year", "Rank by mean score among reviewed submissions. Darker blue: later years. 2026 in orange."),
-      grid: { left: 60, right: 54, top: 70, bottom: 92 },
+      grid: { left: 60, right: 54, top: 96, bottom: 92 },
       legend: { bottom: 0, type: "scroll", textStyle: { color: C("--ink-2"), fontSize: 12 }, itemWidth: 18, itemHeight: 4 },
       toolbox: tools({ dataZoom: { yAxisIndex: "none", title: { zoom: "Box zoom", back: "Undo zoom" } }, restore: { title: "Reset" }, saveAsImage: { title: "Save PNG", pixelRatio: 2 } }),
       dataZoom: [{ type: "inside", xAxisIndex: 0, filterMode: "none" }],
-      xAxis: axis("Rank, as the share of papers ranked higher", { type: "value", min: 0, max: 1, nameGap: 30, axisLabel: lab(pctAxis) }),
-      yAxis: axis("Accepted", { type: "value", min: 0, max: 1, nameGap: 44, axisLabel: lab(pctAxis) }),
+      xAxis: axis("Share of that year's reviewed papers with a higher mean review score", { type: "value", min: 0, max: 1, nameGap: 30, axisLabel: lab(pctAxis) }),
+      yAxis: yAx("Share of decided papers that were accepted", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "axis", axisPointer: { type: "line", lineStyle: { color: C("--ink-3") } }, formatter: function (ps) {
         if (!ps.length) return "";
         var x = ps[0].value[0];
@@ -554,7 +629,7 @@
   function redrawAll() {
     Object.keys(charts).forEach(function (k) { charts[k].dispose(); delete charts[k]; });
     if (!model) return;
-    drawCalib(); drawCurves(); drawRate();
+    drawCalib(); drawCurves(); drawRate(); drawRise();
     if (P) update();
   }
   (function () {
@@ -576,7 +651,7 @@
   Promise.all(["meta", "model", "history", "rebuttal", "areas"].map(load)).then(function (res) {
     D.meta = res[0]; D.model = res[1]; D.history = res[2]; D.rebuttal = res[3]; D.areas = res[4];
     model = new PF.Model(D.model);
-    renderText(); renderGeneralEqs(); drawCalib(); drawCurves(); drawRate();
+    renderText(); renderGeneralEqs(); drawCalib(); drawCurves(); drawRate(); drawRise();
     return load("papers");
   }).then(function (raw) {
     P = prepPapers(raw);

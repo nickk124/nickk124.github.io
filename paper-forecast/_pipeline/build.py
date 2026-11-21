@@ -519,6 +519,7 @@ def main():
 
     # ---- rebuttal: per-reviewer transitions
     rebut = build_rebuttal(cache, years)
+    rebut["hazard"] = build_hazard(cache, final_as_snap(years[CUR]))
 
     # ---- areas (2027 now; past effects)
     areas = build_areas(years, active)
@@ -693,6 +694,160 @@ def build_rebuttal(cache, years):
             rows.append({"date": date if date != "final" else dt.date.today().isoformat(),
                          "up": round(up / n, 4), "down": round(down / n, 4), "n": n})
         out["timeline"][str(y)] = {"base": dates[0], "rows": rows}
+    return out
+
+
+# ----------------------------------------------------------------------------- 24-hour score rises
+
+# Rebuttal deadline per year (the last day reviewers could change scores in the discussion).
+HAZARD_DEADLINE = {2025: "2024-12-02", 2027: "2026-11-19"}
+POSITIONS = ["below", "with", "above"]
+DL_MIN, DL_MAX = -1, 10   # days-left buckets: "after the deadline" .. "10 or more days before"
+
+
+def per_review_field(rec, field):
+    ids = str(rec.get("r", "")).split(";")
+    vals = str(rec.get(field, "")).split(";")
+    if len(ids) != len(vals):
+        return {}
+    out = {}
+    for i, v in zip(ids, vals):
+        try:
+            out[i] = float(v)
+        except ValueError:
+            pass
+    return out
+
+
+def assign_ids(snaps, dates):
+    """Give reviews stable ids across snapshots when the source has no reviewer ids.
+
+    Reviews on a paper are matched day to day by their scores: first all five
+    (rating, confidence, soundness, presentation, contribution), then the four
+    sub-scores without the rating, then the closest sub-score profile with the same
+    confidence. This follows the idea of iclr-insights' reviewer tracing.
+    """
+    fields = ["rating", "confidence", "soundness", "presentation", "contribution"]
+    tracked, counter, out = {}, {}, {}
+
+    def num(x):
+        try:
+            return float(x)
+        except ValueError:
+            return 0.0
+
+    for d in dates:
+        new = {}
+        for pid, rec in snaps[d].items():
+            cols = [str(rec.get(f, "")).split(";") for f in fields]
+            n = len(cols[0]) if rec.get("rating") else 0
+            if n == 0:
+                new[pid] = {"s": rec.get("s"), "r": "", "rating": ""}
+                continue
+            tup = [tuple(c[i] if len(c) == n else "" for c in cols) for i in range(n)]
+            prev = tracked.get(pid, [])
+            ids, free = [None] * n, list(range(len(prev)))
+            for test in (lambda a, b: a == b, lambda a, b: a[1:] == b[1:]):
+                for i, t in enumerate(tup):
+                    if ids[i] is None:
+                        for j in free:
+                            if test(prev[j][1], t):
+                                ids[i] = prev[j][0]; free.remove(j); break
+            for i, t in enumerate(tup):
+                if ids[i] is None and free:
+                    same = [j for j in free if prev[j][1][1] == t[1]] or free
+                    j = min(same, key=lambda j: sum(abs(num(a) - num(b)) for a, b in zip(prev[j][1][2:], t[2:])))
+                    ids[i] = prev[j][0]; free.remove(j)
+            for i in range(n):
+                if ids[i] is None:
+                    counter[pid] = counter.get(pid, 0) + 1
+                    ids[i] = f"t{counter[pid]}"
+            tracked[pid] = [(ids[i], tup[i]) for i in range(n)]
+            new[pid] = {"s": rec.get("s"), "r": ";".join(ids), "rating": ";".join(t[0] for t in tup)}
+        out[d] = new
+    return out
+
+
+def hazard_features(dl, pos, z, raised):
+    x = [0.0] * (DL_MAX - DL_MIN + 1)
+    x[min(max(dl, DL_MIN), DL_MAX) - DL_MIN] = 1.0
+    x += [1.0 if pos == p else 0.0 for p in POSITIONS[1:]]   # "below" is the reference
+    x += [z, 1.0 if raised else 0.0]
+    return x
+
+
+def build_hazard(cache, final_cur):
+    """Daily chance that a review's score is raised during the rebuttal, by year."""
+    out = {"years": {}, "deadline": HAZARD_DEADLINE, "dl_min": DL_MIN, "dl_max": DL_MAX, "positions": POSITIONS}
+    data = {}
+    for Y, deadline in HAZARD_DEADLINE.items():
+        dates = sorted(f[len(f"iclr{Y}_"):-5] for f in os.listdir(os.path.join(cache, "snap")) if f.startswith(f"iclr{Y}_"))
+        snaps = {d: load_snap(cache, Y, d) for d in dates}
+        if Y == CUR:
+            dates.append(dt.date.today().isoformat()); snaps[dates[-1]] = final_cur
+        if not any(v.get("r") for v in snaps[dates[0]].values()):
+            snaps = assign_ids(snaps, dates)
+        # start on the first day by which nearly all reviews were out
+        rated = {d: sum(1 for v in snaps[d].values() if v.get("rating")) for d in dates}
+        dates = dates[next(i for i, d in enumerate(dates) if rated[d] >= 0.95 * max(rated.values())):]
+        base = snaps[dates[0]]
+        init, allv = {}, []
+        for pid, rec in base.items():
+            a = per_review(rec)
+            if not a:
+                continue
+            for rid, v in a.items():
+                others = [a[o] for o in a if o != rid]
+                pos = position(v, others)
+                init[(pid, rid)] = (v, "with" if pos == "only" else pos)
+                allv.append(v)
+        allv = np.array(allv)
+        zmap = {float(u): float(norm.ppf(((allv < u).sum() + 0.5 * (allv == u).sum()) / len(allv))) for u in np.unique(allv)}
+        dd = dt.date.fromisoformat(deadline)
+        raised, X, yv, wv, intervals = set(), [], [], [], []
+        for d0, d1 in zip(dates[:-1], dates[1:]):
+            gap = (dt.date.fromisoformat(d1) - dt.date.fromisoformat(d0)).days
+            dl = (dd - dt.date.fromisoformat(d0)).days
+            s0, s1 = snaps[d0], snaps[d1]
+            cnt = {p: [0, 0] for p in POSITIONS}
+            for pid, rec in s0.items():
+                a = per_review(rec); b = per_review(s1.get(pid, {}))
+                if not a or not b:
+                    continue
+                for rid, v in a.items():
+                    if rid not in b or (pid, rid) not in init:
+                        continue
+                    ev = b[rid] > v
+                    sc, pos = init[(pid, rid)]
+                    cnt[pos][0] += 1; cnt[pos][1] += int(ev)
+                    # a raise seen across a g-day gap is spread evenly over its g days (weights 1/g)
+                    for k in range(gap):
+                        X.append(hazard_features(dl - k, pos, zmap[sc], (pid, rid) in raised)); yv.append(int(ev))
+                        wv.append(1.0 / gap if ev else 1.0)
+                    if ev:
+                        raised.add((pid, rid))
+            intervals.append({"date": d0, "gap": gap, "days_left": dl,
+                              "by_pos": {p: [cnt[p][0], cnt[p][1]] for p in POSITIONS}})
+        data[Y] = (np.array(X), np.array(yv), np.array(wv))
+        out["years"][str(Y)] = {"intervals": intervals, "zmap": {str(k): round(v, 4) for k, v in zmap.items()}}
+        print("hazard", Y, "rows", len(yv), "raised", int(np.sum(yv)), flush=True)
+    # cross-year test, then a model fit on both years
+    tests = []
+    yrs = list(HAZARD_DEADLINE)
+    for tr, te in ((yrs[0], yrs[1]), (yrs[1], yrs[0])):
+        m = LogisticRegression(C=1.0, max_iter=3000).fit(data[tr][0], data[tr][1], sample_weight=data[tr][2])
+        p = m.predict_proba(data[te][0])[:, 1]
+        y, w = data[te][1], data[te][2]
+        tests.append({"train": tr, "test": te, "auc": round(float(roc_auc_score(y, p, sample_weight=w)), 4),
+                      "brier": round(float(brier_score_loss(y, p, sample_weight=w)), 5),
+                      "base_brier": round(float(brier_score_loss(y, np.full(len(y), np.average(y, weights=w)), sample_weight=w)), 5),
+                      "pred_rate": round(float(np.average(p, weights=w)), 4), "true_rate": round(float(np.average(y, weights=w)), 4)})
+        print("hazard test", tests[-1], flush=True)
+    Xa = np.vstack([data[y][0] for y in yrs]); ya = np.concatenate([data[y][1] for y in yrs]); wa = np.concatenate([data[y][2] for y in yrs])
+    m = LogisticRegression(C=1.0, max_iter=3000).fit(Xa, ya, sample_weight=wa)
+    out["coef"] = [round(float(c), 5) for c in m.coef_[0]]
+    out["intercept"] = round(float(m.intercept_[0]), 5)
+    out["tests"] = tests
     return out
 
 
