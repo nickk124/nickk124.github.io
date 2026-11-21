@@ -5,43 +5,49 @@
 <title>ICLR 2027 acceptance forecast poster</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 <style>
-@page { size: 48in 36in; margin: 0; }
+/* 36 x 48 in portrait */
+@page { size: 36in 48in; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #ffffff; color: #111111; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.poster { width: 48in; height: 36in; padding: 0.9in 1in; display: flex; flex-direction: column; gap: 0.45in; overflow: hidden; }
-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 0.06in solid #111111; padding-bottom: 0.3in; }
-h1 { font-size: 104pt; line-height: 1.0; margin: 0; letter-spacing: -0.02em; }
-.sub { font-size: 34pt; color: #4a4945; margin-top: 0.18in; }
-.url { font-size: 34pt; color: #1c5cab; text-align: right; white-space: nowrap; margin-left: 0.5in; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35in; }
-.stat { border: 0.03in solid #d2d1ca; border-radius: 0.2in; padding: 0.22in 0.3in; }
-.stat .k { font-size: 26pt; color: #6f6d68; }
-.stat .v { font-size: 64pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
-.stat .d { font-size: 24pt; color: #6f6d68; }
-.cols { flex: 1; display: grid; grid-template-columns: 13.2in 1fr 12.8in; gap: 0.55in; min-height: 0; }
-.col { display: flex; flex-direction: column; gap: 0.3in; min-height: 0; }
-h2 { font-size: 40pt; margin: 0 0 0.08in; letter-spacing: -0.01em; }
-p, li { font-size: 25pt; line-height: 1.35; margin: 0 0 0.1in; color: #2a2a28; }
-ol { margin: 0; padding-left: 0.45in; }
-.katex-display { margin: 0.06in 0 0.14in; text-align: left; }
-.katex-display > .katex { font-size: 26pt; text-align: left; }
-figure { margin: 0; border: 0.03in solid #e4e3dd; border-radius: 0.2in; padding: 0.2in; }
+.poster { width: 36in; height: 48in; padding: 0.8in 0.9in 0.7in; display: flex; flex-direction: column; gap: 0.4in; overflow: hidden; }
+header { border-bottom: 0.06in solid #111111; padding-bottom: 0.3in; display: grid; grid-template-columns: 1fr 3.9in; gap: 0.6in; align-items: end; }
+.qr { text-align: center; }
+.qr svg { display: block; width: 3.9in; height: 3.9in; }
+h1 { font-size: 92pt; line-height: 1.02; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.lead { font-size: 32pt; line-height: 1.3; color: #2a2a28; margin-top: 0.25in; }
+.byline { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.2in; font-size: 30pt; color: #4a4945; }
+.byline .url { color: #1c5cab; font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3in; }
+.stat { border: 0.03in solid #d2d1ca; border-radius: 0.2in; padding: 0.18in 0.26in; }
+.stat .k { font-size: 24pt; color: #6f6d68; }
+.stat .v { font-size: 58pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+.stat .d { font-size: 22pt; color: #6f6d68; }
+.cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.55in; min-height: 0; }
+.col { display: flex; flex-direction: column; justify-content: space-between; gap: 0.28in; min-height: 0; }
+h2 { font-size: 38pt; margin: 0 0 0.06in; letter-spacing: -0.01em; }
+p, li { font-size: 26pt; line-height: 1.33; margin: 0 0 0.08in; color: #2a2a28; }
+ol { margin: 0; padding-left: 0.42in; }
+.katex-display { margin: 0.08in 0 0.16in; text-align: left; }
+.katex-display > .katex { font-size: 31pt; text-align: left; }
+figure { margin: 0; border: 0.03in solid #e4e3dd; border-radius: 0.18in; padding: 0.16in; }
 figure img { width: 100%; display: block; }
-figcaption { font-size: 22pt; color: #4a4945; margin-top: 0.08in; line-height: 1.3; }
-.mid figure img.tall { max-height: 10.2in; object-fit: contain; }
-footer { font-size: 20pt; color: #6f6d68; border-top: 0.03in solid #e4e3dd; padding-top: 0.15in; }
+figcaption { font-size: 22pt; color: #4a4945; margin-top: 0.06in; line-height: 1.28; }
+.pair { display: grid; grid-template-columns: 1fr 11.4in; gap: 0.3in; align-items: start; }
+footer { font-size: 19pt; color: #6f6d68; border-top: 0.03in solid #e4e3dd; padding-top: 0.14in; }
 </style>
 </head>
 <body>
 <div class="poster">
   <header>
     <div>
-      <h1>Forecasting ICLR 2027 decisions from ten years of public reviews</h1>
-      <div class="sub">Nick Konz · Duke University · scores as of {{DATE}}</div>
+    <h1>Forecasting ICLR 2027 decisions from ten years of public reviews</h1>
+    <div class="lead">Type a paper number or title to get its chance of acceptance, of an oral and of a spotlight, its rank, and how its rebuttal compares with papers that started at the same scores. Every part of the forecast was tested on past years before being used on 2027.</div>
+    <div class="byline"><span>Nick Konz · Duke University · scores as of {{DATE}}</span><span class="url">nickk124.github.io/paper-forecast</span></div>
     </div>
-    <div class="url">nickk124.github.io/paper-forecast</div>
+    <div class="qr"><div id="qr"></div></div>
   </header>
 
   <div class="stats">
@@ -53,10 +59,16 @@ footer { font-size: 20pt; color: #6f6d68; border-top: 0.03in solid #e4e3dd; padd
 
   <div class="cols">
     <div class="col">
+      <figure><img src="fig/hero.png" alt="Score combinations"><figcaption>Figure 1. {{ACTIVE}} papers still under review, scores as of {{DATE}}. Height is the forecast from steps 1–5 (right).</figcaption></figure>
+      <figure><img src="fig/flow.png" alt="Rebuttal flow"><figcaption>Figure 2. Initial scores are from the first Paper Copilot snapshot after reviews were released (7 November 2026). Band width is the number of papers.</figcaption></figure>
       <div>
-        <h2>What it does</h2>
-        <p>Type a paper number or title and get its chance of acceptance, of an oral and of a spotlight, its rank, and how its rebuttal compares with papers that started at the same scores. The forecast was tested on every past year before being used on 2027.</p>
+        <h2>Who raised their score</h2>
+        <p>Reviews are matched to the same reviewer before and after the rebuttal. In 2027, reviewers whose score sat below the paper's other reviews raised it {{BELOW}} of the time; reviewers above them, {{ABOVE}}.</p>
       </div>
+      <figure><img src="fig/riseChart.png" alt="Daily raises"><figcaption>Figure 3. Snapshots were taken every one to three days; a share seen over a gap of several days is converted to a daily rate. A review is below or above the others when it differs from their mean by more than 0.25. Deadlines: 2 December 2024 (after the extension) and 19 November 2026.</figcaption></figure>
+    </div>
+
+    <div class="col">
       <div>
         <h2>How the forecast is computed</h2>
         <ol>
@@ -72,30 +84,27 @@ footer { font-size: 20pt; color: #6f6d68; border-top: 0.03in solid #e4e3dd; padd
           $$\operatorname{logit} P_y = a + b\,(y - \bar y) + \varepsilon_y$$</li>
         </ol>
       </div>
-      <div>
-        <h2>Tested on past years</h2>
-        <p>Each year from 2020 to 2026 was forecast using only earlier years. Mean Brier score {{BRIER}}, against {{BASE}} for giving every paper the year's acceptance rate; AUC {{AUC_LO}}–{{AUC_HI}} (Figure 3). β = {{BETA}} was chosen by log-loss with each scored year left out.</p>
+      <div class="pair">
+        <div>
+          <h2>Tested on past years</h2>
+          <p>Each year from 2020 to 2026 was forecast using only earlier years. Mean Brier score {{BRIER}}, against {{BASE}} for giving every paper the year's acceptance rate; AUC {{AUC_LO}}–{{AUC_HI}}. β = {{BETA}} was chosen by log-loss with each scored year left out.</p>
+        </div>
+        <figure><img src="fig/calib.png" alt="Calibration"><figcaption>Figure 4. Each circle is a group of papers with similar forecasts; its area is the number of papers. The grey line is forecast equal to outcome.</figcaption></figure>
       </div>
-      <div>
-        <h2>Who raised their score</h2>
-        <p>Reviews are matched to the same reviewer before and after the rebuttal. In 2027, reviewers whose score sat below the paper's other reviews raised it {{BELOW}} of the time; reviewers above them, {{ABOVE}}.</p>
-      </div>
-      <figure><img src="fig/riseChart.png" alt="Daily raises"><figcaption>Figure 6. Share of reviews raised per day before the rebuttal deadline, ICLR 2027 (solid) and 2025 (dashed), by where the review started.</figcaption></figure>
-    </div>
-
-    <div class="col mid">
-      <figure><img src="fig/hero.png" alt="Score combinations"><figcaption>Figure 1. Every combination of review scores in ICLR 2027. Circle area is the number of active papers with those scores; height is their forecast chance of acceptance.</figcaption></figure>
-      <figure><img class="tall" src="fig/flow.png" alt="Rebuttal flow"><figcaption>Figure 2. Mean review score in the initial reviews (left) and now (right) for papers with three reviews. Blue bands rose, orange fell, grey did not change.</figcaption></figure>
-    </div>
-
-    <div class="col">
-      <figure><img src="fig/calib.png" alt="Calibration"><figcaption>Figure 3. Forecast against the share actually accepted, ICLR 2020–2026, each year forecast from earlier years only.</figcaption></figure>
-      <figure><img src="fig/curves.png" alt="Acceptance by rank"><figcaption>Figure 4. Share of decided papers accepted by rank within their year, 2017–2026. 2026 (orange) is the shallowest.</figcaption></figure>
-      <figure><img src="fig/rateChart.png" alt="Acceptance rate"><figcaption>Figure 5. Share of reviewed submissions accepted, 2018–2026, with the trend and its 80% prediction band.</figcaption></figure>
+      <figure><img src="fig/curves.png" alt="Acceptance by rank"><figcaption>Figure 5. Decided papers were accepted or rejected after review; withdrawn and desk-rejected papers are left out. 2026 has the shallowest curve: its scores separated accepted from rejected papers least well.</figcaption></figure>
+      <figure><img src="fig/rateChart.png" alt="Acceptance rate"><figcaption>Figure 6. Reviewed submissions are all submissions except desk rejections. The trend is fit to the log of the rate (step 3); the nine 2027 rates are equally likely values from its prediction, and each forecast is averaged over them.</figcaption></figure>
     </div>
   </div>
 
   <footer>Data: Paper Copilot paperlists (ICLR 2017–2027, collected from OpenReview, CC BY 4.0) and its daily rebuttal snapshots; iclr-insights (Kargaran et al., 2025) for 2024–2025 reviewer-level rebuttal scores. Not affiliated with ICLR or OpenReview.</footer>
 </div>
+<script>
+(function () {
+  var q = qrcode(0, "M");
+  q.addData("https://nickk124.github.io/paper-forecast/");
+  q.make();
+  document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+})();
+</script>
 </body>
 </html>
