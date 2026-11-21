@@ -68,13 +68,15 @@
     }, extra || {});
   }
   function tools(features) {
-    return { right: 4, top: 0, itemSize: 16, itemGap: 10, iconStyle: { borderColor: C("--ink-3") },
+    return { show: !narrow(), right: 4, top: 0, itemSize: 16, itemGap: 10, iconStyle: { borderColor: C("--ink-3") },
       emphasis: { iconStyle: { borderColor: C("--blue") } }, feature: features };
   }
+  function narrow() { return window.innerWidth < 640; }
   function title(text, sub) {
-    return { text: text, subtext: sub || "", left: 0, top: 0, itemGap: 4, right: 120,
-      textStyle: { color: C("--ink"), fontSize: 15, fontWeight: 650, fontFamily: FONT, width: 640, overflow: "break" },
-      subtextStyle: { color: C("--ink-3"), fontSize: 13, fontFamily: FONT, width: 640, overflow: "break" } };
+    var w = Math.min(640, window.innerWidth - (narrow() ? 70 : 150));
+    return { text: text, subtext: sub || "", left: 0, top: 0, itemGap: 4,
+      textStyle: { color: C("--ink"), fontSize: narrow() ? 14 : 15, fontWeight: 650, fontFamily: FONT, width: w, overflow: "break" },
+      subtextStyle: { color: C("--ink-3"), fontSize: 12.5, fontFamily: FONT, width: w, overflow: "break" } };
   }
   function baseOpt() { return { textStyle: { fontFamily: FONT }, animationDuration: 500, animationDurationUpdate: 450 }; }
 
@@ -253,9 +255,9 @@
     var ch = chart("spread"), T = f.trend, last = T.line[T.line.length - 1];
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Forecast from each past year's regression, and the trend to 2027", "Blue dots: one regression per year (bar: lowest to highest acceptance rate). Dashed: trend. Shaded: 80% prediction band. Black: the 2027 forecast."),
-      grid: { left: 60, right: 24, top: 96, bottom: 52 },
+      grid: { left: 60, right: 24, top: narrow() ? 140 : 96, bottom: 52 },
       xAxis: axis("Year of ICLR data the regression was fit on", { type: "value", min: 2017, max: 2028, interval: 1, splitLine: { show: false },
-        axisLabel: lab(function (v) { return v === 2017 || v === 2028 ? "" : v === 2027 ? "2027 forecast" : String(v); }) }),
+        axisLabel: lab(function (v) { return v === 2017 || v === 2028 ? "" : v === 2027 ? (narrow() ? "2027" : "2027 forecast") : (narrow() && (v % 2 || v === 2026) ? "" : String(v)); }) }),
       yAxis: yAx("Forecast chance of acceptance at ICLR 2027", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "item", formatter: function (p) {
         if (p.seriesName === "Past-year regressions") { var d = f.per[p.dataIndex]; return "<b>Regression fit on ICLR " + d.year + "</b><br>" + pct(d.p, 1) + " (" + pct(d.pmin, 1) + " to " + pct(d.pmax, 1) + " across the nine acceptance rates)"; }
@@ -340,7 +342,7 @@
         restore: { title: "Reset" }, saveAsImage: { title: "Save PNG", pixelRatio: 2 } }),
       brush: { toolbox: ["rect", "clear"], xAxisIndex: 0, seriesIndex: 0, brushStyle: { color: "rgba(42,120,214,0.08)", borderColor: C("--blue") }, throttleType: "debounce", throttleDelay: 150 },
       dataZoom: [{ type: "inside", xAxisIndex: 0, filterMode: "none" }, { type: "inside", yAxisIndex: 0, filterMode: "none" }],
-      xAxis: axis("Mean review score (1 strong reject, 2 weak reject, 3 weak accept, 4 strong accept)", { type: "value", min: 0.75, max: 4.25, interval: 0.25, splitLine: { show: false }, axisLabel: lab(function (v) { return Math.abs(v * 2 - Math.round(v * 2)) < 1e-9 && v >= 1 && v <= 4 ? v.toFixed(1) : ""; }) }),
+      xAxis: axis(narrow() ? "Mean review score (1 to 4)" : "Mean review score (1 strong reject, 2 weak reject, 3 weak accept, 4 strong accept)", { type: "value", min: 0.75, max: 4.25, interval: 0.25, splitLine: { show: false }, axisLabel: lab(function (v) { return Math.abs(v * 2 - Math.round(v * 2)) < 1e-9 && v >= 1 && v <= 4 ? v.toFixed(1) : ""; }) }),
       yAxis: yAx("Forecast chance of acceptance at ICLR 2027", { type: "value", min: 0, max: 1, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "item", formatter: function (p) {
         if (p.seriesName === "Score combinations") {
@@ -409,9 +411,9 @@
         return "<b>" + p.name.replace("Initial ", "Initial reviews: ").replace("After ", "After the rebuttal: ") + "</b><br>" + fmt(p.value) + " papers";
       } }),
       graphic: [
-        { type: "text", left: 8, top: 62, style: { text: "Initial mean review score", fill: C("--ink-2"), font: "13px " + FONT } },
-        { type: "text", right: 8, top: 62, style: { text: "Mean review score now", fill: C("--ink-2"), font: "13px " + FONT, textAlign: "right" } }],
-      series: [{ type: "sankey", left: 56, right: 56, top: 86, bottom: 8, nodeWidth: 16, nodeGap: 7, layoutIterations: 0, draggable: false,
+        { type: "text", left: 8, top: narrow() ? 96 : 62, style: { text: "Initial mean review score", fill: C("--ink-2"), font: "13px " + FONT } },
+        { type: "text", right: 8, top: narrow() ? 96 : 62, style: { text: "Mean review score now", fill: C("--ink-2"), font: "13px " + FONT, textAlign: "right" } }],
+      series: [{ type: "sankey", left: 56, right: 56, top: narrow() ? 120 : 86, bottom: 8, nodeWidth: 16, nodeGap: 7, layoutIterations: 0, draggable: false,
         data: nodes(left, "Initial ", 0).concat(nodes(right, "After ", 1)), links: linkData, emphasis: { focus: "adjacency" },
         label: { color: C("--ink"), fontSize: 13, fontFamily: FONT, overflow: "none", formatter: function (p) { return p.name.replace("Initial ", "").replace("After ", ""); } },
         }]
@@ -471,7 +473,7 @@
     ch.setOption(Object.assign(baseOpt(), {
       title: title("Share of reviewed submissions accepted", "Dots: actual. Dashed: fitted trend. Shaded: 80% prediction band for a new year. 2027: the nine rates used (orange)."),
       grid: { left: 58, right: 20, top: 92, bottom: 52 },
-      xAxis: axis("ICLR year", { type: "value", min: 2017, max: 2028, interval: 1, splitLine: { show: false }, axisLabel: lab(function (v) { return v === 2017 || v === 2028 ? "" : String(v); }) }),
+      xAxis: axis("ICLR year", { type: "value", min: 2017, max: 2028, interval: 1, splitLine: { show: false }, axisLabel: lab(function (v) { return v === 2017 || v === 2028 || (narrow() && v % 2 && v !== 2027) ? "" : String(v); }) }),
       yAxis: yAx("Accepted papers as a share of reviewed submissions", { type: "value", min: 0.2, max: 0.4, axisLabel: lab(pctAxis) }),
       tooltip: tip({ trigger: "item", formatter: function (p) {
         if (p.seriesName === "Actual") return "<b>ICLR " + p.value[0] + "</b><br>" + pct(p.value[1], 1) + " of reviewed submissions accepted";
