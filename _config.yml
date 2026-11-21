@@ -238,7 +238,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ['robots.txt']
+  exclude: ['robots.txt', 'paper-forecast/*']
   uglifier_args:
     harmony: true
 

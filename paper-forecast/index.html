@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Forecast · ICLR 2027</title>
+<meta name="description" content="A back-tested acceptance forecast for every ICLR 2027 paper, built on ten years of public ICLR reviews and decisions.">
+<meta property="og:title" content="Paper Forecast · ICLR 2027">
+<meta property="og:description" content="Your paper's chance of acceptance, what the rebuttal did, and how ICLR has turned scores into decisions since 2017.">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f6f3; --surface: #fcfcfb; --raised: #ffffff;
+  --ink: #0b0b0b; --ink-2: #52514e; --ink-3: #6f6d68; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s7: #6250d6;
+  --acc-1: #104281; --acc-2: #2a78d6; --acc-3: #86b6ef;
+  --rej: #c3c2b7; --wd: #eb6834; --desk: #898781; --pending: #dcdad2;
+  --seq-0: #f0efec; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #5598e7; --seq-4: #256abf; --seq-5: #0d366b;
+  --good: #006300; --bad: #b42d2d; --focus: #0b0b0b; --link: #1c5cab; --hl: #fff4d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --raised: #222220;
+    --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #a3a198; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s7: #9085e9;
+    --acc-1: #86b6ef; --acc-2: #3987e5; --acc-3: #1c5cab;
+    --rej: #4a4945; --wd: #d95926; --desk: #6b6a64; --pending: #34332f;
+    --seq-0: #262624; --seq-1: #13345e; --seq-2: #184f95; --seq-3: #256abf; --seq-4: #5598e7; --seq-5: #b7d3f6;
+    --good: #0ca30c; --bad: #e66767; --focus: #f0efec; --link: #86b6ef; --hl: #3a3320;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --raised: #222220;
+  --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #a3a198; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s7: #9085e9;
+  --acc-1: #86b6ef; --acc-2: #3987e5; --acc-3: #1c5cab;
+  --rej: #4a4945; --wd: #d95926; --desk: #6b6a64; --pending: #34332f;
+  --seq-0: #262624; --seq-1: #13345e; --seq-2: #184f95; --seq-3: #256abf; --seq-4: #5598e7; --seq-5: #b7d3f6;
+  --good: #0ca30c; --bad: #e66767; --focus: #f0efec; --link: #86b6ef; --hl: #3a3320;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header.top { padding: 40px 0 8px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.04; margin: 6px 0 10px; letter-spacing: -0.025em; font-weight: 750; }
+h2 { font-size: clamp(22px, 3.4vw, 30px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.015em; }
+h3 { font-size: 17px; margin: 0 0 4px; }
+p { margin: 0 0 10px; }
+.lede { font-size: 18px; color: var(--ink-2); max-width: 720px; }
+.small { font-size: 14px; color: var(--ink-3); }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+
+nav.toc { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--grid); }
+nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-top: 8px; padding-bottom: 8px; }
+nav.toc a { white-space: nowrap; text-decoration: none; color: var(--ink-2); font-size: 14px; padding: 6px 10px; border-radius: 999px; }
+nav.toc a:hover { background: var(--grid); color: var(--ink); }
+nav.toc a.on { background: var(--ink); color: var(--page); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 20px 0 6px; }
+.stat { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 12px 14px; }
+.stat .label { font-size: 13px; color: var(--ink-3); }
+.stat .value { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+
+section.block { padding: 56px 0 8px; scroll-margin-top: 48px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; padding: 20px; margin-top: 16px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin: 8px 0 4px; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.key i.line { height: 2px; width: 16px; border-radius: 1px; }
+.note { font-size: 14px; color: var(--ink-3); margin-top: 8px; }
+.callout { border-left: 3px solid var(--s1); padding: 4px 0 4px 12px; margin: 12px 0; color: var(--ink-2); }
+
+/* search */
+.search { position: relative; margin-top: 14px; }
+.search input { width: 100%; font: inherit; font-size: 18px; padding: 14px 16px; border-radius: 12px;
+  border: 1.5px solid var(--axis); background: var(--raised); color: var(--ink); }
+.search input:focus { border-color: var(--s1); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--s1) 25%, transparent); }
+.suggest { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--raised); border: 1px solid var(--ring);
+  border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.12); z-index: 30; overflow: hidden; }
+.suggest button { display: block; width: 100%; text-align: left; font: inherit; background: none; border: 0; color: var(--ink);
+  padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--grid); }
+.suggest button:last-child { border-bottom: 0; }
+.suggest button:hover, .suggest button.on { background: var(--grid); }
+.suggest .sn { color: var(--ink-3); font-size: 13px; margin-right: 8px; }
+.suggest .ss { float: right; color: var(--ink-3); font-size: 13px; margin-left: 8px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+button.ghost { font: inherit; font-size: 14px; background: none; border: 1px solid var(--axis); color: var(--ink-2);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+button.ghost:hover { background: var(--grid); color: var(--ink); }
+
+/* forecast card */
+#result { margin-top: 18px; }
+.fc { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 24px; }
+@media (max-width: 760px) { .fc { grid-template-columns: 1fr; } }
+.fc .title { font-size: 18px; font-weight: 650; line-height: 1.3; margin-bottom: 2px; }
+.hero { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 10px 0 4px; }
+.hero small { font-size: 22px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.verdict { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.rv { border: 1px solid var(--ring); background: var(--raised); border-radius: 10px; padding: 8px 10px; min-width: 112px; }
+.rv .lbl { font-size: 12px; color: var(--ink-3); }
+.rv .score { font-size: 22px; font-weight: 700; display: flex; align-items: baseline; gap: 6px; }
+.rv .from { font-size: 14px; color: var(--ink-3); font-weight: 500; }
+.rv .up { color: var(--good); font-size: 14px; }
+.rv .down { color: var(--bad); font-size: 14px; }
+.rv .subs { font-size: 12px; color: var(--ink-3); }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; margin-top: 4px; }
+.seg button { font: inherit; font-size: 13px; width: 26px; height: 26px; border: 0; background: none; color: var(--ink-2); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--axis); }
+.seg button.on { background: var(--ink); color: var(--page); font-weight: 700; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+.fact { border-top: 2px solid var(--ink); padding-top: 8px; }
+.fact .k { font-size: 13px; color: var(--ink-3); }
+.fact .v { font-size: 18px; font-weight: 650; }
+.fact .d { font-size: 14px; color: var(--ink-2); }
+table.lev { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 6px; }
+table.lev td, table.lev th { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+table.lev th { color: var(--ink-3); font-weight: 600; font-size: 13px; }
+td.pos { color: var(--good); font-weight: 650; }
+td.neg { color: var(--bad); font-weight: 650; }
+
+.rate { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; border-radius: 12px; background: var(--raised); border: 1px solid var(--ring); margin-top: 16px; }
+.rate input[type=range] { flex: 1 1 220px; accent-color: var(--s1); }
+.rate .rv2 { font-weight: 700; font-size: 18px; min-width: 52px; }
+
+/* charts */
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--ink-3); font-size: 12px; font-family: inherit; }
+.chart .axis path, .chart .axis line { stroke: var(--axis); }
+.chart .grid line { stroke: var(--grid); }
+.chart .lab { fill: var(--ink-2); font-size: 12px; }
+.chart .lab-strong { fill: var(--ink); font-size: 13px; font-weight: 650; }
+.tip { position: fixed; pointer-events: none; z-index: 50; background: var(--raised); color: var(--ink);
+  border: 1px solid var(--ring); box-shadow: 0 8px 24px rgba(0,0,0,.16); border-radius: 10px; padding: 8px 10px;
+  font-size: 13px; line-height: 1.4; max-width: 280px; opacity: 0; transition: opacity .08s; }
+.tip b { font-weight: 650; }
+.tip .tk { color: var(--ink-3); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 2px; font-size: 14px; color: var(--ink-2); }
+.controls select { font: inherit; font-size: 14px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--raised); color: var(--ink); }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--grid); font-size: 13px; color: var(--ink-2); }
+details.table { margin-top: 10px; font-size: 14px; }
+details.table summary { cursor: pointer; color: var(--ink-3); }
+details.table table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+details.table td, details.table th { border-bottom: 1px solid var(--grid); padding: 4px 8px; text-align: right; }
+details.table td:first-child, details.table th:first-child { text-align: left; }
+footer { margin: 72px 0 40px; padding-top: 18px; border-top: 1px solid var(--grid); color: var(--ink-3); font-size: 14px; }
+.loading { color: var(--ink-3); font-style: italic; }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="eyebrow">Paper Forecast · ICLR 2027 · post-rebuttal edition</div>
+  <h1>Will your ICLR paper get in?</h1>
+  <p class="lede">A forecast for every ICLR 2027 submission, built from ten years of public ICLR reviews and decisions and tested on past years before being used on this one. Look up your paper, see what the rebuttal did, and see how ICLR has turned scores into decisions since 2017.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#paper">Your paper</a>
+    <a href="#field">The 2027 field</a>
+    <a href="#rebuttal">The rebuttal</a>
+    <a href="#decisions">How ICLR decides</a>
+    <a href="#trust">Is it accurate?</a>
+    <a href="#translate">Score translator</a>
+    <a href="#growth">Growth</a>
+    <a href="#areas">Areas</a>
+    <a href="#method">Method</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="block" id="paper">
+  <h2>Your paper</h2>
+  <p class="small">Type the paper number, a few words of the title, or the OpenReview id. The lookup runs in your browser, and what you type is not sent anywhere.</p>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. 12345 or &ldquo;diffusion transformers&rdquo;" aria-label="Find your paper" aria-autocomplete="list" aria-controls="suggest">
+    <div class="suggest" id="suggest" role="listbox" hidden></div>
+  </div>
+  <div class="row-actions">
+    <button class="ghost" id="manual">Enter scores by hand</button>
+    <button class="ghost" id="random">Show a random paper</button>
+    <span class="small" id="loadstate">Loading 33,000+ papers…</span>
+  </div>
+  <div class="rate" id="ratebox">
+    <label for="rate"><b>Assumed acceptance rate</b><br><span class="small">ICLR accepted 27–32% of submissions in 2022–2026</span></label>
+    <input id="rate" type="range" min="0.15" max="0.40" step="0.005" value="0.28">
+    <span class="rv2 num" id="ratev">28%</span>
+    <span class="small num" id="ratec"></span>
+  </div>
+  <div id="result"></div>
+</section>
+
+<section class="block" id="field">
+  <h2>The 2027 field, and where the acceptances will come from</h2>
+  <p>Every still-active paper by its mean score. The dark part of each bar is how many of those papers the forecast expects to be accepted at the acceptance rate set above. Move the slider and watch the line between them shift.</p>
+  <div class="card">
+    <div class="key" id="fieldKey"></div>
+    <div class="chart" id="fieldChart"></div>
+    <p class="note" id="fieldNote"></p>
+  </div>
+</section>
+
+<section class="block" id="rebuttal">
+  <h2>What the rebuttal did</h2>
+  <p>Every review is matched to the same reviewer before and after, using the anonymous reviewer ids that OpenReview shows on each paper. Other trackers match scores by sorted position, which misses swaps.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>When the scores moved</h3>
+      <p class="small">Share of day-one reviews that had been raised by each date. ICLR 2027 is counted from Nov 7, 2026; ICLR 2026 from Nov 15, 2025.</p>
+      <div class="key" id="tlKey"></div>
+      <div class="chart" id="tlChart"></div>
+      <p class="note" id="tlNote"></p>
+    </div>
+    <div class="card">
+      <h3>Who raises: the reviewer below the others</h3>
+      <p class="small">Share of reviews raised, split by where the reviewer started compared with the other reviewers on the same paper.</p>
+      <div class="key" id="posKey"></div>
+      <div class="chart" id="posChart"></div>
+      <p class="note" id="posNote"></p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Which scores moved in 2027</h3>
+    <p class="small">Each row is a day-one score; each cell is the share of those reviews that ended at that score.</p>
+    <div class="chart" id="mxChart"></div>
+  </div>
+</section>
+
+<section class="block" id="decisions">
+  <h2>How ICLR has turned scores into decisions, 2017–2026</h2>
+  <p>For each year, the share of papers accepted at each rank. Rank is used instead of raw score because the rating scale changed four times. A steep curve means scores decided the outcome; a shallow one means area chairs often went against them.</p>
+  <div class="card">
+    <div class="controls">Highlight <select id="yearSel" aria-label="Highlight a year"></select></div>
+    <div class="chart" id="curveChart"></div>
+    <p class="note" id="curveNote"></p>
+  </div>
+  <div class="card">
+    <h3>What a 4-point scale hides</h3>
+    <p class="small">How well a paper's scores separate accepted from rejected papers (AUC; 1.0 means perfectly). The right dot is the real scores. The left dot is the same reviews re-scored on the 2027 scale (1 to 4, three reviews per paper). The gap is information that 2027 scores no longer carry, which is why every 2027 forecast here is less certain than it would have been in 2025.</p>
+    <div class="key" id="aucKey"></div>
+    <div class="chart" id="aucChart"></div>
+    <p class="note" id="aucNote"></p>
+  </div>
+</section>
+
+<section class="block" id="trust">
+  <h2>Is the forecast any good?</h2>
+  <p>Before using the method on 2027, it was run on each past year using only the years before it and the previous year's acceptance rate, on scores re-scored to the 2027 scale. If it says 30%, about 30% of those papers should have been accepted.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Forecast vs. what happened</h3>
+      <div class="key" id="relKey"></div>
+      <div class="chart" id="relChart"></div>
+      <p class="note">Each dot is a group of papers with similar forecasts. Dots on the diagonal mean the forecast was right on average. Dot size shows the number of papers.</p>
+    </div>
+    <div class="card">
+      <h3>Error by year</h3>
+      <p class="small">Brier score (lower is better). Grey: always guessing the year's acceptance rate. Blue: this forecast.</p>
+      <div class="key" id="brKey"></div>
+      <div class="chart" id="brChart"></div>
+      <p class="note" id="brNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="translate">
+  <h2>Score translator</h2>
+  <p>The same rank meant very different numbers in different years. Each row shows the mean score you needed to be in the top 10%, 30% and 50% of reviewed papers that year.</p>
+  <div class="card">
+    <div class="key" id="roKey"></div>
+    <div class="chart" id="roChart"></div>
+    <p class="note" id="roNote"></p>
+  </div>
+</section>
+
+<section class="block" id="growth">
+  <h2>ICLR has grown 87-fold in ten years</h2>
+  <p>Every submission by its outcome. 2027 is still undecided: the dashed line marks the expected number of acceptances at the rate set above.</p>
+  <div class="card">
+    <div class="key" id="grKey"></div>
+    <div class="chart" id="grChart"></div>
+  </div>
+</section>
+
+<section class="block" id="areas">
+  <h2>Does your area matter?</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>2024–2026: odds at the same scores</h3>
+      <p class="small">How much more or less likely a paper was to be accepted than a paper with the same scores in an average area. Bars show a 90% interval.</p>
+      <div class="chart" id="arPast"></div>
+    </div>
+    <div class="card">
+      <h3>2027: expected acceptance share now</h3>
+      <p class="small">The average forecast for still-active papers in each area, at the rate set above. Areas with at least 200 active papers.</p>
+      <div class="chart" id="arNow"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <h2>How this works</h2>
+  <div class="card" id="methodText">
+    <h3>The forecast</h3>
+    <p>For every past year, the model learns how the chance of acceptance depends on three things: the paper's rank by mean score, its rank by lowest score, and its rank by highest score. Ranks make years with different rating scales comparable. Because ICLR 2027 uses a 1–4 scale with about three reviews per paper, past reviews are first re-scored onto that scale: each review keeps its rank among that year's reviews and takes the 2027 score that occupies the same rank, and each paper keeps three of its reviews at random. Each past year gives one way of deciding. For 2027, each one is adjusted so the number of expected acceptances equals the acceptance rate times the 42,789 submissions. The headline number is the average over the nine past years (2018–2026); the range is the lowest and highest of them.</p>
+    <p>One extra setting shrinks all the weights a little (by a factor of <span id="betaV">0.8</span>), chosen on past years so that the forecasts are not overconfident. A paper's own text, the discussion, and the area chair cannot be seen by any score-based forecast, so treat the number as the odds for a typical paper with your scores, not as a verdict on your paper.</p>
+    <h3>What is new here</h3>
+    <p>Most score trackers stop at ranks. This page gives a probability, checks it on past years, shows how much a coarser scale costs, matches reviewers exactly across the rebuttal, and lets you change any review to see what it would be worth.</p>
+    <h3>Data</h3>
+    <p id="sources">ICLR 2017–2027 submissions, scores and decisions come from <a href="https://github.com/papercopilot/paperlists">Paper Copilot</a>, which collects them from <a href="https://openreview.net">OpenReview</a>. The daily snapshots in that repository's history give the 2026 and 2027 rebuttal data. ICLR 2024 and 2025 per-reviewer rebuttal scores come from <a href="https://github.com/papercopilot/iclr-insights">iclr-insights</a> (Kargaran et al., 2025). Paper numbers come from <a href="https://github.com/dipta007/iclr-2027-rebuttal-radar">ICLR 2027 Rebuttal Radar</a>. OpenReview content is shared under CC BY 4.0. Only paper titles, numbers, OpenReview ids and numeric scores are shown. Withdrawn and desk-rejected papers are not listed.</p>
+    <p class="small" id="genTime"></p>
+  </div>
+</section>
+
+<footer>
+  Made by <a href="https://nickk124.github.io">Nick Konz</a>. Not affiliated with ICLR or OpenReview. The pipeline that builds these numbers is in this site's repository under <code>paper-forecast/_pipeline</code>.
+</footer>
+</main>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

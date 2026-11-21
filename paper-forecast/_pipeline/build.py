@@ -1,0 +1,597 @@
+"""Build the data files for Paper Forecast from the cache that fetch.py fills.
+
+  python3 -I build.py --cache DIR --out ../data
+
+Model in one paragraph
+----------------------
+For every past ICLR year we fit P(accept | z_mean, z_min, z_max), where each z is the
+paper's rank-normal score inside its own year (ranked among all reviewed submissions,
+withdrawn ones included). Ranks make years with different rating scales comparable.
+Because ICLR 2027 uses a 4-point scale and about 3 reviews per paper, past years are
+first re-scored onto that scale: each review keeps its rank among that year's reviews
+and is mapped onto 2027's share of 1s, 2s, 3s and 4s, then each paper keeps 3 random
+reviews. Each past year then gives one "decision regime" (a set of weights). For 2027,
+each regime's intercept is set so the expected number of acceptances equals the
+assumed acceptance rate times the number of submissions. The forecast is the average
+over regimes; the spread across regimes is shown as the range.
+"""
+
+import argparse
+import collections
+import datetime as dt
+import json
+import math
+import os
+import warnings
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import brentq
+from scipy.stats import norm, rankdata
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
+
+warnings.filterwarnings("ignore")
+
+CUR = 2027
+HIST_YEARS = list(range(2017, CUR))
+REGIME_YEARS = list(range(2018, CUR))
+ACC = {"Poster": "poster", "Spotlight": "spotlight", "Oral": "oral", "Talk": "oral",
+       "Top-25%": "spotlight", "Top-5%": "oral"}
+REJ = {"Reject": "reject", "Workshop": "reject"}
+OTH = {"Withdraw": "withdraw", "Desk Reject": "desk", "Active": "active"}
+OUTCOME = {**ACC, **REJ, **OTH}
+ACCEPTED = {"poster", "spotlight", "oral"}
+DECIDED = ACCEPTED | {"reject"}
+FIRST_SNAPSHOT = {2027: "2026-11-07"}
+TIMELINE = {
+    2027: ["2026-11-07", "2026-11-09", "2026-11-11", "2026-11-14", "2026-11-16",
+           "2026-11-18", "2026-11-20"],
+    2026: ["2025-11-15", "2025-11-19", "2025-11-22", "2025-11-25", "2025-11-28", "2025-12-04"],
+}
+RATE_GRID = [round(x, 3) for x in np.arange(0.15, 0.4001, 0.005)]
+N_DRAWS = 6
+RNG = np.random.default_rng(20261121)
+
+
+# ----------------------------------------------------------------------------- parsing
+
+def parse_list(s):
+    if s is None or s == "":
+        return []
+    out = []
+    for v in str(s).split(";"):
+        v = v.strip()
+        try:
+            out.append(float(v))
+        except ValueError:
+            out.append(float("nan"))
+    return out
+
+
+def clean(vals):
+    return [v for v in vals if not math.isnan(v)]
+
+
+def load_year(cache, year):
+    with open(os.path.join(cache, "final", f"iclr{year}.json")) as f:
+        raw = json.load(f)
+    rows = []
+    for p in raw:
+        st = p.get("status")
+        if st not in OUTCOME or p.get("track", "main") != "main":
+            continue
+        ratings = parse_list(p.get("rating") or p.get("recommendation"))
+        rev_ids = [r for r in str(p.get("reviewers", "")).split(";")] if p.get("reviewers") else []
+        sub = {}
+        for k in ("confidence", "soundness", "presentation", "contribution", "informativeness"):
+            sub[k] = parse_list(p.get(k))
+        rows.append({
+            "year": year, "id": p["id"], "title": p.get("title", "").strip(), "status": OUTCOME[st],
+            "area": p.get("primary_area", "") or "", "ratings": ratings, "rev_ids": rev_ids, **sub,
+        })
+    df = pd.DataFrame(rows)
+    r = df.ratings.map(clean)
+    df["n"] = r.map(len)
+    df["mean"] = r.map(lambda x: float(np.mean(x)) if x else np.nan)
+    df["mn"] = r.map(lambda x: min(x) if x else np.nan)
+    df["mx"] = r.map(lambda x: max(x) if x else np.nan)
+    df["acc"] = df.status.isin(ACCEPTED)
+    return df
+
+
+def rank_normal(x):
+    x = np.asarray(x, float)
+    r = rankdata(x)
+    return norm.ppf((r - 0.5) / len(x))
+
+
+def sigmoid(x):
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+# ----------------------------------------------------------------------------- pools
+
+def pool_mask(df):
+    """Papers that define a year's ranking: reviewed and not desk-rejected."""
+    return (df.status != "desk") & (df.n > 0)
+
+
+def add_z(df, cols=("mean", "mn", "mx")):
+    m = pool_mask(df)
+    for c in cols:
+        df.loc[m, "z_" + c] = rank_normal(df.loc[m, c].values)
+    return df
+
+
+def ecdf_table(values):
+    vals, counts = np.unique(np.round(values, 4), return_counts=True)
+    return {"v": [float(v) for v in vals], "c": [int(c) for c in counts]}
+
+
+# ----------------------------------------------------------------------------- coarsening
+
+def coarsen_year(df, target_shares, rng, k=3):
+    """Re-score one past year on the 2027 scale and keep k reviews per paper.
+
+    Every review keeps its rank among all of that year's reviews (ties broken at random)
+    and is assigned the 2027 level whose cumulative share covers that rank.
+    """
+    m = pool_mask(df)
+    sub = df[m]
+    flat = [(i, v) for i, rs in zip(sub.index, sub.ratings) for v in clean(rs)]
+    idx = np.array([i for i, _ in flat])
+    vals = np.array([v for _, v in flat])
+    jitter = rng.random(len(vals))
+    order = np.lexsort((jitter, vals))
+    u = np.empty(len(vals))
+    u[order] = (np.arange(len(vals)) + 0.5) / len(vals)
+    cum = np.cumsum(target_shares)
+    levels = np.searchsorted(cum, u) + 1
+    levels = np.minimum(levels, len(target_shares))
+    per = collections.defaultdict(list)
+    for i, l in zip(idx, levels):
+        per[i].append(l)
+    out = df.copy()
+    means, mns, mxs = [], [], []
+    for i in out.index:
+        ls = per.get(i, [])
+        if len(ls) > k:
+            ls = list(rng.choice(ls, size=k, replace=False))
+        if ls:
+            means.append(float(np.mean(ls))); mns.append(min(ls)); mxs.append(max(ls))
+        else:
+            means.append(np.nan); mns.append(np.nan); mxs.append(np.nan)
+    out["mean"], out["mn"], out["mx"] = means, mns, mxs
+    out["n"] = [min(n, k) for n in out.n]
+    return add_z(out)
+
+
+def fit_regime(df):
+    d = df[df.status.isin(DECIDED) & df.z_mean.notna()]
+    X = d[["z_mean", "z_mn", "z_mx"]].values
+    m = LogisticRegression(C=100, max_iter=5000).fit(X, d.acc.astype(int))
+    return m.coef_[0], float(m.intercept_[0])
+
+
+def quota_intercept(s, k):
+    return brentq(lambda a: sigmoid(a + s).sum() - k, -60, 60)
+
+
+# ----------------------------------------------------------------------------- main build
+
+def main():
+    ap = argparse.ArgumentParser()
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap.add_argument("--cache", default=os.path.join(here, "cache"))
+    ap.add_argument("--out", default=os.path.join(here, "..", "data"))
+    args = ap.parse_args()
+    cache, out = args.cache, args.out
+    os.makedirs(out, exist_ok=True)
+
+    years = {y: add_z(load_year(cache, y)) for y in HIST_YEARS + [CUR]}
+    cur = years[CUR]
+
+    # ---- per-year summary
+    summary = []
+    for y in HIST_YEARS + [CUR]:
+        d = years[y]
+        scale = sorted({v for rs in d.ratings for v in clean(rs)})
+        summary.append({
+            "year": y, "N": int(len(d)), "accepted": int(d.acc.sum()),
+            "oral": int((d.status == "oral").sum()), "spotlight": int((d.status == "spotlight").sum()),
+            "poster": int((d.status == "poster").sum()), "rejected": int((d.status == "reject").sum()),
+            "withdrawn": int((d.status == "withdraw").sum()), "desk": int((d.status == "desk").sum()),
+            "active": int((d.status == "active").sum()),
+            "reviews": int(d.n.sum()), "reviews_per_paper": round(float(d[d.n > 0].n.mean()), 2),
+            "scale": [int(v) if float(v).is_integer() else v for v in scale if (sum(1 for rs in d.ratings for x in clean(rs) if x == v) > 0.002 * d.n.sum())],
+        })
+
+    # ---- 2027 review-level shares (target for coarsening)
+    cur_pool = cur[pool_mask(cur)]
+    flat_cur = np.array([v for rs in cur_pool.ratings for v in clean(rs)])
+    shares = np.array([(flat_cur == l).mean() for l in (1, 2, 3, 4)])
+
+    # ---- regimes: actual scale and 2027 scale
+    regimes = []
+    coarse_cache = {}
+    for y in REGIME_YEARS:
+        w_act, b_act = fit_regime(years[y])
+        ws, bs, aucs = [], [], []
+        coarse_cache[y] = []
+        for draw in range(N_DRAWS):
+            cd = coarsen_year(years[y], shares, RNG)
+            coarse_cache[y].append(cd)
+            w, b = fit_regime(cd)
+            ws.append(w); bs.append(b)
+            dd = cd[cd.status.isin(DECIDED) & cd.z_mean.notna()]
+            aucs.append(roc_auc_score(dd.acc, dd[["z_mean", "z_mn", "z_mx"]].values @ w))
+        dd = years[y][years[y].status.isin(DECIDED) & years[y].z_mean.notna()]
+        regimes.append({
+            "year": y,
+            "w_coarse": [round(float(x), 4) for x in np.mean(ws, axis=0)],
+            "w_actual": [round(float(x), 4) for x in w_act],
+            "auc_actual": round(float(roc_auc_score(dd.acc, dd[["z_mean", "z_mn", "z_mx"]].values @ w_act)), 4),
+            "auc_coarse": round(float(np.mean(aucs)), 4),
+            "accept_rate_decided": round(float(dd.acc.mean()), 4),
+        })
+        print("regime", y, regimes[-1], flush=True)
+
+    # ---- backtest: forecast year Y from regimes of years < Y, on the 2027 scale.
+    # The decided pool plays the role of 2027's still-active papers. The quota uses the
+    # previous year's acceptance rate, as a forecaster would have to. One temperature
+    # (beta, which shrinks all weights) is chosen leave-one-year-out by log-loss.
+    by_year = {s["year"]: s for s in summary}
+    cases = []
+    for Y in range(2020, CUR):
+        prev = [np.array(r["w_coarse"]) for r in regimes if r["year"] < Y]
+        rate_prev = by_year[Y - 1]["accepted"] / by_year[Y - 1]["N"]
+        for cd in coarse_cache[Y]:
+            dd = cd[cd.status.isin(DECIDED) & cd.z_mean.notna()]
+            cases.append({"Y": Y, "Z": dd[["z_mean", "z_mn", "z_mx"]].values, "y": dd.acc.values.astype(int),
+                          "k_prev": rate_prev * len(cd), "k_true": float(dd.acc.sum()), "prev": prev})
+
+    def predict(case, beta, k):
+        ps = []
+        for w in case["prev"]:
+            s = case["Z"] @ (beta * w)
+            ps.append(sigmoid(quota_intercept(s, k) + s))
+        return np.mean(ps, axis=0)
+
+    betas = [round(b, 2) for b in np.arange(0.5, 1.21, 0.05)]
+    preds = {b: [predict(c, b, c["k_prev"]) for c in cases] for b in betas}
+    ll = {b: {} for b in betas}
+    for b in betas:
+        for c, p in zip(cases, preds[b]):
+            ll[b].setdefault(c["Y"], []).append(log_loss(c["y"], np.clip(p, 1e-6, 1 - 1e-6)))
+    bt_years = sorted({c["Y"] for c in cases})
+    beta_star = min(betas, key=lambda b: sum(np.mean(v) for v in ll[b].values()))
+    backtest = {"beta": beta_star, "years": [], "bins": [], "bins_raw": []}
+    pooled, pooled_raw = [], []
+    for Y in bt_years:
+        bY = min(betas, key=lambda b: sum(np.mean(v) for yy, v in ll[b].items() if yy != Y))
+        idx = [i for i, c in enumerate(cases) if c["Y"] == Y]
+        p = np.concatenate([preds[bY][i] for i in idx]); yv = np.concatenate([cases[i]["y"] for i in idx])
+        p1 = np.concatenate([preds[1.0][i] for i in idx])
+        pooled.append((p, yv)); pooled_raw.append((p1, yv))
+        row = {"year": Y, "beta": bY, "rate_prev": round(by_year[Y - 1]["accepted"] / by_year[Y - 1]["N"], 4),
+               "rate_true": round(by_year[Y]["accepted"] / by_year[Y]["N"], 4),
+               "auc": round(float(roc_auc_score(yv, p)), 4), "brier": round(float(brier_score_loss(yv, p)), 4),
+               "brier_uncal": round(float(brier_score_loss(yv, p1)), 4),
+               "base_brier": round(float(brier_score_loss(yv, np.full(len(yv), yv.mean()))), 4),
+               "logloss": round(float(log_loss(yv, np.clip(p, 1e-6, 1 - 1e-6))), 4)}
+        backtest["years"].append(row)
+        print("backtest", row, flush=True)
+    edges = [0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, .95, 1.0001]
+    for key, pl in (("bins", pooled), ("bins_raw", pooled_raw)):
+        p = np.concatenate([a for a, _ in pl]); yv = np.concatenate([b for _, b in pl])
+        for lo, hi in zip(edges[:-1], edges[1:]):
+            m = (p >= lo) & (p < hi)
+            if m.sum():
+                backtest[key].append({"lo": lo, "hi": min(hi, 1), "n": int(round(m.sum() / N_DRAWS)),
+                                      "pred": round(float(p[m].mean()), 4), "obs": round(float(yv[m].mean()), 4)})
+    print("beta*", beta_star, flush=True)
+
+    # ---- 2027 pool tables and quota intercepts (weights already scaled by beta*)
+    for reg in regimes:
+        reg["w"] = [round(float(x) * beta_star, 4) for x in reg["w_coarse"]]
+    zt = {c: ecdf_table(cur_pool[c].values) for c in ("mean", "mn", "mx")}
+    active = cur[(cur.status == "active") & cur.z_mean.notna()]
+    Z_active = active[["z_mean", "z_mn", "z_mx"]].values
+    n_sub = len(cur)
+    for reg in regimes:
+        s = Z_active @ np.array(reg["w"])
+        reg["a"] = [round(quota_intercept(s, r * n_sub), 4) for r in RATE_GRID]
+
+    # ---- per-paper forecast at the default rate (used for area summaries)
+    # ICLR accepted 27-32% of all submissions in 2022-2026; 0.28 sits toward the recent end.
+    default_rate = 0.28
+    i_def = RATE_GRID.index(default_rate)
+    P = np.mean([sigmoid(reg["a"][i_def] + Z_active @ np.array(reg["w"])) for reg in regimes], axis=0)
+    active = active.assign(p=P)
+
+    # ---- acceptance curves per year (actual scale): accept share by rank-from-top bins
+    curves = {}
+    for y in HIST_YEARS:
+        d = years[y]
+        pool = d[pool_mask(d)].copy()
+        pool["top"] = 1 - (rankdata(pool["mean"].values) - 0.5) / len(pool)  # share ranked above (midrank)
+        dec = pool[pool.status.isin(DECIDED)]
+        bins = np.arange(0, 1.0001, 0.02)
+        cut = pd.cut(dec.top, bins, include_lowest=True)
+        g = dec.groupby(cut, observed=True).acc.agg(["mean", "size"])
+        curves[y] = [[round(float(iv.mid), 3), round(float(r["mean"]), 4), int(r["size"])] for iv, r in g.iterrows()]
+
+    # ---- outcomes by mean score bins per year (for the "what happened at my score" chart)
+    outcomes = {}
+    for y in HIST_YEARS:
+        d = years[y][years[y].n > 0]
+        scale_max = 10
+        width = 0.5
+        b = (np.floor(d["mean"] / width) * width).round(2)
+        t = d.groupby([b, d.status]).size().unstack(fill_value=0)
+        outcomes[y] = {"bin": width, "rows": [[float(k)] + [int(t.loc[k].get(c, 0)) for c in ("oral", "spotlight", "poster", "reject", "withdraw")] for k in t.index]}
+
+    # ---- rosetta: mean score at the top-k% cut in each year (pool = reviewed, not desk-rejected)
+    rosetta = {}
+    tops = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+    for y in HIST_YEARS + [CUR]:
+        d = years[y][pool_mask(years[y])]
+        rosetta[y] = [round(float(np.quantile(d["mean"], 1 - t)), 3) for t in tops]
+
+    # ---- rebuttal: per-reviewer transitions
+    rebut = build_rebuttal(cache, years)
+
+    # ---- areas (2027 now; past effects)
+    areas = build_areas(years, active)
+
+    # ---- per-paper rows for 2027 lookup
+    papers = build_papers(cache, cur, active)
+
+    meta = {
+        "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "current": CUR, "summary": summary, "default_rate": default_rate, "rate_grid": RATE_GRID,
+        "shares2027": [round(float(s), 4) for s in shares],
+        "first_snapshot": FIRST_SNAPSHOT[CUR],
+    }
+    model = {"z": zt, "regimes": regimes, "n_sub": n_sub, "n_active": int(len(active)),
+             "rate_grid": RATE_GRID, "default_rate": default_rate}
+    history = {"curves": curves, "outcomes": outcomes, "rosetta": {"tops": tops, "years": rosetta},
+               "backtest": backtest}
+
+    for name, obj in (("meta", meta), ("model", model), ("history", history), ("rebuttal", rebut),
+                      ("areas", areas), ("papers", papers)):
+        with open(os.path.join(out, f"{name}.json"), "w") as f:
+            json.dump(obj, f, separators=(",", ":"), allow_nan=False)
+        print("wrote", name, os.path.getsize(os.path.join(out, f"{name}.json")), flush=True)
+
+
+# ----------------------------------------------------------------------------- rebuttal
+
+def per_review(rec):
+    ids = str(rec.get("r", "")).split(";")
+    vals = str(rec.get("rating", "")).split(";")
+    if len(ids) != len(vals):
+        return None
+    out = {}
+    for i, v in zip(ids, vals):
+        v = v.strip()
+        if i and v:
+            try:
+                out[i] = float(v)
+            except ValueError:
+                pass
+    return out
+
+
+def load_snap(cache, year, date):
+    with open(os.path.join(cache, "snap", f"iclr{year}_{date}.json")) as f:
+        return json.load(f)
+
+
+def final_as_snap(df):
+    return {pid: {"s": st, "r": ";".join(ids), "rating": ";".join("" if math.isnan(v) else (str(int(v)) if float(v).is_integer() else str(v)) for v in rs)}
+            for pid, st, ids, rs in zip(df.id, df.status, df.rev_ids, df.ratings)}
+
+
+def position(v, others):
+    """Where a review sits relative to the other reviews on the same paper."""
+    if not others:
+        return "only"
+    m = np.mean(others)
+    if v < m - 0.25:
+        return "below"
+    if v > m + 0.25:
+        return "above"
+    return "with"
+
+
+def transitions(pairs, levels):
+    T = {(a, b): 0 for a in levels for b in levels}
+    for a, b, _ in pairs:
+        if a in levels and b in levels:
+            T[(a, b)] += 1
+    return [[T[(a, b)] for b in levels] for a in levels]
+
+
+def summarize_pairs(pairs, levels):
+    n = len(pairs)
+    up = sum(1 for a, b, _ in pairs if b > a)
+    down = sum(1 for a, b, _ in pairs if b < a)
+    by_pos = {}
+    for pos in ("below", "with", "above"):
+        sel = [(a, b) for a, b, p in pairs if p == pos]
+        if sel:
+            by_pos[pos] = {"n": len(sel), "up": round(sum(1 for a, b in sel if b > a) / len(sel), 4),
+                           "down": round(sum(1 for a, b in sel if b < a) / len(sel), 4)}
+    by_level = {}
+    for l in levels:
+        sel = [(a, b) for a, b, _ in pairs if a == l]
+        if sel:
+            by_level[str(l)] = {"n": len(sel), "up": round(sum(1 for a, b in sel if b > a) / len(sel), 4),
+                                "down": round(sum(1 for a, b in sel if b < a) / len(sel), 4)}
+    return {"pairs": n, "up": round(up / n, 4), "down": round(down / n, 4), "levels": levels,
+            "matrix": transitions(pairs, levels), "by_position": by_pos, "by_level": by_level}
+
+
+def build_rebuttal(cache, years):
+    out = {"years": {}, "timeline": {}, "profiles": {}}
+    # 2024, 2025 from iclr-insights (exact per reviewer)
+    for y, name in ((2024, "iclr2024_threshold6_7407_reviewers.json"), (2025, "iclr2025_threshold6_11677_reviewers.json")):
+        with open(os.path.join(cache, "insights", name)) as f:
+            data = json.load(f)
+        pairs = []
+        paper_up = paper_down = paper_n = 0
+        for p in data:
+            revs = p.get("review", {})
+            ab = []
+            for rid, r in revs.items():
+                parts = str(r.get("rating", "")).split(";")
+                if len(parts) != 2:
+                    continue
+                try:
+                    ab.append((float(parts[0]), float(parts[1])))
+                except ValueError:
+                    continue
+            if not ab:
+                continue
+            for i, (a, b) in enumerate(ab):
+                others = [x for j, (x, _) in enumerate(ab) if j != i]
+                pairs.append((a, b, position(a, others)))
+            paper_n += 1
+            m0 = np.mean([a for a, _ in ab]); m1 = np.mean([b for _, b in ab])
+            paper_up += m1 > m0 + 1e-9; paper_down += m1 < m0 - 1e-9
+        levels = sorted({a for a, _, _ in pairs} | {b for _, b, _ in pairs})
+        levels = [l for l in levels if sum(1 for a, _, _ in pairs if a == l) > 50]
+        s = summarize_pairs(pairs, levels)
+        s.update({"papers": paper_n, "papers_up": round(paper_up / paper_n, 4), "papers_down": round(paper_down / paper_n, 4),
+                  "source": "iclr-insights"})
+        out["years"][str(y)] = s
+
+    # 2027: first Paper Copilot snapshot vs now, matched by reviewer id
+    cur = years[CUR]
+    first = load_snap(cache, CUR, FIRST_SNAPSHOT[CUR])
+    now = final_as_snap(cur)
+    pairs = []
+    paper_up = paper_down = paper_n = 0
+    profiles = collections.defaultdict(collections.Counter)
+    for pid, rec in first.items():
+        a = per_review(rec)
+        b = per_review(now.get(pid, {}))
+        if not a or not b or now.get(pid, {}).get("s") != "active":
+            continue
+        common = [r for r in a if r in b]
+        if not common:
+            continue
+        for r in common:
+            others = [a[o] for o in common if o != r]
+            pairs.append((a[r], b[r], position(a[r], others)))
+        m0 = np.mean([a[r] for r in common]); m1 = np.mean([b[r] for r in common])
+        paper_n += 1
+        paper_up += m1 > m0 + 1e-9; paper_down += m1 < m0 - 1e-9
+        key = "".join(str(int(a[r])) for r in sorted(common, key=lambda r: -a[r]))
+        profiles[key][round(float(np.mean(list(b.values()))), 4)] += 1
+    s = summarize_pairs(pairs, [1.0, 2.0, 3.0, 4.0])
+    s.update({"papers": paper_n, "papers_up": round(paper_up / paper_n, 4), "papers_down": round(paper_down / paper_n, 4),
+              "source": "Paper Copilot snapshots"})
+    out["years"][str(CUR)] = s
+    out["profiles"] = {k: sorted([[m, c] for m, c in v.items()]) for k, v in profiles.items() if sum(v.values()) >= 30}
+
+    # timelines: share of day-one reviews raised / lowered by each snapshot
+    for y, dates in TIMELINE.items():
+        base = load_snap(cache, y, dates[0])
+        rows = []
+        for date in dates[1:] + (["final"] if y == CUR else []):
+            snap = now if date == "final" else load_snap(cache, y, date)
+            up = down = n = 0
+            mean_sum = 0.0; mean_n = 0
+            for pid, rec in base.items():
+                a = per_review(rec); b = per_review(snap.get(pid, {}))
+                if not a or not b:
+                    continue
+                for r, v in a.items():
+                    if r in b:
+                        n += 1; up += b[r] > v; down += b[r] < v
+            rows.append({"date": date if date != "final" else dt.date.today().isoformat(),
+                         "up": round(up / n, 4), "down": round(down / n, 4), "n": n})
+        out["timeline"][str(y)] = {"base": dates[0], "rows": rows}
+    return out
+
+
+# ----------------------------------------------------------------------------- areas
+
+def build_areas(years, active):
+    # pooled 2024-2026 area effect on acceptance, holding score rank fixed
+    rows = []
+    for y in (2024, 2025, 2026):
+        d = years[y]
+        rows.append(d[d.status.isin(DECIDED) & d.z_mean.notna() & (d.area != "")][["year", "area", "z_mean", "z_mn", "z_mx", "acc"]])
+    D = pd.concat(rows)
+    counts = D.area.value_counts()
+    keep = counts[counts >= 150].index
+    D = D[D.area.isin(keep)]
+    X = pd.concat([D[["z_mean", "z_mn", "z_mx"]], pd.get_dummies(D.year, prefix="y").astype(float),
+                   pd.get_dummies(D.area).astype(float)], axis=1)
+    m = LogisticRegression(C=1.0, max_iter=5000, fit_intercept=False).fit(X, D.acc.astype(int))
+    coef = dict(zip(X.columns, m.coef_[0]))
+    area_names = sorted(keep)
+    base = np.mean([coef[a] for a in area_names])
+    # bootstrap for intervals
+    boot = collections.defaultdict(list)
+    rng = np.random.default_rng(7)
+    for _ in range(40):
+        idx = rng.integers(0, len(D), len(D))
+        Db = D.iloc[idx]
+        Xb = X.iloc[idx]
+        mb = LogisticRegression(C=1.0, max_iter=3000, fit_intercept=False).fit(Xb, Db.acc.astype(int))
+        cb = dict(zip(X.columns, mb.coef_[0]))
+        bb = np.mean([cb[a] for a in area_names])
+        for a in area_names:
+            boot[a].append(cb[a] - bb)
+    past = []
+    for a in area_names:
+        lo, hi = np.percentile(boot[a], [5, 95])
+        past.append({"area": a, "n": int(counts[a]), "effect": round(float(coef[a] - base), 4),
+                     "lo": round(float(lo), 4), "hi": round(float(hi), 4)})
+    past.sort(key=lambda r: r["effect"])
+    # 2027 now
+    now = []
+    for a, g in active.groupby("area"):
+        if len(g) < 200 or not a:
+            continue
+        now.append({"area": a, "n": int(len(g)), "mean": round(float(g["mean"].mean()), 4),
+                    "expected_accepts": round(float(g.p.sum()), 1), "share": round(float(g.p.mean()), 4)})
+    now.sort(key=lambda r: -r["share"])
+    return {"past": past, "now": now}
+
+
+# ----------------------------------------------------------------------------- papers
+
+def build_papers(cache, cur, active):
+    first = load_snap(cache, CUR, FIRST_SNAPSHOT[CUR])
+    numbers = {}
+    radar = os.path.join(cache, "radar_papers.json")
+    if os.path.exists(radar):
+        with open(radar) as f:
+            rp = json.load(f)
+        ci = rp["columns"].index("forum"); ni = rp["columns"].index("number")
+        numbers = {row[ci]: row[ni] for row in rp["rows"]}
+    areas = sorted({a for a in active.area if a})
+    aidx = {a: i for i, a in enumerate(areas)}
+    rows = []
+    for _, p in active.iterrows():
+        rec0 = per_review(first.get(p.id, {})) or {}
+        r_now = p.ratings
+        r0 = [rec0.get(rid) for rid in p.rev_ids] if len(p.rev_ids) == len(r_now) else [None] * len(r_now)
+
+        def enc(vals):
+            return "".join("-" if (v is None or (isinstance(v, float) and math.isnan(v))) else str(int(v)) for v in vals)
+
+        rows.append([p.id, numbers.get(p.id), p.title, aidx.get(p.area, -1), enc(r_now), enc(r0),
+                     enc(p.confidence), enc(p.soundness), enc(p.presentation), enc(p.informativeness)])
+    return {"columns": ["forum", "number", "title", "area", "r", "r0", "conf", "snd", "pres", "inf"],
+            "areas": areas, "rows": rows}
+
+
+if __name__ == "__main__":
+    main()
