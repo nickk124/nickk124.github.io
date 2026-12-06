@@ -6,4 +6,4 @@ related_posts: false
 category: paper
 ---
 
-📝 Two papers accepted to [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/): **generation-aware cross-modal alignment for text-to-time-series synthesis** (main track; [arXiv](https://arxiv.org/abs/2608.13741)) and a **dynamic multi-agent framework for complex clinical decision-making** (AISI track)!
+📝 Two papers accepted to [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/): **generation-aware cross-modal alignment for text-to-time-series synthesis** ([arXiv](https://arxiv.org/abs/2608.13741)) and a **dynamic multi-agent framework for complex clinical decision-making** (arXiv forthcoming)!
