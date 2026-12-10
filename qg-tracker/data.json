@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T18:04:51Z",
-  "generated_est": "2026-12-10 13:04:51 EST",
+  "generated_utc": "2026-12-10T18:38:28Z",
+  "generated_est": "2026-12-10 13:38:28 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
@@ -71,7 +71,7 @@
       "code": "Phase 4",
       "title": "Lean 4 & Synthesis",
       "status": "UPCOMING",
-      "detail": "Machine-checked formal proofs (171 verified) & referee-hardened papers"
+      "detail": "Machine-checked formal proofs (137 verified) & referee-hardened papers"
     }
   ],
   "kpis": {
@@ -89,9 +89,9 @@
     "candidates_killed": 1,
     "new_results_approved": 2,
     "established_count": 8,
-    "lean_theorems_verified": 171,
+    "lean_theorems_verified": 137,
     "lean_sorry_count": 0,
-    "graveyard_count": 0,
+    "graveyard_count": 1,
     "predictions_count": 0,
     "lib_modules_count": 1,
     "skills_cards_count": 2,
@@ -1678,26 +1678,28 @@
       "id": "M005",
       "date": "2026-12-10",
       "phase": 2,
-      "title": "Squeezing Postquantum Classical Gravity & Auditing Higher-Derivative/Nonlocal Gravity (Blind Cross-Checks Active)",
+      "tier": "minor",
+      "title": "Dual-Blind Matches & Hostile Refereeing Active on Postquantum Gravity and Higher-Derivative Gravity",
       "epistemic": "IN PROGRESS",
       "novelty": "NEW",
       "lean_verified": false,
       "referee_approved": false,
-      "summary": "Method A found that 2026 Na-cluster interferometry + LVK O1-O4c1 GW limits falsify point-local postquantum classical gravity (closing the transverse-positivity loophole by 10 orders of magnitude), and found new reflection-positivity & non-decoupling 1-loop complex-ghost breakdowns in nonlocal gravity. Blind Method B verifications plus GWOSC SME, D=4 spinning gravity bootstrap, KKLT 1.16M de Sitter, and NCG audits are actively running.",
+      "summary": "Blind Method A and Method B matched to <0.06% on postquantum classical gravity (closing the transverse-positivity loophole by 10 decades via LVK O1-O4c1 and falsifying point-local CQ gravity via 2026 Na-cluster interferometry — now under hostile referee audit) and completed first referee revision on higher-derivative, fakeon & nonlocal gravity. Additional blind checks and Round 2 attacks (GWOSC SME, D=4 spinning bootstrap, 1.16M KKLT dS, NCG, string uniqueness, Asymptotic Safety, Snyder NCQFT, E8/octonions) are running in parallel.",
       "tags": [
         "Postquantum Gravity",
         "Nonlocal Gravity",
-        "Blind Dual Check Active"
+        "Hostile Referee Active"
       ],
       "files": [
-        "problems/P04/method_a/report.md",
-        "problems/P14/method_a/report.md"
+        "problems/P04/claim.md",
+        "problems/P14/claim.md"
       ]
     },
     {
       "id": "M004",
       "date": "2026-12-10",
       "phase": 2,
+      "tier": "major",
       "title": "Falsified Dec 2026 Null-Cone Quantum Gravity Proposal (First Candidate Killed on Scorecard)",
       "epistemic": "PROVED",
       "novelty": "NEW",
@@ -1720,6 +1722,7 @@
       "id": "M003",
       "date": "2026-12-10",
       "phase": 2,
+      "tier": "major",
       "title": "Published First Lean 4 Proof of S-Matrix Positivity & Unbounded-Spin EFT Crossing Bounds (102 Theorems)",
       "epistemic": "PROVED",
       "novelty": "NEW",
@@ -1741,6 +1744,7 @@
       "id": "M002",
       "date": "2026-12-10",
       "phase": 1,
+      "tier": "minor",
       "title": "Reproduced & Verified 6 Core Benchmarks of Quantum Gravity and Particle Physics",
       "epistemic": "PROVED",
       "novelty": "KNOWN",
@@ -1762,6 +1766,7 @@
       "id": "M001",
       "date": "2026-12-10",
       "phase": 0,
+      "tier": "minor",
       "title": "Built Self-Contained Theoretical Physics Lab & Audited 70+ Frontier Papers",
       "epistemic": "DERIVED",
       "novelty": "INFRASTRUCTURE",
@@ -1781,7 +1786,16 @@
       ]
     }
   ],
-  "graveyard": [],
+  "graveyard": [
+    {
+      "id": "G01",
+      "title": "1. Null-Cone Algebraic Quantization of 4D Vacuum Gravity (arXiv:2611.34924v1–v4, Chandrasekaran, Dec 2026) — KILLED (Gate A1 / K5)",
+      "date": "",
+      "idea": "Background-independent algebraic quantization of 4D vacuum GR on intersecting null cones using a positive exponentiated null-focusing clock and finite-rank spectral truncation to obtain finite entanglement/gravitational partition functions.",
+      "decisive_test": "Killing test: Four orthogonal regulators + Arb-certified Chernoff bounds prove the regulated unsubtracted clock edge diverges as O(N^2) (collapsing P_{[0,\\ell]}→ 0 and creating an inescapable v4 Sec. 4.4/4.6 vs Sec. 5.2 contradiction on |\\Omega_{\\mathscr A}\\rangle, \\log_{10}\\Pr ≤ -377.23), while nonlinear transport preserves δ'(w-w'), identity gluing and v4 Sec. 5.4 AdS joint-cut convergence are logically circular (\\iff Z_β<\\infty), and the vacuum-subtracted quadratic clock has infinite spectral rank.",
+      "evidence": "[P20 Short Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md) | [Method A](file:///playpen-shared/nick/physics/problems/P20/method_a/verify.py) | [Method B](file:///playpen-shared/nick/physics/problems/P20/method_b/verify.py) | [Referee ACCEPT](file:///playpen-shared/nick/physics/problems/P20/referee/report.md)"
+    }
+  ],
   "predictions": [],
   "rsi": {
     "lib_modules": [
@@ -1852,11 +1866,6 @@
             "hankel_2x2_det_nonneg",
             "shifted_hankel_2x2_nonneg",
             "efthedron_double_sided_2x2",
-            "evalLinear_spectral",
-            "hankelQuadFormAux_spectral",
-            "evalPolyFrom_shift",
-            "hankelQuadFormAux_congr",
-            "hankelQuadForm_spectral_nonneg",
             "hankel_quad_form_nonneg",
             "hankel_3x3_psd",
             "shifted_hankel_quad_form_nonneg",
@@ -1864,30 +1873,9 @@
             "even_g_monotone_decay",
             "even_hankel_quad_form_nonneg",
             "even_shifted_hankel_quad_form_nonneg",
-            "nat_cast_pos_rat",
-            "nat_cast_ne_zero_rat",
-            "legendreTaylorCoeff_step",
             "legendreTaylorCoeff_vanish",
-            "rat_natCast_add",
-            "rat_natCast_mul",
-            "legendreTaylorCoeff_shift_succ",
-            "legendreTaylorCoeff_shift_pred",
             "legendreTaylorCoeff_bonnet",
-            "legendreTaylorSum_bonnet",
-            "legendreTaylorSum_succ_eq_of_gt",
             "legendrePoly_eq_taylor",
-            "kernelCoeff_1_0",
-            "kernelCoeff_1_1",
-            "kernelCoeff_1_2",
-            "kernelCoeff_1_3",
-            "kernelCoeff_1_4",
-            "kernelCoeff_2_0",
-            "kernelCoeff_2_1",
-            "kernelCoeff_3_0",
-            "legCoeff_1_eq",
-            "legCoeff_2_mul",
-            "legCoeff_3_mul",
-            "legCoeff_4_mul",
             "su_pole_identity",
             "kernelCoeff_generating_identities",
             "dispCoeff_1_0",
@@ -1916,19 +1904,11 @@
             "g2Spin_eq_forward",
             "g4Spin_eq_forward",
             "spinToForward_bridge",
-            "rat_nonneg_of_mul_pos",
-            "casimir_nonneg",
-            "casimir_ge_of_ge",
-            "quartic_int_sos_nonneg",
             "chvd_g3_upper_bound",
             "chvd_g3_ratio_upper_bound",
             "dual_poly_X4_nonneg",
             "chvd_g3_lower_bound_X4",
             "chvd_g3_two_sided_X4",
-            "rat_pow3_eq",
-            "rat_pow4_eq",
-            "asympP0Int_nonneg",
-            "asympQ1Int_nonneg",
             "dualPolyX456Int_nonneg",
             "chvd_g3_lower_bound_X456",
             "chvd_g3_two_sided_X456",
@@ -1947,7 +1927,7 @@
             "venezianoRegge5_strict_interior",
             "virasoroShapiroRegge5_strict_interior"
           ],
-          "count": 136,
+          "count": 102,
           "sorry_count": 0,
           "verified": true
         },
@@ -1996,7 +1976,7 @@
           "verified": true
         }
       ],
-      "theorems_verified": 171,
+      "theorems_verified": 137,
       "sorry_count": 0
     },
     "literature": {

@@ -859,69 +859,177 @@ sitemap: false
       white-space: nowrap;
     }
 
-    /* Milestone Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 22px;
-      border-left: 2px solid var(--border);
-      margin-left: 8px;
+    /* Compact Expandable Milestones (Major / Minor) */
+    .milestone-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .milestone-item {
-      position: relative;
+    .milestone-group-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .milestone-group-head.is-major {
+      color: var(--text);
+    }
+
+    .milestone-group-count {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .milestone-group-head.is-major .milestone-group-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(0, 118, 223, 0.28);
+    }
+
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    details.milestone-row {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      border-radius: 8px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .milestone-item::before {
-      content: "";
-      position: absolute;
-      left: -29px;
-      top: 18px;
-      width: 10px;
-      height: 10px;
+    details.milestone-row.tier-major {
+      border-left: 3px solid var(--accent);
+    }
+
+    details.milestone-row.tier-major.is-proved {
+      border-left-color: var(--emerald);
+    }
+
+    details.milestone-row.tier-major.is-killed {
+      border-left-color: var(--crimson);
+    }
+
+    details.milestone-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    details.milestone-row[open] {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    summary.milestone-trigger {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    summary.milestone-trigger::-webkit-details-marker {
+      display: none;
+    }
+
+    .milestone-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .milestone-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
+      flex-shrink: 0;
       background: var(--accent);
-      border: 2px solid var(--bg);
-      box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
-    .milestone-item.is-killed::before { background: var(--crimson); }
-    .milestone-item.is-proved::before { background: var(--emerald); }
+    .milestone-row.is-proved .milestone-dot { background: var(--emerald); }
+    .milestone-row.is-killed .milestone-dot { background: var(--crimson); }
+    .milestone-row.tier-minor .milestone-dot { opacity: 0.65; }
 
-    .milestone-top {
+    .milestone-title-inline {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .milestone-row.tier-minor .milestone-title-inline {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .milestone-row[open] .milestone-title-inline {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .milestone-trigger-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .milestone-chevron {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+    }
+
+    details.milestone-row[open] .milestone-chevron {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+
+    .milestone-body {
+      padding: 2px 14px 13px 29px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .milestone-body-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .milestone-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
+      padding-top: 10px;
+      margin-bottom: 8px;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
-    }
-
-    .milestone-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0 0 5px;
     }
 
     .milestone-summary {
       font-size: 13px;
       color: var(--text-secondary);
       margin: 0;
+      line-height: 1.55;
     }
 
     /* Two-column lower grid */
@@ -1190,21 +1298,19 @@ sitemap: false
       </div>
     </header>
 
-    <!-- 01. Milestone Feed (Very Top) -->
+    <!-- 01. Milestone Feed (Very Top — Compact, Major/Minor, Click to Expand) -->
     <section class="section">
       <div class="section-head">
         <h2 class="section-title"><span class="section-num">01</span> Research Milestones</h2>
         <div class="pill-group" id="milestone-filters">
           <button type="button" class="filter-pill active" data-mfilter="ALL">All</button>
-          <button type="button" class="filter-pill" data-mfilter="NEW">NEW Only</button>
-          <button type="button" class="filter-pill" data-mfilter="PROVED">PROVED</button>
-          <button type="button" class="filter-pill" data-mfilter="DERIVED">DERIVED</button>
-          <button type="button" class="filter-pill" data-mfilter="NUMERICAL">NUMERICAL</button>
-          <button type="button" class="filter-pill" data-mfilter="IN PROGRESS">IN PROGRESS</button>
+          <button type="button" class="filter-pill" data-mfilter="MAJOR">Major</button>
+          <button type="button" class="filter-pill" data-mfilter="MINOR">Minor</button>
+          <button type="button" class="filter-pill" data-mfilter="NEW">NEW</button>
           <button type="button" class="filter-pill" data-mfilter="LEAN">Lean 4</button>
         </div>
       </div>
-      <div class="timeline" id="milestone-timeline"></div>
+      <div class="milestone-groups" id="milestone-timeline"></div>
     </section>
 
     <!-- KPI Telemetry Strip -->
@@ -1744,60 +1850,99 @@ sitemap: false
         document.getElementById("cal-grid").innerHTML = html;
       }
 
+      function inferMilestoneTier(m) {
+        if (m.tier) {
+          return String(m.tier).toLowerCase() === "major" ? "major" : "minor";
+        }
+        return (m.novelty === "NEW" && !!m.referee_approved) ? "major" : "minor";
+      }
+
+      function buildMilestoneRowHtml(m, tier) {
+        var rowCls = "milestone-row tier-" + tier;
+        var ep = String(m.epistemic || "").toUpperCase();
+        if (ep === "KILLED") { rowCls += " is-killed"; }
+        else if (ep === "PROVED") { rowCls += " is-proved"; }
+
+        var badges = '<span class="badge ' + badgeClassFor(m.epistemic) + '">' + esc(m.epistemic) + '</span>';
+        if (m.novelty) {
+          badges += ' <span class="badge ' + badgeClassFor(m.novelty) + '">' + esc(m.novelty) + '</span>';
+        }
+        if (m.referee_approved) {
+          badges += ' <span class="badge badge-approved">REFEREE APPROVED</span>';
+        }
+        if (m.lean_verified) {
+          badges += ' <span class="badge badge-lean">LEAN 4 VERIFIED</span>';
+        }
+
+        var filesHtml = "";
+        if (m.files && m.files.length > 0) {
+          filesHtml = '<div class="file-chips">';
+          m.files.forEach(function (fp) {
+            filesHtml += '<span class="file-chip">' + esc(fp) + '</span>';
+          });
+          filesHtml += '</div>';
+        }
+
+        return ''
+          + '<details class="' + rowCls + '">'
+          + '  <summary class="milestone-trigger">'
+          + '    <span class="milestone-trigger-left">'
+          + '      <span class="milestone-dot"></span>'
+          + '      <span class="milestone-title-inline">' + esc(m.title) + '</span>'
+          + '    </span>'
+          + '    <span class="milestone-trigger-right">'
+          + '      <span>' + esc(m.date) + '</span>'
+          + '      <span class="milestone-chevron" aria-hidden="true">▸</span>'
+          + '    </span>'
+          + '  </summary>'
+          + '  <div class="milestone-body">'
+          + '    <div class="milestone-body-meta">'
+          + '      <span><strong>' + esc(m.id) + '</strong> · ' + esc(m.date) + ' · Phase ' + esc(m.phase) + '</span>'
+          + '      <span class="pill-group">' + badges + '</span>'
+          + '    </div>'
+          + '    <p class="milestone-summary">' + esc(m.summary) + '</p>'
+          +      filesHtml
+          + '  </div>'
+          + '</details>';
+      }
+
       function renderMilestones(data) {
         var f = STATE.milestoneFilter;
         var items = data.milestones.filter(function (m) {
+          var tier = inferMilestoneTier(m);
           if (f === "ALL") { return true; }
+          if (f === "MAJOR") { return tier === "major"; }
+          if (f === "MINOR") { return tier === "minor"; }
           if (f === "NEW") { return m.novelty === "NEW"; }
           if (f === "LEAN") { return !!m.lean_verified; }
-          return String(m.epistemic || "").toUpperCase() === f;
+          return true;
         });
 
         var el = document.getElementById("milestone-timeline");
         if (items.length === 0) {
-          el.innerHTML = '<div class="empty-state"><strong>No milestones match filter "' + esc(f) + '" yet.</strong>As dual-verified calibrations, Round 1–2 frontier derivations, and Lean 4 proofs pass hostile refereeing, they appear here automatically via <code>tools/sync_site.py</code>.</div>';
+          el.innerHTML = '<div class="empty-state"><strong>No milestones match filter "' + esc(f) + '" yet.</strong>Click another filter or check back as verified results land.</div>';
           return;
         }
 
+        var majors = items.filter(function (m) { return inferMilestoneTier(m) === "major"; });
+        var minors = items.filter(function (m) { return inferMilestoneTier(m) === "minor"; });
+
         var html = "";
-        items.forEach(function (m) {
-          var itemCls = "milestone-item";
-          if (m.epistemic === "KILLED") { itemCls += " is-killed"; }
-          if (m.epistemic === "PROVED") { itemCls += " is-proved"; }
+        if (majors.length > 0) {
+          html += '<div>'
+            + '<div class="milestone-group-head is-major"><span>Major Milestones</span><span class="milestone-group-count">' + majors.length + '</span></div>'
+            + '<div class="milestone-list">'
+            + majors.map(function (m) { return buildMilestoneRowHtml(m, "major"); }).join("")
+            + '</div></div>';
+        }
+        if (minors.length > 0) {
+          html += '<div>'
+            + '<div class="milestone-group-head"><span>Minor Milestones</span><span class="milestone-group-count">' + minors.length + '</span></div>'
+            + '<div class="milestone-list">'
+            + minors.map(function (m) { return buildMilestoneRowHtml(m, "minor"); }).join("")
+            + '</div></div>';
+        }
 
-          var badges = '<span class="badge ' + badgeClassFor(m.epistemic) + '">' + esc(m.epistemic) + '</span>';
-          if (m.novelty) {
-            badges += ' <span class="badge ' + badgeClassFor(m.novelty) + '">' + esc(m.novelty) + '</span>';
-          }
-          if (m.referee_approved) {
-            badges += ' <span class="badge badge-approved">REFEREE APPROVED</span>';
-          }
-          if (m.lean_verified) {
-            badges += ' <span class="badge badge-lean">LEAN 4 VERIFIED</span>';
-          }
-
-          var filesHtml = "";
-          if (m.files && m.files.length > 0) {
-            filesHtml = '<div class="file-chips">';
-            m.files.forEach(function (fp) {
-              filesHtml += '<span class="file-chip">' + esc(fp) + '</span>';
-            });
-            filesHtml += '</div>';
-          }
-
-          html += ''
-            + '<div class="' + itemCls + '">'
-            + '  <div class="milestone-top">'
-            + '    <div class="milestone-meta">'
-            + '      <strong>' + esc(m.id) + '</strong> · ' + esc(m.date) + ' · Phase ' + esc(m.phase)
-            + '    </div>'
-            + '    <div class="pill-group">' + badges + '</div>'
-            + '  </div>'
-            + '  <h3 class="milestone-title">' + esc(m.title) + '</h3>'
-            + '  <p class="milestone-summary">' + esc(m.summary) + '</p>'
-            +    filesHtml
-            + '</div>';
-        });
         el.innerHTML = html;
       }
 
