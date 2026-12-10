@@ -1563,7 +1563,7 @@ sitemap: false
           + '<div class="kpi-card">'
           + '  <div class="kpi-label">Lean 4 Theorems</div>'
           + '  <div class="kpi-value violet">' + k.lean_theorems_verified + '</div>'
-          + '  <div class="kpi-sub">0 sorry · ' + esc(data.rsi.lean.toolchain.replace("leanprover/lean4:", "")) + '</div>'
+          + '  <div class="kpi-sub">' + (k.lean_sorry_count || 0) + ' sorry · ' + esc(data.rsi.lean.toolchain.replace("leanprover/lean4:", "")) + '</div>'
           + '</div>'
           + '<div class="kpi-card clickable" id="kpi-graveyard-card" title="Open Killed Ideas Drawer">'
           + '  <div class="kpi-label">Graveyard (Killed)</div>'
