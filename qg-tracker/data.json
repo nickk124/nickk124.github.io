@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T17:38:39Z",
-  "generated_est": "2026-12-10 12:38:39 EST",
+  "generated_utc": "2026-12-10T18:04:51Z",
+  "generated_est": "2026-12-10 13:04:51 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
@@ -15,7 +15,9 @@
       "C05 (Hawking Temperature & Strominger–Vafa Microstates S = A/(4G)) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C05/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C05/referee/report.md)): Dual blind verification (Method A: 57/57 Euclidean/Christoffel + 10D→5D KK SUGRA + Cardy; Method B: 50/50 Parikh–Wilczek WKB + 5D Sen AdS_2× S^3 attractor proving v_1=\\frac{1}{4}v_2 + 300-digit polar Bessel Rademacher matching exact 349-digit d_k(N) to 1.89× 10^{-258}) + independent irrational-moduli & k=4, N=300 referee probes.",
       "C04 (One-Loop Quantum Correction to Newton's Potential, +41/(10π)) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C04/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C04/referee/report.md)): Dual blind verification (Method A: 35/35 covariant harmonic-gauge diagrams with continuous α \\in ℝ, catching 5 primary-source LaTeX typos; Method B: 25/25 on-shell 2-graviton KLT unitarity cut + blind 2D S^2 quadrature + spin 0,1/2,1 universality) + 25/25 hostile referee probes (including irrational (m_1=\\sqrt{3}, m_2=e) blind extraction, 2PM light-bending \\frac{15π}{4}(GM/b)^2, and SM γ + 3ν shifts \\frac{137}{30π}).",
       "C03 (Graviton Scattering as Double Copy of Gluon Scattering) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C03/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C03/referee/report.md)): Dual blind verification (Method A: 39/39 4D spinor-helicity KLT=Hodges for n=4,5,6, Weinberg soft limit, simple poles to 100 digits; Method B: 65/65 covariant general-D Feynman BCJ vs. two independent \\mathcal{L}_{\\text{EH}} expansions in D=4,5 + full h\\oplus B\\oplus\\phi 𝒩=0 SUGRA to 50 digits) + 60-digit cross-method phase+magnitude match and full 13/13 \\mathcal{L}_3 & 35/35 \\mathcal{L}_4 mutation probes.",
-      "C02 (Type II Tree-Level Four-Graviton Amplitude & ζ(3) R⁴ Expansion) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C02/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C02/referee/report.md)): Dual blind verification (Method A: 51/51 worldsheet Virasoro–Shapiro + t_8 t_8 R⁴ = 768 J_0 + exact-integer D=10/11/23/24/25 unitarity across \\ell=0,2,4; Method B: 27/27 open-string KLT squaring + direct 2D quadrature to 5.9× 10^{-16} + 75-digit expansion + Regge trajectory α(t)=2+\\frac{α'}{2}t) + independent non-factorized 10D graviton referee probe."
+      "C02 (Type II Tree-Level Four-Graviton Amplitude & ζ(3) R⁴ Expansion) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C02/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C02/referee/report.md)): Dual blind verification (Method A: 51/51 worldsheet Virasoro–Shapiro + t_8 t_8 R⁴ = 768 J_0 + exact-integer D=10/11/23/24/25 unitarity across \\ell=0,2,4; Method B: 27/27 open-string KLT squaring + direct 2D quadrature to 5.9× 10^{-16} + 75-digit expansion + Regge trajectory α(t)=2+\\frac{α'}{2}t) + independent non-factorized 10D graviton referee probe.",
+      "P05 ([NEW, PROVED] — First Lean 4 Formalization of Dispersive S-Matrix Positivity, EFThedron & Unbounded-Spin 4D EFT Crossing Bounds) — UNCONDITIONAL REFEREE ACCEPT + 2-STAGE BLIND claimcheck PASS ([Paper](file:///playpen-shared/nick/physics/papers/P05_lean4_dispersive_positivity.md), [DispersivePositivity.lean](file:///playpen-shared/nick/physics/lean_project/PhysicsFormalization/DispersivePositivity.lean), [referee report](file:///playpen-shared/nick/physics/problems/P05/referee/report.md)): 102 public Lean 4 theorems (508 compiled constants, pure Init, 0 sorry, strictly [propext, Classical.choice, Quot.sound]), proving the arbitrary-k× k Hankel/shifted-Stieltjes EFThedron cone and unbounded-spin Caron-Huot–Van Duong crossing bounds -\\frac{519}{50} = -10.38 ≤ g_3 M^2/g_2 ≤ 3 across all J \\in 2\\mathbb{N}, bracketed by a Lean-verified 4-state spinning witness at -10.365726.",
+      "P20 ([NEW, PROVED + COMPUTER-ASSISTED] — Independent Audit & Kill of Chandrasekaran's Dec 9, 2026 Null-Cone Gravity 2611.34924v4) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gate A1 / K5) ([Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md), [referee report](file:///playpen-shared/nick/physics/problems/P20/referee/report.md)): Blind dual-method confirmation of all 4 continuum/rank/gluing obstructions (2611.36695v1, 2611.40520v1) + 2 NEW proofs on v4: (i) non-perturbative internal contradiction between Sec. 4.4/4.6 and Sec. 5.2 on |\\Omega_{\\mathscr A}\\rangle across all Gaussian widths (Arb \\log_{10}\\Pr ≤ -108.60, 10^{-377.23} at s=100, N=200), and (ii) logical circularity of bfent:ads-joint-probability (v1–v4 Sec. 5.4) via Riemann unconditional summability + Hagedorn counterexample. Recorded in SCORECARD.md (A1=FAIL) and GRAVEYARD.md."
     ],
     "in_progress": [
       "Round 1 Frontier Research Wave (8 Parallel Domain-Specialized Subagents):",
@@ -76,17 +78,17 @@
     "calibrations_approved": 6,
     "calibrations_in_progress": 0,
     "calibrations_total": 6,
-    "gates_total": 135,
-    "gates_evaluated": 0,
+    "gates_total": 150,
+    "gates_evaluated": 2,
     "gates_pass": 0,
-    "gates_fail": 0,
+    "gates_fail": 2,
     "gates_partial": 0,
-    "gates_open": 135,
-    "candidates_total": 9,
+    "gates_open": 148,
+    "candidates_total": 10,
     "candidates_active": 9,
-    "candidates_killed": 0,
-    "new_results_approved": 0,
-    "established_count": 6,
+    "candidates_killed": 1,
+    "new_results_approved": 2,
+    "established_count": 8,
     "lean_theorems_verified": 171,
     "lean_sorry_count": 0,
     "graveyard_count": 0,
@@ -1429,7 +1431,7 @@
       {
         "id": "noncommutative-geometry-connes-chamseddine",
         "name": "Noncommutative Geometry (Connes-Chamseddine)",
-        "status_note": "Audit pending",
+        "status_note": "Audit in progress (P18)",
         "killed": false,
         "killed_by": [],
         "counts": {
@@ -1442,105 +1444,228 @@
           "A1": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
             "citation": "",
             "files": []
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "Audit in progress (P18)",
+            "citation": "",
+            "files": []
+          }
+        }
+      },
+      {
+        "id": "null-cone-algebraic-quantization-arxiv-2611-34924v1-v4",
+        "name": "Null-Cone Algebraic Quantization (arXiv:2611.34924v1–v4)",
+        "status_note": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+        "killed": true,
+        "killed_by": [
+          "A1",
+          "A5"
+        ],
+        "counts": {
+          "pass": 0,
+          "fail": 2,
+          "open": 13,
+          "partial": 0
+        },
+        "cells": {
+          "A1": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "A2": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "A3": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "A4": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "A5": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "B6": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "B7": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "B8": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "C9": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "C10": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "D11": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "D12": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "D13": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "E14": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+            "citation": "",
+            "files": []
+          },
+          "E15": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
             "citation": "",
             "files": []
           }
@@ -1553,62 +1678,63 @@
       "id": "M005",
       "date": "2026-12-10",
       "phase": 2,
-      "title": "Testing Higher-Derivative & Nonlocal Gravity — Found New Unitarity & Reflection-Positivity Breakdowns",
+      "title": "Squeezing Postquantum Classical Gravity & Auditing Higher-Derivative/Nonlocal Gravity (Blind Cross-Checks Active)",
       "epistemic": "IN PROGRESS",
       "novelty": "NEW",
       "lean_verified": false,
       "referee_approved": false,
-      "summary": "Method A tested four higher-derivative gravity prescriptions (Stelle, Lee-Wick/Merlin, Anselmi fakeons, and nonlocal infinite-derivative gravity): all four fail unitarity or causality. Found that nonlocal gravity violates Osterwalder-Schrader reflection positivity (refuting a published claim) and spawns a 1-loop complex ghost pole that refuses to decouple even at coupling 10^-100. Blind Method B cross-check in progress.",
+      "summary": "Method A found that 2026 Na-cluster interferometry + LVK O1-O4c1 GW limits falsify point-local postquantum classical gravity (closing the transverse-positivity loophole by 10 orders of magnitude), and found new reflection-positivity & non-decoupling 1-loop complex-ghost breakdowns in nonlocal gravity. Blind Method B verifications plus GWOSC SME, D=4 spinning gravity bootstrap, KKLT 1.16M de Sitter, and NCG audits are actively running.",
       "tags": [
-        "Higher-Derivative GR",
+        "Postquantum Gravity",
         "Nonlocal Gravity",
-        "Dual Check Active"
+        "Blind Dual Check Active"
       ],
       "files": [
-        "problems/P14/method_a/report.md",
-        "problems/P14/method_a/verify.py"
+        "problems/P04/method_a/report.md",
+        "problems/P14/method_a/report.md"
       ]
     },
     {
       "id": "M004",
       "date": "2026-12-10",
       "phase": 2,
-      "title": "Independent Audit Found New Contradictions in Dec 2026 Null-Cone Quantum Gravity Paper",
+      "title": "Falsified Dec 2026 Null-Cone Quantum Gravity Proposal (First Candidate Killed on Scorecard)",
       "epistemic": "PROVED",
       "novelty": "NEW",
       "lean_verified": false,
-      "referee_approved": false,
-      "summary": "Two blind independent teams audited Chandrasekaran's Dec 9, 2026 null-cone gravity proposal (arXiv:2611.34924v4): confirmed all 4 continuum-limit/rank/gluing obstructions raised by Mogni, discovered an internal contradiction inside v4 itself on the same Gaussian state (Arb-certified tail bound <= 10^-108), and proved v4's new AdS joint-cut argument is circular. Now in hostile referee review.",
+      "referee_approved": true,
+      "summary": "Referee-approved blind dual-method refutation of Chandrasekaran's Dec 9, 2026 null-cone gravity paper (arXiv:2611.34924v1-v4, killed on Gate A1): confirmed all 4 continuum/rank/gluing obstructions, proved a new non-perturbative internal contradiction inside v4 itself on the same Gaussian state (Arb-certified tail bound <= 10^-108), and proved the AdS joint-cut argument is circular via Riemann summability + Hagedorn counterexample.",
       "tags": [
-        "Null-Cone Gravity",
-        "Dual-Verified",
-        "Under Referee"
+        "NEW Paper #2",
+        "Candidate Killed",
+        "Gate A1 FAIL",
+        "Referee Accepted"
       ],
       "files": [
-        "problems/P20/claim.md",
-        "problems/P20/method_a/verify.py",
-        "problems/P20/method_b/verify.py"
+        "papers/P20_null_cone_gravity_audit.md",
+        "SCORECARD.md",
+        "GRAVEYARD.md"
       ]
     },
     {
       "id": "M003",
       "date": "2026-12-10",
       "phase": 2,
-      "title": "First Lean 4 Machine-Checked Proof of S-Matrix Positivity & EFT Crossing Bounds (102 Theorems)",
+      "title": "Published First Lean 4 Proof of S-Matrix Positivity & Unbounded-Spin EFT Crossing Bounds (102 Theorems)",
       "epistemic": "PROVED",
       "novelty": "NEW",
       "lean_verified": true,
-      "referee_approved": false,
-      "summary": "Wrote 102 axiom-clean, zero-sorry Lean 4 theorems formalizing dispersive S-matrix positivity, the full EFThedron moment cone, and exact 4D spinning crossing bounds (-10.38 <= g_3 M^2 / g_2 <= 3) valid for all spins with no spin cutoff, bracketed by a 4-state spinning witness (-10.3657). Passed blind Lean-to-English back-translation; now in final hostile referee review.",
+      "referee_approved": true,
+      "summary": "Referee-approved first-in-literature Lean 4 formalization (102 public theorems, 0 sorry, standard axioms only, passed 2-stage blind claimcheck + 4-pass hostile referee): proves the arbitrary-size scalar EFThedron cone and 4D Caron-Huot-Van Duong crossing bounds (-10.38 <= g_3 M^2 / g_2 <= 3) for ALL even spins with zero spin cutoff, bracketed to 0.0143 by a Lean-verified 4-state spinning witness (-10.3657).",
       "tags": [
+        "NEW Paper #1",
         "Lean 4",
-        "S-Matrix Bootstrap",
         "102 Theorems",
-        "Under Referee"
+        "Referee Accepted"
       ],
       "files": [
-        "lean_project/PhysicsFormalization/DispersivePositivity.lean",
-        "problems/P05/referee/lean_backtranslation.md"
+        "papers/P05_lean4_dispersive_positivity.md",
+        "lean_project/PhysicsFormalization/DispersivePositivity.lean"
       ]
     },
     {
@@ -1888,15 +2014,25 @@
     }
   },
   "journal_latest": {
-    "title": "Entry 003 — 2026-12-10: Step 1 Calibrations Locked Down, RSI Bug-Registry Payoff, and Round 1 Frontier Launch",
+    "title": "Entry 004 — 2026-12-10: First Two Referee-Accepted [NEW] Frontier Papers (P05 & P20) and First Graveyard Kill",
     "date": "2026-12-10",
     "highlights": [
-      "Step 1 Calibration Complete (All 6/6 Blind Dual Pairs Matched; 5/6 Referee ACCEPT, C02 Final Check)",
-      "RSI Payoff: 5 Genuine Bugs Caught by Our Hostile Referees & Encoded Permanently",
-      "Round 1 Frontier Assault Launched (8 Parallel Domain-Specialized Subagents)"
+      "1. Paper #1 (P05, [NEW, PROVED]): First Lean 4 Formalization of Dispersive S-Matrix Positivity, EFThedron & Unbounded-Spin 4D EFT Crossing Bounds",
+      "2. Paper #2 (P20, [NEW, PROVED + COMPUTER-ASSISTED]): Kill of Null-Cone Algebraic Quantum Gravity (arXiv:2611.34924v1–v4)",
+      "Active In Flight"
     ]
   },
   "recent_log": [
+    {
+      "date": "2026-12-10",
+      "actor": "Coordinator — P20",
+      "text": "UNCONDITIONAL REFEREE ACCEPT ([NEW, PROVED], Gate A1 = FAIL, KILLED)! Chandrasekaran's Dec 9, 2026 null-cone gravity (2611.34924v4) killed by dual blind verification + Devil's-Advocate referee (confirming Silva 2611.36695v1 & Mogni 2611.40520v1 + 2 NEW v4 proofs: all-width internal contradiction Sec. 4.4/4.6 vs 5.2 and AdS joint-cut Riemann circularity). Published [papers/P20_null_cone_gravity_audit.md](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md); updated SCORECARD.md and GRAVEYARD.md."
+    },
+    {
+      "date": "2026-12-10",
+      "actor": "Coordinator — P05",
+      "text": "UNCONDITIONAL REFEREE ACCEPT ([NEW, PROVED])! First-in-literature zero-dependency Lean 4 formalization of dispersive S-matrix positivity, arbitrary-k× k EFThedron cones, and unbounded-spin 4D Caron-Huot–Van Duong crossing bounds (-519/50 = -10.38 <= g_3 M^2/g_2 <= 3, 102 public theorems, 508 compiled constants, 0 sorry, strictly [propext, Classical.choice, Quot.sound], audited via 2-stage blind claimcheck). Published short paper at [papers/P05_lean4_dispersive_positivity.md](file:///playpen-shared/nick/physics/papers/P05_lean4_dispersive_positivity.md)."
+    },
     {
       "date": "2026-12-10",
       "actor": "Coordinator — C05",
