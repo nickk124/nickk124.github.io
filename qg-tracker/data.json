@@ -1,28 +1,32 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T16:41:09Z",
-  "generated_est": "2026-12-10 11:41:09 EST",
+  "generated_utc": "2026-12-10T16:51:24Z",
+  "generated_est": "2026-12-10 11:51:24 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
     "subtitle": "Unlisted live milestone ledger — dual independent derivations, 4-pass blind hostile refereeing, Lean 4 formalization",
-    "current_phase_id": 1,
-    "current_phase_label": "Phase 0/1",
-    "current_phase_summary": "Setting up workspace tooling (Python CAS/SDP/PDG venv, Lean 4 toolchain) and launching Step 1 calibrations with dual independent derivations + hostile refereeing.",
+    "current_phase_id": 2,
+    "current_phase_label": "Phase 2 (Round 1 Frontier Attacks Active)",
+    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems audited via blind claimcheck). 8 specialized Round 1 subagents (P01, P02, P03, P04, P05, P14, P18, P20) are executing live frontier calculations from [PROBLEMS.md](file:///playpen-shared/nick/physics/PROBLEMS.md).",
     "established": [
       "C06 (Standard Model 1-Generation Anomaly Cancellation) — REFEREE VERDICT: ACCEPT + LEAN 4 claimcheck PASS ([claim.md](file:///playpen-shared/nick/physics/calibration/C06/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C06/referee/report.md), [SMAnomalies.lean](file:///playpen-shared/nick/physics/lean_project/PhysicsFormalization/SMAnomalies.lean), [lean_backtranslation.md](file:///playpen-shared/nick/physics/calibration/C06/referee/lean_backtranslation.md)): Dual blind verification (Method A: 82/82; Method B: 61/61) + 35 Lean 4 theorems (zero sorry, standard/zero axioms) independently audited via blind English back-translation (claimcheck).",
       "C01 (Critical Dimensions D=26, 10 & 10D Green–Schwarz Anomaly Cancellation dim G = 496) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C01/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C01/referee/report.md)): Dual blind verification (Method A: 64/64 light-cone Fock Lorentz closure + \\hat{A}/\\hat{A}_{3/2}/L + 66-algebra scan; Method B: 125/125 BRST nilpotency + SO(10) skew-eigenvalues + full-rank E₈/D_{16} root-system polynomial rings + unstrided 480^2 Weyl closure) + 38/38 hostile referee probes.",
       "C05 (Hawking Temperature & Strominger–Vafa Microstates S = A/(4G)) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C05/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C05/referee/report.md)): Dual blind verification (Method A: 57/57 Euclidean/Christoffel + 10D→5D KK SUGRA + Cardy; Method B: 50/50 Parikh–Wilczek WKB + 5D Sen AdS_2× S^3 attractor proving v_1=\\frac{1}{4}v_2 + 300-digit polar Bessel Rademacher matching exact 349-digit d_k(N) to 1.89× 10^{-258}) + independent irrational-moduli & k=4, N=300 referee probes.",
       "C04 (One-Loop Quantum Correction to Newton's Potential, +41/(10π)) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C04/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C04/referee/report.md)): Dual blind verification (Method A: 35/35 covariant harmonic-gauge diagrams with continuous α \\in ℝ, catching 5 primary-source LaTeX typos; Method B: 25/25 on-shell 2-graviton KLT unitarity cut + blind 2D S^2 quadrature + spin 0,1/2,1 universality) + 25/25 hostile referee probes (including irrational (m_1=\\sqrt{3}, m_2=e) blind extraction, 2PM light-bending \\frac{15π}{4}(GM/b)^2, and SM γ + 3ν shifts \\frac{137}{30π}).",
-      "C03 (Graviton Scattering as Double Copy of Gluon Scattering) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C03/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C03/referee/report.md)): Dual blind verification (Method A: 39/39 4D spinor-helicity KLT=Hodges for n=4,5,6, Weinberg soft limit, simple poles to 100 digits; Method B: 65/65 covariant general-D Feynman BCJ vs. two independent \\mathcal{L}_{\\text{EH}} expansions in D=4,5 + full h\\oplus B\\oplus\\phi 𝒩=0 SUGRA to 50 digits) + 60-digit cross-method phase+magnitude match and full 13/13 \\mathcal{L}_3 & 35/35 \\mathcal{L}_4 mutation probes."
+      "C03 (Graviton Scattering as Double Copy of Gluon Scattering) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C03/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C03/referee/report.md)): Dual blind verification (Method A: 39/39 4D spinor-helicity KLT=Hodges for n=4,5,6, Weinberg soft limit, simple poles to 100 digits; Method B: 65/65 covariant general-D Feynman BCJ vs. two independent \\mathcal{L}_{\\text{EH}} expansions in D=4,5 + full h\\oplus B\\oplus\\phi 𝒩=0 SUGRA to 50 digits) + 60-digit cross-method phase+magnitude match and full 13/13 \\mathcal{L}_3 & 35/35 \\mathcal{L}_4 mutation probes.",
+      "C02 (Type II Tree-Level Four-Graviton Amplitude & ζ(3) R⁴ Expansion) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C02/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C02/referee/report.md)): Dual blind verification (Method A: 51/51 worldsheet Virasoro–Shapiro + t_8 t_8 R⁴ = 768 J_0 + exact-integer D=10/11/23/24/25 unitarity across \\ell=0,2,4; Method B: 27/27 open-string KLT squaring + direct 2D quadrature to 5.9× 10^{-16} + 75-digit expansion + Regge trajectory α(t)=2+\\frac{α'}{2}t) + independent non-factorized 10D graviton referee probe."
     ],
     "in_progress": [
-      "Step 1 Calibrations — ALL 6/6 dual blind pairs matched; final 4-pass hostile referee audits running on:",
-      "C02 (Type II 4-graviton amplitude & ζ(3) R⁴ + D=10/11/24 unitarity)",
-      "C03 (Double copy KLT/Hodges vs covariant Feynman BCJ & direct \\mathcal{L}_{\\text{EH}} in D=4,5)",
-      "C04 (1-loop Newton potential +3 1PN & +41/(10π) quantum via continuous-α Feynman vs on-shell KLT unitarity)",
-      "C05 (Hawking temperature & Strominger–Vafa S = A/(4G) via Euclidean/10D→5D SUGRA/Cardy vs Parikh–Wilczek/Sen attractor/exact d_k(N))",
-      "Ready to launch Round 1 frontier assault from [PROBLEMS.md](file:///playpen-shared/nick/physics/PROBLEMS.md) (26 ranked sub-problems) as soon as C02–C05 clear refereeing."
+      "Round 1 Frontier Research Wave (8 Parallel Domain-Specialized Subagents):",
+      "P01: Public GWOSC O1–O4b blinded anisotropic d=5,6,7 SME bounds (phenomenologist)",
+      "P02: Spinning & IR-finite D=4 gravitational positivity — Einstein–Maxwell WGC & pure graviton R^3/R⁴ via Dirichlet walls + Arb certification (bootstrap_theorist)",
+      "P03: Beyond-leading-order audit of 30 (2406.13751) + 1.16M (2612.06295, Dec 3, 2026) KKLT candidate de Sitter vacua (string_geometer)",
+      "P04: Squeezing postquantum classical gravity (2605.05375) with LVK O1–O4c1 SGWB (2608.23477), sub-mm force tests (2611.38148), & decoherence + pre-registered predictions (phenomenologist)",
+      "P05: First-in-literature Lean 4 formalization of Dispersive S-Matrix Positivity, EFThedron Hankel–Stieltjes cone, & certified rational SDP duals (lean_formalizer)",
+      "P14: All-orders unitarity & causality audit of Stelle, Lee–Wick/Merlin, Anselmi fakeon, and nonlocal infinite-derivative gravity (foundations_architect)",
+      "P18: Connes–Chamseddine NCG spectral action 2-loop RGE vs live PDG 2026 (m_H = 125.131± 0.112 GeV) & Weyl-squared ghost quantization (phenomenologist)",
+      "P20: Independent operator-theoretic & numerical audit of Chandrasekaran 2611.34924v4 (Dec 9, 2026) vs Mogni 2611.40520v1 (foundations_architect)"
     ],
     "next_up": [
       "Complete all 6 calibrations (C01–C06), dual-verified and referee-approved.",
@@ -43,8 +47,8 @@
       "id": 1,
       "code": "Phase 1",
       "title": "Step 1 Calibrations",
-      "status": "ACTIVE",
-      "detail": "5/6 core QG benchmarks dual-verified & 4-pass referee approved"
+      "status": "COMPLETED",
+      "detail": "6/6 core QG benchmarks dual-verified & 4-pass referee approved"
     },
     {
       "id": 2,
@@ -65,12 +69,12 @@
       "code": "Phase 4",
       "title": "Lean 4 & Synthesis",
       "status": "UPCOMING",
-      "detail": "Machine-checked formal proofs (0 verified) & referee-hardened papers"
+      "detail": "Machine-checked formal proofs (35 verified) & referee-hardened papers"
     }
   ],
   "kpis": {
-    "calibrations_approved": 5,
-    "calibrations_in_progress": 1,
+    "calibrations_approved": 6,
+    "calibrations_in_progress": 0,
     "calibrations_total": 6,
     "gates_total": 135,
     "gates_evaluated": 0,
@@ -82,9 +86,9 @@
     "candidates_active": 9,
     "candidates_killed": 0,
     "new_results_approved": 0,
-    "established_count": 5,
-    "lean_theorems_verified": 0,
-    "lean_sorry_count": 1,
+    "established_count": 6,
+    "lean_theorems_verified": 35,
+    "lean_sorry_count": 0,
     "graveyard_count": 0,
     "predictions_count": 0,
     "lib_modules_count": 1,
@@ -130,8 +134,8 @@
       "short_title": "Type II 4-Graviton Virasoro-Shapiro",
       "target": "SUGRA + ζ(3) R⁴ low-energy expansion & D=10 positivity",
       "description": "Type II 4-Graviton Virasoro-Shapiro",
-      "status": "IN_PROGRESS",
-      "epistemic": "IN PROGRESS",
+      "status": "REFEREE_APPROVED",
+      "epistemic": "DERIVED",
       "citation": "Gross & Witten (1986); Green, Schwarz & Witten",
       "summary": "",
       "method_a": {
@@ -153,7 +157,7 @@
         ]
       },
       "referee": {
-        "status": "PENDING",
+        "status": "APPROVED",
         "files": []
       }
     },
@@ -1590,6 +1594,19 @@
       ]
     },
     {
+      "id": "M-STEP1-ALL6",
+      "date": "2026-12-10",
+      "phase": 1,
+      "title": "Step 1 Calibration Complete: 6/6 Referee-Accepted + 35 Lean 4 Theorems",
+      "epistemic": "PROVED",
+      "novelty": "KNOWN",
+      "lean_verified": true,
+      "referee_approved": true,
+      "summary": "All 6/6 Step 1 benchmarks (C01-C06) cleared strictly blind dual-method derivations and 4-pass hostile refereeing (including 35 Lean 4 theorems in SMAnomalies.lean verified via blind claimcheck). Launched Round 1 frontier assault across 8 parallel problems (P01, P02, P03, P04, P05, P14, P18, P20).",
+      "tags": [],
+      "files": []
+    },
+    {
       "id": "M-STEP1-5OF6",
       "date": "2026-12-10",
       "phase": 1,
@@ -1669,12 +1686,12 @@
             "cdf_chiral_witness"
           ],
           "count": 35,
-          "sorry_count": 1,
-          "verified": false
+          "sorry_count": 0,
+          "verified": true
         }
       ],
-      "theorems_verified": 0,
-      "sorry_count": 1
+      "theorems_verified": 35,
+      "sorry_count": 0
     },
     "literature": {
       "foundational_pdfs": 20,
@@ -1691,11 +1708,12 @@
     }
   },
   "journal_latest": {
-    "title": "Entry 002 — 2026-12-10: RSI Iteration 1 — Primary-Source Audit of 2025–2026 AI Physics & First Dual Calibration (C06)",
+    "title": "Entry 003 — 2026-12-10: Step 1 Calibrations Locked Down, RSI Bug-Registry Payoff, and Round 1 Frontier Launch",
     "date": "2026-12-10",
     "highlights": [
-      "Major Reconnaissance Surprise: What Actually Happened in 2026 AI Physics",
-      "First Calibration Match (C06: Standard Model Anomalies)"
+      "Step 1 Calibration Complete (All 6/6 Blind Dual Pairs Matched; 5/6 Referee ACCEPT, C02 Final Check)",
+      "RSI Payoff: 5 Genuine Bugs Caught by Our Hostile Referees & Encoded Permanently",
+      "Round 1 Frontier Assault Launched (8 Parallel Domain-Specialized Subagents)"
     ]
   },
   "recent_log": [
