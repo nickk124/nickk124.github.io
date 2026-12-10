@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T21:55:28Z",
-  "generated_est": "2026-12-10 16:55:28 EST",
+  "generated_utc": "2026-12-10T21:58:00Z",
+  "generated_est": "2026-12-10 16:58:00 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
@@ -99,7 +99,7 @@
     "established_count": 15,
     "lean_theorems_verified": 137,
     "lean_sorry_count": 0,
-    "graveyard_count": 11,
+    "graveyard_count": 8,
     "predictions_count": 2,
     "lib_modules_count": 1,
     "skills_cards_count": 2,
@@ -2177,30 +2177,6 @@
     },
     {
       "id": "G05",
-      "title": "6. Asymptotic Safety / Quantum Einstein Gravity (FRG, 1996–2026 Realizations incl. arXiv:2507.22169, arXiv:2606.19321) — KILLED (Gates A2, A4, C9)",
-      "date": "",
-      "idea": "UV-complete 4D quantum gravity as an ordinary local QFT controlled by a non-Gaussian renormalization-group fixed point (Weinberg 1979), realized in finite curvature truncations (0901.2984), nonlocal form factors (2007.00733, 2009.06637), or 2025–2026 Lorentzian spectral FRG flows (2507.22169, 2606.19321).",
-      "decisive_test": "Killing test: Our [NEW] Herglotz/Kramers–Kronig Tachyon Theorem + 30-digit Argument Principle + exact nu_cont≥ 0 all-iterations proof reveal hidden Euclidean tachyonic ghost poles in BOTH flagship 2025–2026 Lorentzian spectral solutions (1.3311, 1.2496, 24298 M_Pl), with negative residues reproducing published Z_TT=1.6, Z_0=0.36, z_spec=1.486, breaking G_KLΓ^{(2)}=1 with a sign flip, and explaining both a_C sign flips (2606.19321 Eq. (82) +3.7e-3 & Sec. VI.D +7.1e-3); BMS has complex/tachyonic spin-2 poles, 2009.06637 has a 50% spacelike cut, 2007.00733 fails Optical Theorem & Arb OS-RP, and any local d≥ 4 CFT UV fixed point violates BH entropy even in a growing Schwarzschild box (S_CFTpropto S_BH^{3/4}, 1.54–4.16× 10^19 deficit at 1 M_odot).",
-      "evidence": "P13 Short Paper | Method A | Method B | Referee ACCEPT"
-    },
-    {
-      "id": "G06",
-      "title": "7. Snyder Exact-SO(1,3)-Invariant Noncommutative QFT & Gravity (Off-Map #1) — KILLED (Gates A1–A5, B6, B7, D11)",
-      "date": "",
-      "idea": "Killing test: Although single-particle Euclidean propagation genuinely evades CPS (xi_Snyder ≡ 0), curved dS_4/AdS_4 non-associative momentum composition fatally breaks the interacting theory: Lorentzian loops face a trilemma (δ^{-3/2} horizon + e^{2eta_max} boost divergence, or 55-digit Arb negative curved-measure cross section ImB_Snyder<0 above (m+M)^2); 1-loop 2-pt translation symmetry fails at O(β^2) across all S_1, S_2, S_3 (+5/24, S_1=12I_1+4I_3); 5D Thomas precession breaks U(1) closure and scalar-QED Compton Ward invariance; Maggiore-invariant bare-vertex φ^4 has g_2 = -(5-2c_2)/32lambdaβ^2 < 0; GNC collapses macroscopic kinetic energy (45{,}947× at 1 g), excludes MICROSCOPE SUEP by 1.04× 10^14×, and carries exact W(x_L, x_R) destroying 1307.0246; and 2-cyclicity yields zero spin-2 graviton.",
-      "decisive_test": "See evidence pointer.",
-      "evidence": "P22 Short Paper | Method A | Method B | Referee ACCEPT"
-    },
-    {
-      "id": "G07",
-      "title": "8. Connes–Chamseddine Noncommutative Geometry Spectral Action (hep-th/0610241, 1208.1030, 2511.05909v1, 2603.03216v2) — KILLED (Gates A1, A2, A4; plus B7, D12 for Minimal & Rank-1)",
-      "date": "",
-      "idea": "Unify the Standard Model and gravity from a single almost-commutative spectral triple via the bosonic spectral action S_E = +Tr f(D_A/Λ), predicting gauge unification, m_H, and m_t (stabilized by a real Majorana singlet σ).",
-      "decisive_test": "Killing test: Against live PDG 2026, minimal NCG fails gauge unification by 3.443 decades and gives m_H^min = 158.6–159.2 GeV (+51σ–305σ); restoring mandatory y_R(Λ) = 2g(Λ) refutes the rank-1 σ-singlet everywhere (m_t ≥ 176.224 GeV, scale-consistent seesaw 371–574 eV, 3L pure-φ^4 LP < M_Pl,red, diagnosing Karimi 1705.01605), while multi-gen nu_R counterexamples hit keV seesaw or a 12.33 eV 1-loop EW Pilaftsis mass; critically, every bosonic spectral action suffers a certified negative Weyl-squared tachyonic spin-2 ghost (alpha_0 = -3/(20g^2) < 0, |m_2| = 1.64–1.71× 10^18 GeV), Barvinsky–Vilkovisky zero z_0 = 6.7681 + UV D_S → 0, our [NEW] Exact Mellin Zero-Sum No-Go Theorem proving NO decaying cutoff f ∈ W^1,1 with f_2 > 0 (not even signed/oscillatory cutoffs with f_0 ≤ 0!) avoids a positive Euclidean ghost zero, and zero Lorentzian quantization.",
-      "evidence": "P18 Short Paper | Method A | Method B | Referee ACCEPT"
-    },
-    {
-      "id": "G08",
       "title": "5. 3-Generation Division-Algebraic / J_3(𝕆) / ℂℓ(6) / Sedenion QG Proposals (1806.09450, 1910.08395, 2006.16265v2, 2104.01786, 2409.17948v2, 2607.18450v3, 2609.10569) — KILLED as 3-Gen/QG Theory (Gates A1, B6, B7; A2/A5 if Spin(11,3) gauged)",
       "date": "",
       "idea": "Killing test: Zero models define a 4D quantum action or massless spin-2 graviton (and gauging Spin(11,3) as 4D YM incurs 30 mixed + 3 Lorentz ghosts); in J_3(𝕆)_{ℂ}, orthogonal Jordan frames annihilate SU(2)_{L/R} even without fixing J_3(ℂ) while colinear tripotents (2607.10833 §5.2) overlap (dim=24<48) and forbid any nonzero anomaly-free U(1)_Y ∈ mathfrak{u}(1)^3 (bigl[Tr(Y^{(k)}|_{W_a})bigr]=4I_3, det=64≠ 0); inside Furey's own ℂℓ(6) Eq. (14)/Eq. (19) piecewise classes, every u_1→ d and e^-→nu_1,2,3 vanishes identically; Furey–Hughes (2409.17948v2) yields exotic (3,2,-5/6) + 4-to-1+ nonlinear collapse; Furey (2607.18450v3) omits the top quark; Gresnigt (2609.10569) breaks Spin(10) chirality omega_10 (9.7980) with 928 unused dims. *(1-generation internal kinematics in 1611.09182, 2504.16465, 2606.15235, 2607.10833 survives 100% cleanly within its stated algebraic scope.)*",
@@ -2208,7 +2184,7 @@
       "evidence": "P25 Short Paper | Method A | Method B | Referee ACCEPT"
     },
     {
-      "id": "G09",
+      "id": "G06",
       "title": "6. Asymptotic Safety / Quantum Einstein Gravity (FRG, 1996–2026 Realizations incl. arXiv:2507.22169, arXiv:2606.19321) — KILLED (Gates A2, A4, C9)",
       "date": "",
       "idea": "UV-complete 4D quantum gravity as an ordinary local QFT controlled by a non-Gaussian renormalization-group fixed point (Weinberg 1979), realized in finite curvature truncations (0901.2984), nonlocal form factors (2007.00733, 2009.06637), or 2025–2026 Lorentzian spectral FRG flows (2507.22169, 2606.19321).",
@@ -2216,7 +2192,7 @@
       "evidence": "P13 Short Paper | Method A | Method B | Referee ACCEPT"
     },
     {
-      "id": "G10",
+      "id": "G07",
       "title": "7. Snyder Exact-SO(1,3)-Invariant Noncommutative QFT & Gravity (Off-Map #1) — KILLED (Gates A1–A5, B6, B7, D11)",
       "date": "",
       "idea": "Killing test: Although single-particle Euclidean propagation genuinely evades CPS (xi_Snyder ≡ 0), curved dS_4/AdS_4 non-associative momentum composition fatally breaks the interacting theory: Lorentzian loops face a trilemma (δ^{-3/2} horizon + e^{2eta_max} boost divergence, or 55-digit Arb negative curved-measure cross section ImB_Snyder<0 above (m+M)^2); 1-loop 2-pt translation symmetry fails at O(β^2) across all S_1, S_2, S_3 (+5/24, S_1=12I_1+4I_3); 5D Thomas precession breaks U(1) closure and scalar-QED Compton Ward invariance; Maggiore-invariant bare-vertex φ^4 has g_2 = -(5-2c_2)/32lambdaβ^2 < 0; GNC collapses macroscopic kinetic energy (45{,}947× at 1 g), excludes MICROSCOPE SUEP by 1.04× 10^14×, and carries exact W(x_L, x_R) destroying 1307.0246; and 2-cyclicity yields zero spin-2 graviton.",
@@ -2224,7 +2200,7 @@
       "evidence": "P22 Short Paper | Method A | Method B | Referee ACCEPT"
     },
     {
-      "id": "G11",
+      "id": "G08",
       "title": "8. Connes–Chamseddine Noncommutative Geometry Spectral Action (hep-th/0610241, 1208.1030, 2511.05909v1, 2603.03216v2) — KILLED (Gates A1, A2, A4; plus B7, D12 for Minimal & Rank-1)",
       "date": "",
       "idea": "Unify the Standard Model and gravity from a single almost-commutative spectral triple via the bosonic spectral action S_E = +Tr f(D_A/Λ), predicting gauge unification, m_H, and m_t (stabilized by a real Majorana singlet σ).",
