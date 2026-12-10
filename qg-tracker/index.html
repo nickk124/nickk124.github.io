@@ -1190,22 +1190,39 @@ sitemap: false
       </div>
     </header>
 
+    <!-- 01. Milestone Feed (Very Top) -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">01</span> Research Milestones</h2>
+        <div class="pill-group" id="milestone-filters">
+          <button type="button" class="filter-pill active" data-mfilter="ALL">All</button>
+          <button type="button" class="filter-pill" data-mfilter="NEW">NEW Only</button>
+          <button type="button" class="filter-pill" data-mfilter="PROVED">PROVED</button>
+          <button type="button" class="filter-pill" data-mfilter="DERIVED">DERIVED</button>
+          <button type="button" class="filter-pill" data-mfilter="NUMERICAL">NUMERICAL</button>
+          <button type="button" class="filter-pill" data-mfilter="IN PROGRESS">IN PROGRESS</button>
+          <button type="button" class="filter-pill" data-mfilter="LEAN">Lean 4</button>
+        </div>
+      </div>
+      <div class="timeline" id="milestone-timeline"></div>
+    </section>
+
     <!-- KPI Telemetry Strip -->
     <section class="kpi-grid" id="kpi-grid" aria-label="Program KPIs"></section>
 
-    <!-- 01. Research Frontier Pipeline -->
+    <!-- 02. Research Frontier Pipeline -->
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title"><span class="section-num">01</span> Research Frontier Roadmap</h2>
+        <h2 class="section-title"><span class="section-num">02</span> Research Frontier Roadmap</h2>
         <span class="section-note" id="phase-summary-note"></span>
       </div>
       <div class="pipeline" id="phase-pipeline"></div>
     </section>
 
-    <!-- 02. Interactive 15-Gate Scorecard Heatmap -->
+    <!-- 03. Interactive 15-Gate Scorecard Heatmap -->
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title"><span class="section-num">02</span> The 15-Gate Unification Scorecard</h2>
+        <h2 class="section-title"><span class="section-num">03</span> The 15-Gate Unification Scorecard</h2>
         <span class="section-note">FAIL in Group A or Group D kills the candidate · OPEN is never reported as PASS</span>
       </div>
       <div class="card">
@@ -1248,30 +1265,13 @@ sitemap: false
       </div>
     </section>
 
-    <!-- 03. Step 1 Calibration Matrix -->
+    <!-- 04. Step 1 Calibration Matrix -->
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title"><span class="section-num">03</span> Step 1 Calibrations (C01–C06 · Strictly Blind Dual Verification)</h2>
+        <h2 class="section-title"><span class="section-num">04</span> Step 1 Calibrations (C01–C06 · Strictly Blind Dual Verification)</h2>
         <span class="section-note">Method A and Method B run blind, then face a 4-pass hostile referee</span>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
-    </section>
-
-    <!-- 04. Milestone Timeline -->
-    <section class="section">
-      <div class="section-head">
-        <h2 class="section-title"><span class="section-num">04</span> Milestone Feed</h2>
-        <div class="pill-group" id="milestone-filters">
-          <button type="button" class="filter-pill active" data-mfilter="ALL">All</button>
-          <button type="button" class="filter-pill" data-mfilter="NEW">NEW Only</button>
-          <button type="button" class="filter-pill" data-mfilter="PROVED">PROVED</button>
-          <button type="button" class="filter-pill" data-mfilter="DERIVED">DERIVED</button>
-          <button type="button" class="filter-pill" data-mfilter="NUMERICAL">NUMERICAL</button>
-          <button type="button" class="filter-pill" data-mfilter="IN PROGRESS">IN PROGRESS</button>
-          <button type="button" class="filter-pill" data-mfilter="LEAN">Lean 4</button>
-        </div>
-      </div>
-      <div class="timeline" id="milestone-timeline"></div>
     </section>
 
     <!-- 05. Pre-Registered Predictions & RSI Telemetry -->
