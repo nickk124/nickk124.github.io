@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T21:35:46Z",
-  "generated_est": "2026-12-10 16:35:46 EST",
+  "generated_utc": "2026-12-10T21:49:20Z",
+  "generated_est": "2026-12-10 16:49:20 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
     "subtitle": "Unlisted live milestone ledger — dual independent derivations, 4-pass blind hostile refereeing, Lean 4 formalization",
     "current_phase_id": 3,
     "current_phase_label": "Phase 3 (Round 1 Closure & Round 2 Frontier Attacks Active)",
-    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems). 7 frontier papers unconditionally referee-ACCEPTed (P05 Lean 4 EFThedron/crossing, P20 Null-Cone QG kill, P14 Higher-Derivative/Fakeon/Nonlocal QG kill, P04 Postquantum Classical Gravity 2026 squeeze & point-local kill, P25 E₈/octonions/J_3(𝕆) exact algebraic audit, P13 Asymptotic Safety hidden Euclidean tachyonic ghost poles & UV BH entropy kill, P03 KKLT 30 + 1.16M beyond-LO audit; 6 candidate rows killed on Scorecard). P22 (Snyder NCQFT) is in Round 2 hostile refereeing; P18 (NCG + Mellin Zero-Sum No-Go) is cold-checking patched Method A for Round 2 refereeing; P01 (GWOSC O1–O4b SME), P02 (4D spinning gravity positivity), and P08 (String uniqueness bootstrap) have ALL completed blind Method B and are in reconciliation for 4-pass hostile refereeing!",
+    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems). 8 frontier papers unconditionally referee-ACCEPTed (P05 Lean 4 EFThedron/crossing, P20 Null-Cone QG kill, P14 Higher-Derivative/Fakeon/Nonlocal QG kill, P04 Postquantum Classical Gravity 2026 squeeze & point-local kill, P25 E₈/octonions/J_3(𝕆) exact algebraic audit, P13 Asymptotic Safety hidden Euclidean tachyonic ghost poles & UV BH entropy kill, P03 KKLT 30 + 1.16M beyond-LO audit, P22 Snyder exact-SO(1,3)-invariant NCQFT & gravity kill; 7 candidate rows killed on Scorecard). P18 (NCG + Exact Mellin Zero-Sum No-Go) is in Round 2 hostile refereeing; P08 (String uniqueness bootstrap) and P02 (4D spinning gravity positivity) are entering 4-pass hostile refereeing; P01 (GWOSC O1–O4b SME) is completing blind Method A vs B Tier-2 reconciliation!",
     "established": [
       "C06 (Standard Model 1-Generation Anomaly Cancellation) — REFEREE VERDICT: ACCEPT + LEAN 4 claimcheck PASS (claim.md, referee report, SMAnomalies.lean, lean_backtranslation.md): Dual blind verification (Method A: 82/82; Method B: 61/61) + 35 Lean 4 theorems (zero sorry, standard/zero axioms) independently audited via blind English back-translation (claimcheck).",
       "C01 (Critical Dimensions D=26, 10 & 10D Green–Schwarz Anomaly Cancellation dim G = 496) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 64/64 light-cone Fock Lorentz closure + A/A_{3/2}/L + 66-algebra scan; Method B: 125/125 BRST nilpotency + SO(10) skew-eigenvalues + full-rank E₈/D_16 root-system polynomial rings + unstrided 480^2 Weyl closure) + 38/38 hostile referee probes.",
@@ -22,16 +22,16 @@
       "P04 ([PROVED, computer-assisted; NEW] — Destroying the Transverse-Positivity Loophole & Falsifying Point-Local Covariant Postquantum Classical Gravity with 2026 Public Data) — UNCONDITIONAL REFEREE ACCEPT (POINT-LOCAL KILLED on Gate D11) (Paper, referee report): Blind dual verification (<0.06% match) + 2-round Devil's-Advocate referee prove D_2,scalar ≡ D_2,breath + 2 D_2,tensor and exact FLRW+fluid weakening ≤ 1.1545×, closing 2605.05375's transverse-positivity loophole by 10.0 decades via LVK O1–O4c1 Table 5; 100-digit Arb arithmetic falsifies r_C → 0 via Pedalino et al. (*Nature* 2026, 2507.21211) by 793×/75.5–84.5× (1.2× 10^6× vs LPF alone at nuclear scale); maps compact smeared polygon [15.3 nm, 1.70 mm]; catches 3 published CQ errors; pre-registers ET/BMV/MAQRO falsification thresholds (P04-A) in PREDICTIONS.md. Recorded in SCORECARD.md (D11=FAIL, E14=PASS) and GRAVEYARD.md.",
       "P25 ([PROVED, computer-assisted; KNOWN + NEW] — Exact Algebraic, Chirality & Dynamics Audit of E₈, Division-Algebraic, ℂℓ(6)/ℂℓ(10), J_3(𝕆), Sedenion & Spin(11,3) Unification) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (E₈ KILLED on Gates A1/A2/A3/A5/B6/B7; 3-Gen/QG Division-Algebra Proposals OBSTRUCTED on A1/B6/B7) (Paper, referee report): 100% exact rational/ℚ(i)/FLINT/Kac-cocycle dual verification across 16 opened primary papers (71/71 + 6/6 modules PASS): machine-proves Distler–Garibaldi (6,560 diagrams, 255 involutions, all 9 FS=-1 cases); kills Wilson (2210.06029), MDW (2204.05310, 5 ghost gluons + iota-refutation), Lisi (64+1,792 [Psi,Psi] terms), and gauged Spin(11,3) (30 mixed ghosts); proves orthogonal-frame SU(2)_{L/R} annihilation without fixing J_3(ℂ), [NEW] colinear-tripotent hypercharge anomaly impossibility (bigl[Tr(Y^{(k)}|_{W_a})bigr]=4I_3, det=64≠ 0 closing 2607.10833 §5.2), and [NEW] sharper Furey ℂℓ(6) Eq. 14/19 piecewise u_1→ d, e^-toν zero-transition no-go; honestly certifies Class IIa 1-gen internal kinematics (1611.09182, 2504.16465, 2606.15235, 2607.10833). Recorded in SCORECARD.md and GRAVEYARD.md.",
       "P13 ([PROVED, computer-assisted; NEW] — Hidden Euclidean Tachyonic Ghost Poles in 2025–2026 Lorentzian Spectral Asymptotic Safety 2507.22169/2606.19321, Form-Factor Kills & UV Black-Hole Entropy Obstruction) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (KILLED on Gates A2, A4, C9) (Paper, referee report): Dual strictly blind verification (50.2s + 51.9s, exit 0, 0 warnings) + 2-round hostile referee prove a [NEW] Herglotz/KK tachyon theorem & 30-digit Argument-Principle uniqueness (N=1.0, err 1.58e-30) revealing hidden Euclidean tachyonic ghost poles in BOTH flagship 2025–2026 Lorentzian spectral solutions (1.3311, 1.2496, 24298 M_Pl) with negative residues reproducing published Z_TT=1.6, Z_0=0.36, z_spec=1.486, breaking G_KLΓ^{(2)}=1, explaining both published a_C sign flips (2606.19321 Eq. (82) +3.7e-3 from -6.377e-3 & Sec. VI.D +7.1e-3), closing all iterations of 2507.22169 Eq. (C11) via nu_cont≥ 0, refuting 2606.19321 Sec. VI.E's f_gen, killing BMS/2009.06637/2007.00733 (Arb OS-RP), and confirming the d≥ 4 growing-box BH entropy obstruction (10^19x deficit at 1 M_odot). Recorded in SCORECARD.md and GRAVEYARD.md (#6).",
-      "P03 ([PROVED + DERIVED + NUMERICAL; KNOWN + NEW] — Beyond-Leading-Order Audit of All 30 2406.13751 + All 1,159,086 2612.06295 KKLT Candidate de Sitter Vacua) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (String Theory Gate B8 = OPEN) (Paper, referee report): Dual verification (Method B 52/52 PASS, 421.5s; patched Method A exit 0, 444.0s) + Round 2 referee probe (234.3s) prove 0 / 1,159,116 strict parametric control; full p=1 Schreyer DBI+CS +(13.3447)/((g_s M)^2) positive over-uplift drives 2612 Ex 1 into GV-curve #3 flop wall at ε≈ 1.28–1.29 and 0/30 survival on 2406; DBI-only -(2.4530)/((g_s M)^2) Generalized 718-Modulus Concavity kills 30/30 (2406) & 1,053,671 (90.91%, 2612) while 2612 Ex 1 survives as strictly-PD dS (+4.125e-21, failing DBI control 0.4123 & warping 0.3887); apples-to-apples α'-warping audit amplifies 2612 by 1.22–2.08x (267,757 > 0.3, Tier 5 0/1,159,086, 240627/30 full-WSI / 28/30 no-WSI). Recorded in SCORECARD.md."
+      "P03 ([PROVED + DERIVED + NUMERICAL; KNOWN + NEW] — Beyond-Leading-Order Audit of All 30 2406.13751 + All 1,159,086 2612.06295 KKLT Candidate de Sitter Vacua) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (String Theory Gate B8 = OPEN) (Paper, referee report): Dual verification (Method B 52/52 PASS, 421.5s; patched Method A exit 0, 444.0s) + Round 2 referee probe (234.3s) prove 0 / 1,159,116 strict parametric control; full p=1 Schreyer DBI+CS +(13.3447)/((g_s M)^2) positive over-uplift drives 2612 Ex 1 into GV-curve #3 flop wall at ε≈ 1.28–1.29 and 0/30 survival on 2406; DBI-only -(2.4530)/((g_s M)^2) Generalized 718-Modulus Concavity kills 30/30 (2406) & 1,053,671 (90.91%, 2612) while 2612 Ex 1 survives as strictly-PD dS (+4.125e-21, failing DBI control 0.4123 & warping 0.3887); apples-to-apples α'-warping audit amplifies 2612 by 1.22–2.08x (267,757 > 0.3, Tier 5 0/1,159,086, 240627/30 full-WSI / 28/30 no-WSI). Recorded in SCORECARD.md.",
+      "P22 ([PROVED, computer-assisted; KNOWN + NEW] — Exact-SO(1,3)-Invariant Snyder Noncommutative QFT & Gravity) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gates A1–A5, B6, B7, D11) (Paper, referee report): Opposite-signature blind dual verification ((+,-,-,-)46.6s vs (-,+,+,+)411.8s + 55-digit Arb + exact Fraction) confirms genuine single-particle Euclidean CPS evasion (xi_Snyder≡ 0) while fatally killing interacting Snyder QFT/gravity via Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or ImB_Snyder<0 above (m+M)^2), O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3), U(1) non-closure & scalar-QED Compton Ward failure, Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0, GNC kinetic collapse (45{,}947× at 1 g) + MICROSCOPE SUEP (1.04× 10^14×) + exact W(x_L,x_R) destroying 1307.0246, and zero spin-2 graviton. Recorded in SCORECARD.md and GRAVEYARD.md (#7)."
     ],
     "in_progress": [
-      "Referee Round 2 Active (2 Active):",
-      "P22: Snyder exact-SO(1,3)-invariant NCQFT & gravity — in Round 2 hostile refereeing (all D1–D4 fixed, both method_a & method_b cold exit 0)",
-      "P18: Connes–Chamseddine NCG vs PDG 2026 & tachyonic spin-2 ghost (+ Exact Mellin Zero-Sum No-Go) — all 4 Round 1 items fixed (method_bexit 0); cold-verifying patched method_a before Round 2 refereeing",
-      "Blind Method B Reconciliation → 4-Pass Hostile Refereeing (3 Ready Now!):",
-      "P01: GWOSC O1–O4b blinded anisotropic d=5,6,7,8 SME bounds + m_g + Table D52 39.48x & bilby_tgr audit — diagnosing Tier-2 d=5/7/8 discrepancy (Iron Law #3!) before refereeing",
-      "P02: Spinning & IR-finite D=4 gravitational positivity (Dirichlet walls, WGC, R^3/R⁴, Krein super-oscillation) — Method B COMPLETE (37/37 PASS, 62.9s), reconciling for 4-pass referee!",
-      "P08: String theory uniqueness & deformed amplitudes bootstrap — Method B COMPLETE (75.8s, 100% gap-free Arb proof!), reconciling for 4-pass referee!"
+      "Hostile Refereeing Active (3 Active):",
+      "P18: Connes–Chamseddine NCG vs PDG 2026 & tachyonic spin-2 ghost (+ Exact Mellin Zero-Sum No-Go) — in Round 2 hostile refereeing (both method_a & method_b cold exit 0)",
+      "P08: String theory uniqueness & deformed amplitudes bootstrap — reconciled Method A & B, launching 4-pass hostile referee!",
+      "P02: Spinning & IR-finite D=4 gravitational positivity (Dirichlet walls, WGC, R^3/R⁴, Krein super-oscillation) — reconciled Method A & B, launching 4-pass hostile referee!",
+      "Blind Method B Reconciliation (1 Active):",
+      "P01: GWOSC O1–O4b blinded anisotropic d=5,6,7,8 SME bounds + m_g + Table D52 39.48x & bilby_tgr audit — diagnosing Tier-2 d=5/7/8 discrepancy (Iron Law #3!) before 4-pass refereeing"
     ],
     "next_up": [
       "Close out Round 2 hostile refereeing and publish expert-checkable short papers for P03 (KKLT 30 + 1.16M), P18 (NCG + Mellin Zero-Sum No-Go), and P22 (Snyder NCQFT/gravity).",
@@ -81,20 +81,20 @@
     "calibrations_approved": 6,
     "calibrations_in_progress": 0,
     "calibrations_total": 6,
-    "gates_total": 195,
-    "gates_evaluated": 17,
+    "gates_total": 210,
+    "gates_evaluated": 25,
     "gates_pass": 2,
-    "gates_fail": 15,
+    "gates_fail": 23,
     "gates_partial": 0,
-    "gates_open": 178,
-    "candidates_total": 13,
+    "gates_open": 185,
+    "candidates_total": 14,
     "candidates_active": 7,
-    "candidates_killed": 6,
+    "candidates_killed": 7,
     "new_results_approved": 5,
-    "established_count": 13,
+    "established_count": 14,
     "lean_theorems_verified": 137,
     "lean_sorry_count": 0,
-    "graveyard_count": 7,
+    "graveyard_count": 9,
     "predictions_count": 2,
     "lib_modules_count": 1,
     "skills_cards_count": 2,
@@ -1797,10 +1797,140 @@
             "citation": ""
           }
         }
+      },
+      {
+        "id": "snyder-exact-so-1-3-invariant-ncqft-gravity-off-map-1",
+        "name": "Snyder Exact-SO(1,3)-Invariant NCQFT & Gravity (Off-Map #1)",
+        "status_note": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+        "killed": true,
+        "killed_by": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "D11"
+        ],
+        "counts": {
+          "pass": 0,
+          "fail": 8,
+          "open": 7,
+          "partial": 0
+        },
+        "cells": {
+          "A1": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+            "citation": ""
+          },
+          "A2": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+            "citation": ""
+          },
+          "A3": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+            "citation": ""
+          },
+          "A4": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+            "citation": ""
+          },
+          "A5": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+            "citation": ""
+          },
+          "B6": {
+            "status": "FAIL",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+            "citation": ""
+          },
+          "B7": {
+            "status": "FAIL",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+            "citation": ""
+          },
+          "B8": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C9": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C10": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D11": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1–A5, B6, B7, D11; genuine Euclidean single-particle CPS evasion xi_Snyder≡ 0): Lorentzian Loop Trilemma (δ^{-3/2} + e^{2eta_max} div. or 55-digit Arb ImB_Snyder<0); O(β^2) 2-pt translation break (+5/24, S_1=12I_1+4I_3); U(1) non-closure & scalar-QED Compton Ward failure; Maggiore-invariant bare-vertex g_2=-(5-2c_2)/32lambdaβ^2<0; GNC kinetic collapse (45{,}947× at 1 g), MICROSCOPE SUEP 1.04× 10^14×, & exact W(x_L,x_R) killing 1307.0246; zero spin-2 graviton (P22 Paper)",
+            "citation": ""
+          },
+          "D12": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D13": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E14": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E15": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          }
+        }
       }
     ]
   },
   "milestones": [
+    {
+      "id": "M011",
+      "date": "2026-12-10",
+      "phase": 3,
+      "tier": "major",
+      "title": "Ruled Out Exact-Lorentz-Invariant Snyder Noncommutative QFT & Gravity (Paper #8)",
+      "epistemic": "PROVED",
+      "novelty": "KNOWN + NEW",
+      "lean_verified": false,
+      "referee_approved": true,
+      "summary": "Unconditionally accepted after blind opposite-signature dual verification ((+,-,-,-) vs (-,+,+,+), 55-digit Arb, exact Fraction) and hostile referee audit: proved that while Snyder spacetime genuinely evades 1-loop Lorentz-violation percolation for single particles, curved dS4/AdS4 non-associative momentum composition kills the interacting theory across five independent fronts: a Lorentzian Loop Trilemma (horizon/boost divergence or 55-digit certified negative 1-loop cross section), universal O(beta^2) 2-point translation failure (and missed UV/IR mixing inside S1), U(1) gauge non-closure and scalar-QED Compton Ward failure, Maggiore-invariant wrong-sign tree EFT positivity, geodesic normal-coordinate macroscopic kinetic collapse (45,947x at 1 g; 10^14x vs MICROSCOPE), and zero spin-2 graviton.",
+      "tags": [
+        "NEW Paper #8",
+        "Off-Map Candidate Killed",
+        "Gates A1-A5/B6/B7/D11 FAIL",
+        "Referee Accepted"
+      ]
+    },
     {
       "id": "M010",
       "date": "2026-12-10",
@@ -2026,6 +2156,14 @@
     },
     {
       "id": "G06",
+      "title": "7. Snyder Exact-SO(1,3)-Invariant Noncommutative QFT & Gravity (Off-Map #1) — KILLED (Gates A1–A5, B6, B7, D11)",
+      "date": "",
+      "idea": "Killing test: Although single-particle Euclidean propagation genuinely evades CPS (xi_Snyder ≡ 0), curved dS_4/AdS_4 non-associative momentum composition fatally breaks the interacting theory: Lorentzian loops face a trilemma (δ^{-3/2} horizon + e^{2eta_max} boost divergence, or 55-digit Arb negative curved-measure cross section ImB_Snyder<0 above (m+M)^2); 1-loop 2-pt translation symmetry fails at O(β^2) across all S_1, S_2, S_3 (+5/24, S_1=12I_1+4I_3); 5D Thomas precession breaks U(1) closure and scalar-QED Compton Ward invariance; Maggiore-invariant bare-vertex φ^4 has g_2 = -(5-2c_2)/32lambdaβ^2 < 0; GNC collapses macroscopic kinetic energy (45{,}947× at 1 g), excludes MICROSCOPE SUEP by 1.04× 10^14×, and carries exact W(x_L, x_R) destroying 1307.0246; and 2-cyclicity yields zero spin-2 graviton.",
+      "decisive_test": "See evidence pointer.",
+      "evidence": "P22 Short Paper | Method A | Method B | Referee ACCEPT"
+    },
+    {
+      "id": "G07",
       "title": "5. 3-Generation Division-Algebraic / J_3(𝕆) / ℂℓ(6) / Sedenion QG Proposals (1806.09450, 1910.08395, 2006.16265v2, 2104.01786, 2409.17948v2, 2607.18450v3, 2609.10569) — KILLED as 3-Gen/QG Theory (Gates A1, B6, B7; A2/A5 if Spin(11,3) gauged)",
       "date": "",
       "idea": "Killing test: Zero models define a 4D quantum action or massless spin-2 graviton (and gauging Spin(11,3) as 4D YM incurs 30 mixed + 3 Lorentz ghosts); in J_3(𝕆)_{ℂ}, orthogonal Jordan frames annihilate SU(2)_{L/R} even without fixing J_3(ℂ) while colinear tripotents (2607.10833 §5.2) overlap (dim=24<48) and forbid any nonzero anomaly-free U(1)_Y ∈ mathfrak{u}(1)^3 (bigl[Tr(Y^{(k)}|_{W_a})bigr]=4I_3, det=64≠ 0); inside Furey's own ℂℓ(6) Eq. (14)/Eq. (19) piecewise classes, every u_1→ d and e^-→nu_1,2,3 vanishes identically; Furey–Hughes (2409.17948v2) yields exotic (3,2,-5/6) + 4-to-1+ nonlinear collapse; Furey (2607.18450v3) omits the top quark; Gresnigt (2609.10569) breaks Spin(10) chirality omega_10 (9.7980) with 928 unused dims. *(1-generation internal kinematics in 1611.09182, 2504.16465, 2606.15235, 2607.10833 survives 100% cleanly within its stated algebraic scope.)*",
@@ -2033,12 +2171,20 @@
       "evidence": "P25 Short Paper | Method A | Method B | Referee ACCEPT"
     },
     {
-      "id": "G07",
+      "id": "G08",
       "title": "6. Asymptotic Safety / Quantum Einstein Gravity (FRG, 1996–2026 Realizations incl. arXiv:2507.22169, arXiv:2606.19321) — KILLED (Gates A2, A4, C9)",
       "date": "",
       "idea": "UV-complete 4D quantum gravity as an ordinary local QFT controlled by a non-Gaussian renormalization-group fixed point (Weinberg 1979), realized in finite curvature truncations (0901.2984), nonlocal form factors (2007.00733, 2009.06637), or 2025–2026 Lorentzian spectral FRG flows (2507.22169, 2606.19321).",
       "decisive_test": "Killing test: Our [NEW] Herglotz/Kramers–Kronig Tachyon Theorem + 30-digit Argument Principle + exact nu_cont≥ 0 all-iterations proof reveal hidden Euclidean tachyonic ghost poles in BOTH flagship 2025–2026 Lorentzian spectral solutions (1.3311, 1.2496, 24298 M_Pl), with negative residues reproducing published Z_TT=1.6, Z_0=0.36, z_spec=1.486, breaking G_KLΓ^{(2)}=1 with a sign flip, and explaining both a_C sign flips (2606.19321 Eq. (82) +3.7e-3 & Sec. VI.D +7.1e-3); BMS has complex/tachyonic spin-2 poles, 2009.06637 has a 50% spacelike cut, 2007.00733 fails Optical Theorem & Arb OS-RP, and any local d≥ 4 CFT UV fixed point violates BH entropy even in a growing Schwarzschild box (S_CFTpropto S_BH^{3/4}, 1.54–4.16× 10^19 deficit at 1 M_odot).",
       "evidence": "P13 Short Paper | Method A | Method B | Referee ACCEPT"
+    },
+    {
+      "id": "G09",
+      "title": "7. Snyder Exact-SO(1,3)-Invariant Noncommutative QFT & Gravity (Off-Map #1) — KILLED (Gates A1–A5, B6, B7, D11)",
+      "date": "",
+      "idea": "Killing test: Although single-particle Euclidean propagation genuinely evades CPS (xi_Snyder ≡ 0), curved dS_4/AdS_4 non-associative momentum composition fatally breaks the interacting theory: Lorentzian loops face a trilemma (δ^{-3/2} horizon + e^{2eta_max} boost divergence, or 55-digit Arb negative curved-measure cross section ImB_Snyder<0 above (m+M)^2); 1-loop 2-pt translation symmetry fails at O(β^2) across all S_1, S_2, S_3 (+5/24, S_1=12I_1+4I_3); 5D Thomas precession breaks U(1) closure and scalar-QED Compton Ward invariance; Maggiore-invariant bare-vertex φ^4 has g_2 = -(5-2c_2)/32lambdaβ^2 < 0; GNC collapses macroscopic kinetic energy (45{,}947× at 1 g), excludes MICROSCOPE SUEP by 1.04× 10^14×, and carries exact W(x_L, x_R) destroying 1307.0246; and 2-cyclicity yields zero spin-2 graviton.",
+      "decisive_test": "See evidence pointer.",
+      "evidence": "P22 Short Paper | Method A | Method B | Referee ACCEPT"
     }
   ],
   "predictions": [
@@ -2107,8 +2253,8 @@
       "exists": true,
       "total": 26,
       "open": 14,
-      "in_progress": 5,
-      "resolved": 7
+      "in_progress": 4,
+      "resolved": 8
     }
   },
   "journal_latest": {
@@ -2117,6 +2263,11 @@
     "highlights": []
   },
   "recent_log": [
+    {
+      "date": "2026-12-10",
+      "actor": "Coordinator",
+      "text": "P22 (Paper #8) UNCONDITIONAL REFEREE ACCEPT (Off-Map #1 KILLED on Gates A1–A5, B6, B7, D11) — Published auditing Snyder exact-SO(1,3)-invariant NCQFT & gravity across opposite signatures (46.6s + 411.8s + 55-digit Arb): genuine Euclidean single-particle CPS evasion (xi_Snyder≡ 0), fatally killed by Lorentzian Loop Trilemma (ImB_Snyder<0), O(β^2) 2-pt translation break (S_1=12I_1+4I_3), U(1) non-closure & scalar-QED Compton Ward failure, Maggiore-invariant g_2<0, GNC kinetic collapse (45{,}947× at 1 g) + MICROSCOPE SUEP (1.04× 10^14×) + exact W(x_L, x_R), and zero spin-2 graviton. Added to SCORECARD.md and GRAVEYARD.md (#7)."
+    },
     {
       "date": "2026-12-10",
       "actor": "Coordinator",
@@ -2171,11 +2322,6 @@
       "date": "2026-12-10",
       "actor": "Coordinator — C03",
       "text": "Dual blind verification of graviton scattering as double copy of Yang-Mills PASSED (Method A: 39/39 4D spinor-helicity KLT=Hodges for n=4,5,6, Weinberg soft limit, simple poles to 100 digits; Method B: 65/65 covariant general-D Feynman BCJ vs. two independent L_EH expansions in D=4,5 + full h⊕ Boplusφ N=0 SUGRA to 50 digits). Dispatched to 4-pass referee_v2."
-    },
-    {
-      "date": "2026-12-10",
-      "actor": "Coordinator — C02",
-      "text": "Dual blind verification of Type II 4-graviton amplitude & low-energy ζ(3)R⁴ expansion PASSED (Method A: 50/50 worldsheet + t_8 t_8 R⁴ = 768 J_0 + D=10/11/24 spinning vs scalar unitarity; Method B: 27/27 open-string KLT + direct 2D quadrature to 5.9× 10^-16 + 75-digit expansion + Regge α(t)=2+α' t/2). Dispatched to 4-pass referee_v2."
     }
   ]
 }
