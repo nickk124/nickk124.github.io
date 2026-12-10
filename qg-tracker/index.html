@@ -1177,7 +1177,7 @@ sitemap: false
         <div class="meta-strip">
           <span class="phase-pill" id="phase-pill">Phase —</span>
           <span id="meta-updated">Status date: —</span>
-          <span id="meta-synced">Synced UTC: —</span>
+          <span id="meta-synced">Synced EST: —</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1418,7 +1418,8 @@ sitemap: false
         document.getElementById("prog-subtitle").textContent = data.program.subtitle;
         document.getElementById("phase-pill").textContent = data.program.current_phase_label;
         document.getElementById("meta-updated").textContent = "Ledger date: " + data.status_last_updated;
-        document.getElementById("meta-synced").textContent = "Synced UTC: " + data.generated_utc;
+        var syncedLabel = data.generated_est ? data.generated_est : data.generated_utc;
+        document.getElementById("meta-synced").textContent = "Synced EST: " + syncedLabel;
         document.getElementById("phase-summary-note").textContent = data.program.current_phase_summary;
 
         var gCount = data.kpis.graveyard_count + " killed";
