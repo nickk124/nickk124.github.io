@@ -1,0 +1,2030 @@
+---
+layout: none
+sitemap: false
+---
+{% raw %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <title>QFT + Gravity Unification · Live Research Log</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230076df'/%3E%3Cpath d='M16 48 L32 14 L48 48' stroke='%23ffffff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0076df;
+      --accent-dark: #00369f;
+      --accent-soft: rgba(0, 118, 223, 0.09);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --emerald-border: rgba(5, 150, 105, 0.35);
+      --crimson: #dc2626;
+      --crimson-soft: rgba(220, 38, 38, 0.10);
+      --crimson-border: rgba(220, 38, 38, 0.35);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.35);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.11);
+      --violet-border: rgba(124, 58, 237, 0.35);
+      --open-bg: #f1f5f9;
+      --open-stripe: rgba(100, 116, 139, 0.09);
+      --open-text: #64748b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --bg-muted: #1e293b;
+      --surface: #111827;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --emerald-border: rgba(16, 185, 129, 0.45);
+      --crimson: #f87171;
+      --crimson-soft: rgba(248, 113, 113, 0.16);
+      --crimson-border: rgba(248, 113, 113, 0.45);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --amber-border: rgba(251, 191, 36, 0.42);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --violet-border: rgba(167, 139, 250, 0.42);
+      --open-bg: #1e293b;
+      --open-stripe: rgba(148, 163, 184, 0.11);
+      --open-text: #94a3b8;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    h1.page-title {
+      margin: 0 0 6px;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .page-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 720px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+    }
+
+    .btn-graveyard {
+      border-color: var(--crimson-border);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .btn-graveyard:hover {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 98px;
+    }
+
+    .kpi-card.clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .kpi-card.clickable:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .kpi-value.accent { color: var(--accent); }
+    .kpi-value.emerald { color: var(--emerald); }
+    .kpi-value.crimson { color: var(--crimson); }
+    .kpi-value.violet { color: var(--violet); }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .mini-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--bg-muted);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 7px;
+      display: flex;
+    }
+
+    .mini-bar-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Phase Stepper Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .phase-node {
+      position: relative;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .phase-node.completed {
+      border-color: var(--emerald-border);
+      background: var(--surface);
+    }
+
+    .phase-node.active {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .phase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .phase-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .phase-node.active .phase-code { color: var(--accent); }
+    .phase-node.completed .phase-code { color: var(--emerald); }
+
+    .phase-status-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .phase-status-tag.COMPLETED { background: var(--emerald-soft); color: var(--emerald); }
+    .phase-status-tag.ACTIVE { background: var(--accent-soft); color: var(--accent); }
+    .phase-status-tag.UPCOMING { background: var(--bg-muted); color: var(--text-muted); }
+
+    .phase-title {
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .phase-detail {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-pass, .badge-proved, .badge-approved, .badge-verified {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .badge-derived, .badge-active, .badge-new {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(0, 118, 223, 0.30);
+    }
+
+    .badge-numerical, .badge-partial, .badge-inprogress, .badge-pending {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .badge-fail, .badge-killed, .badge-lethal {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: var(--crimson-border);
+    }
+
+    .badge-lean {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-color: var(--violet-border);
+    }
+
+    .badge-open, .badge-known, .badge-infra, .badge-dispatched {
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    /* Scorecard Heatmap */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gate-preview-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      min-height: 40px;
+    }
+
+    .gate-preview-code {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .gate-preview-text {
+      color: var(--text-secondary);
+    }
+
+    .heatmap-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    table.heatmap {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 960px;
+      font-size: 12.5px;
+    }
+
+    table.heatmap th, table.heatmap td {
+      padding: 5px 4px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.heatmap tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.heatmap th.group-head {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 8px 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-left: 1px solid var(--border);
+    }
+
+    table.heatmap th.group-head.lethal-group {
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    table.heatmap th.cand-col-head {
+      text-align: left;
+      padding: 8px 14px;
+      background: var(--bg-subtle);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      min-width: 245px;
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      border-right: 1px solid var(--border);
+    }
+
+    table.heatmap th.gate-col-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 3px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      vertical-align: bottom;
+      min-width: 44px;
+      transition: background 0.12s ease;
+    }
+
+    table.heatmap th.gate-col-head:hover,
+    table.heatmap th.gate-col-head.col-hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    table.heatmap th.gate-col-head .gate-short {
+      display: block;
+      font-family: var(--sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+
+    table.heatmap th.group-start,
+    table.heatmap td.group-start {
+      border-left: 1px solid var(--border);
+    }
+
+    table.heatmap.highlight-lethal td.lethal-col,
+    table.heatmap.highlight-lethal th.lethal-col {
+      background: rgba(220, 38, 38, 0.035);
+    }
+
+    table.heatmap td.cand-name-cell {
+      text-align: left;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      border-right: 1px solid var(--border);
+    }
+
+    .cand-row-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 3px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    table.heatmap tr.killed-row td.cand-name-cell {
+      color: var(--text-muted);
+    }
+
+    table.heatmap td.cell-td {
+      padding: 4px 3px;
+      transition: background 0.12s ease;
+    }
+
+    table.heatmap td.cell-td.col-hover {
+      background: var(--accent-soft);
+    }
+
+    .gate-tile {
+      width: 38px;
+      height: 32px;
+      margin: 0 auto;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .gate-tile:hover {
+      transform: scale(1.08);
+      border-color: var(--accent);
+    }
+
+    .gate-tile.selected {
+      box-shadow: 0 0 0 2.5px var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .gate-tile.status-OPEN {
+      background-color: var(--open-bg);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 4px,
+        var(--open-stripe) 4px,
+        var(--open-stripe) 8px
+      );
+      color: var(--open-text);
+      border-color: var(--border);
+      font-weight: 500;
+    }
+
+    .gate-tile.status-PASS {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    .gate-tile.status-FAIL {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--crimson);
+    }
+
+    .gate-tile.status-FAIL.is-lethal {
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .gate-tile.status-PARTIAL {
+      background: var(--amber);
+      color: #ffffff;
+      border-color: var(--amber);
+    }
+
+    /* Evidence Inspector */
+    .inspector {
+      margin-top: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 18px;
+    }
+
+    .inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .inspector-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .inspector-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .file-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .file-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Calibrations Grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .cal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cal-id {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cal-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      margin: 4px 0 3px;
+    }
+
+    .cal-target {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+
+    .cal-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    .cal-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .cal-check-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Milestone Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid var(--border);
+      margin-left: 8px;
+    }
+
+    .milestone-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .milestone-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 18px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .milestone-item.is-killed::before { background: var(--crimson); }
+    .milestone-item.is-proved::before { background: var(--emerald); }
+
+    .milestone-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .milestone-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .milestone-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 5px;
+    }
+
+    .milestone-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Two-column lower grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+
+    /* Predictions Table */
+    table.pred-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.pred-table th, table.pred-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.pred-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .empty-state {
+      padding: 20px 18px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    /* RSI Panel */
+    .rsi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .rsi-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+
+    .rsi-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .rsi-box-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .rsi-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .rsi-list li {
+      padding: 3px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .rsi-list li:first-child {
+      border-top: none;
+    }
+
+    .log-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12.5px;
+    }
+
+    .log-list li {
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .log-list li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .log-date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    /* Graveyard Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 480px;
+      max-width: 94vw;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .grave-card {
+      border: 1px solid var(--crimson-border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+    }
+
+    .grave-card h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--crimson);
+    }
+
+    .grave-row {
+      font-size: 12.5px;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+    }
+
+    .grave-row strong {
+      color: var(--text);
+    }
+
+    /* Footer Epistemic Legend */
+    .epistemic-footer {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .cal-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 18px 14px 56px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .pipeline { grid-template-columns: 1fr; }
+      .cal-grid { grid-template-columns: 1fr; }
+      .inspector-grid { grid-template-columns: 1fr; }
+      .rsi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          <span>UNLISTED LIVE LEDGER · NOINDEX · QG UNIFICATION OBSERVATORY</span>
+        </div>
+        <h1 class="page-title" id="prog-title">QFT + Gravity Unification · Live Research Log</h1>
+        <p class="page-subtitle" id="prog-subtitle">Loading live research telemetry…</p>
+        <div class="meta-strip">
+          <span class="phase-pill" id="phase-pill">Phase —</span>
+          <span id="meta-updated">Status date: —</span>
+          <span id="meta-synced">Synced UTC: —</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-graveyard" id="btn-open-graveyard">
+          <span>Graveyard</span>
+          <span class="badge badge-killed" id="graveyard-btn-count">0 killed</span>
+        </button>
+        <button type="button" class="btn" id="btn-refresh" title="Reload data.json">Refresh</button>
+        <button type="button" class="btn" id="btn-theme" title="Toggle Light/Dark theme">Dark Mode</button>
+      </div>
+    </header>
+
+    <!-- KPI Telemetry Strip -->
+    <section class="kpi-grid" id="kpi-grid" aria-label="Program KPIs"></section>
+
+    <!-- 01. Research Frontier Pipeline -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">01</span> Research Frontier Roadmap</h2>
+        <span class="section-note" id="phase-summary-note"></span>
+      </div>
+      <div class="pipeline" id="phase-pipeline"></div>
+    </section>
+
+    <!-- 02. Interactive 15-Gate Scorecard Heatmap -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">02</span> The 15-Gate Unification Scorecard</h2>
+        <span class="section-note">FAIL in Group A or Group D kills the candidate · OPEN is never reported as PASS</span>
+      </div>
+      <div class="card">
+        <div class="controls-bar">
+          <div class="pill-group" id="cand-filters">
+            <button type="button" class="filter-pill active" data-filter="ALL">All Candidates</button>
+            <button type="button" class="filter-pill" data-filter="ACTIVE">Active</button>
+            <button type="button" class="filter-pill" data-filter="KILLED">Killed</button>
+          </div>
+          <div class="pill-group" style="align-items: center;">
+            <label class="toggle-label">
+              <input type="checkbox" id="toggle-lethal" checked>
+              <span>Highlight Lethal Gates (A &amp; D)</span>
+            </label>
+            <span class="badge badge-pass">✓ PASS</span>
+            <span class="badge badge-fail">✕ FAIL</span>
+            <span class="badge badge-partial">◐ PARTIAL</span>
+            <span class="badge badge-open">· OPEN</span>
+          </div>
+        </div>
+
+        <div class="gate-preview-bar" id="gate-preview-bar">
+          <span class="gate-preview-code">15 GATES</span>
+          <span class="gate-preview-text">Hover any column header (A1–E15) to inspect the gate criterion, or click any heatmap tile for full evidence.</span>
+        </div>
+
+        <div class="heatmap-scroll">
+          <table class="heatmap highlight-lethal" id="scorecard-table"></table>
+        </div>
+
+        <div class="inspector" id="gate-inspector">
+          <div class="inspector-header">
+            <div class="inspector-title">Gate Evidence Inspector</div>
+            <span class="badge badge-open">Select a cell above</span>
+          </div>
+          <div style="font-size:13px; color:var(--text-muted);">
+            Click any (Candidate, Gate) cell in the heatmap to view its exact gate requirement, epistemic certification, citation, and verification artifact paths.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Step 1 Calibration Matrix -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">03</span> Step 1 Calibrations (C01–C06 · Strictly Blind Dual Verification)</h2>
+        <span class="section-note">Method A and Method B run blind, then face a 4-pass hostile referee</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </section>
+
+    <!-- 04. Milestone Timeline -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">04</span> Milestone Feed</h2>
+        <div class="pill-group" id="milestone-filters">
+          <button type="button" class="filter-pill active" data-mfilter="ALL">All</button>
+          <button type="button" class="filter-pill" data-mfilter="NEW">NEW Only</button>
+          <button type="button" class="filter-pill" data-mfilter="PROVED">PROVED</button>
+          <button type="button" class="filter-pill" data-mfilter="DERIVED">DERIVED</button>
+          <button type="button" class="filter-pill" data-mfilter="NUMERICAL">NUMERICAL</button>
+          <button type="button" class="filter-pill" data-mfilter="IN PROGRESS">IN PROGRESS</button>
+          <button type="button" class="filter-pill" data-mfilter="LEAN">Lean 4</button>
+        </div>
+      </div>
+      <div class="timeline" id="milestone-timeline"></div>
+    </section>
+
+    <!-- 05. Pre-Registered Predictions & RSI Telemetry -->
+    <section class="section two-col">
+      <div>
+        <div class="section-head">
+          <h2 class="section-title"><span class="section-num">05</span> Pre-Registered Predictions</h2>
+          <span class="section-note">Logged prior to data comparison</span>
+        </div>
+        <div class="card" id="predictions-panel"></div>
+
+        <div class="section-head" style="margin-top: 24px;">
+          <h2 class="section-title"><span class="section-num">06</span> Killed Ideas · The Graveyard</h2>
+          <button type="button" class="btn btn-graveyard" id="btn-open-graveyard-2">Open Drawer</button>
+        </div>
+        <div class="card" id="graveyard-inline"></div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <h2 class="section-title"><span class="section-num">07</span> RSI &amp; Formalization Telemetry</h2>
+          <span class="section-note">Compounding lib/, skills/ &amp; Lean 4</span>
+        </div>
+        <div class="card" id="rsi-panel"></div>
+      </div>
+    </section>
+
+    <!-- Epistemic Standards Legend -->
+    <footer class="epistemic-footer">
+      <div class="legend-row">
+        <strong>Epistemic Standards:</strong>
+        <span class="legend-item"><span class="badge badge-proved">PROVED</span> Rigorous / Lean 4 theorem (0 sorry)</span>
+        <span class="legend-item"><span class="badge badge-derived">DERIVED</span> Dual-verified + 4-pass referee</span>
+        <span class="legend-item"><span class="badge badge-numerical">NUMERICAL</span> Converged SDP / quadrature</span>
+        <span class="legend-item"><span class="badge badge-inprogress">IN PROGRESS</span> Active computation / review</span>
+        <span class="legend-item"><span class="badge badge-open">OPEN</span> Untested (never reported as PASS)</span>
+        <span class="legend-item"><span class="badge badge-killed">KILLED</span> Falsified by decisive test</span>
+        <span class="legend-item"><span class="badge badge-new">NEW</span> Original vs <span class="badge badge-known">KNOWN</span> literature</span>
+      </div>
+      <div>
+        Unlisted scientific ledger generated from workspace markdown files via <code>tools/sync_site.py</code>. Strictly excluded from site navigation, search indexing, and public sitemaps.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Graveyard Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="graveyard-drawer" aria-label="Graveyard of Dead Ideas">
+    <div class="drawer-head">
+      <h3 class="drawer-title">
+        <span>The Graveyard</span>
+        <span class="badge badge-killed" id="drawer-count-badge">0 killed</span>
+      </h3>
+      <button type="button" class="btn" id="btn-close-graveyard">Close (Esc)</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <script>
+    (function () {
+      var STATE = {
+        data: null,
+        candFilter: "ALL",
+        milestoneFilter: "ALL",
+        highlightLethal: true,
+        selectedCell: null
+      };
+
+      function esc(str) {
+        if (str === null || str === undefined) { return ""; }
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function badgeClassFor(val) {
+        var u = String(val || "").toUpperCase();
+        if (u === "PASS" || u === "PROVED" || u === "APPROVED" || u === "REFEREE_APPROVED" || u === "VERIFIED" || u === "COMPLETE") {
+          return "badge-proved";
+        }
+        if (u === "DERIVED" || u === "NEW" || u === "ACTIVE") {
+          return "badge-derived";
+        }
+        if (u === "NUMERICAL" || u === "PARTIAL" || u === "IN PROGRESS" || u === "IN_PROGRESS" || u === "IN_REVIEW" || u === "PENDING") {
+          return "badge-inprogress";
+        }
+        if (u === "FAIL" || u === "FAILED" || u === "KILLED" || u === "REJECTED" || u === "LETHAL") {
+          return "badge-killed";
+        }
+        if (u === "LEAN" || u === "LEAN 4") {
+          return "badge-lean";
+        }
+        return "badge-open";
+      }
+
+      function formatStatusLabel(val) {
+        return String(val || "OPEN").replace(/_/g, " ");
+      }
+
+      function initTheme() {
+        var saved = null;
+        try { saved = window.localStorage.getItem("qg_tracker_theme"); } catch (e) {}
+        if (saved === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+        updateThemeButton();
+      }
+
+      function updateThemeButton() {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        var btn = document.getElementById("btn-theme");
+        if (btn) {
+          btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+        }
+      }
+
+      function toggleTheme() {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          try { window.localStorage.setItem("qg_tracker_theme", "light"); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          try { window.localStorage.setItem("qg_tracker_theme", "dark"); } catch (e) {}
+        }
+        updateThemeButton();
+      }
+
+      function openDrawer() {
+        document.getElementById("drawer-backdrop").classList.add("open");
+        document.getElementById("graveyard-drawer").classList.add("open");
+      }
+
+      function closeDrawer() {
+        document.getElementById("drawer-backdrop").classList.remove("open");
+        document.getElementById("graveyard-drawer").classList.remove("open");
+      }
+
+      function renderHeader(data) {
+        document.getElementById("prog-title").textContent = data.program.title;
+        document.getElementById("prog-subtitle").textContent = data.program.subtitle;
+        document.getElementById("phase-pill").textContent = data.program.current_phase_label;
+        document.getElementById("meta-updated").textContent = "Ledger date: " + data.status_last_updated;
+        document.getElementById("meta-synced").textContent = "Synced UTC: " + data.generated_utc;
+        document.getElementById("phase-summary-note").textContent = data.program.current_phase_summary;
+
+        var gCount = data.kpis.graveyard_count + " killed";
+        document.getElementById("graveyard-btn-count").textContent = gCount;
+        document.getElementById("drawer-count-badge").textContent = gCount;
+      }
+
+      function renderKpis(data) {
+        var k = data.kpis;
+        var calPct = k.calibrations_total > 0 ? Math.round((k.calibrations_approved / k.calibrations_total) * 100) : 0;
+        var passPct = k.gates_total > 0 ? (k.gates_pass / k.gates_total) * 100 : 0;
+        var failPct = k.gates_total > 0 ? (k.gates_fail / k.gates_total) * 100 : 0;
+
+        var html = ""
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-label">Calibrations (C01–C06)</div>'
+          + '  <div class="kpi-value accent">' + k.calibrations_approved + ' / ' + k.calibrations_total + '</div>'
+          + '  <div class="kpi-sub">' + k.calibrations_in_progress + ' dual-blind in flight</div>'
+          + '  <div class="mini-bar"><div class="mini-bar-seg" style="width:' + calPct + '%;background:var(--emerald);"></div></div>'
+          + '</div>'
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-label">Scorecard Gates</div>'
+          + '  <div class="kpi-value">' + k.gates_evaluated + ' / ' + k.gates_total + '</div>'
+          + '  <div class="kpi-sub">P:' + k.gates_pass + ' · F:' + k.gates_fail + ' · O:' + k.gates_open + '</div>'
+          + '  <div class="mini-bar">'
+          + '    <div class="mini-bar-seg" style="width:' + passPct.toFixed(1) + '%;background:var(--emerald);"></div>'
+          + '    <div class="mini-bar-seg" style="width:' + failPct.toFixed(1) + '%;background:var(--crimson);"></div>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-label">NEW Approved Results</div>'
+          + '  <div class="kpi-value emerald">' + k.new_results_approved + '</div>'
+          + '  <div class="kpi-sub">' + k.established_count + ' established total</div>'
+          + '</div>'
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-label">Lean 4 Theorems</div>'
+          + '  <div class="kpi-value violet">' + k.lean_theorems_verified + '</div>'
+          + '  <div class="kpi-sub">0 sorry · ' + esc(data.rsi.lean.toolchain.replace("leanprover/lean4:", "")) + '</div>'
+          + '</div>'
+          + '<div class="kpi-card clickable" id="kpi-graveyard-card" title="Open Killed Ideas Drawer">'
+          + '  <div class="kpi-label">Graveyard (Killed)</div>'
+          + '  <div class="kpi-value crimson">' + k.graveyard_count + '</div>'
+          + '  <div class="kpi-sub">' + k.candidates_killed + ' candidates eliminated →</div>'
+          + '</div>'
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-label">RSI &amp; Corpus</div>'
+          + '  <div class="kpi-value">' + k.lib_modules_count + ' · ' + k.skills_cards_count + '</div>'
+          + '  <div class="kpi-sub">lib · skills · ' + k.papers_indexed_count + ' papers</div>'
+          + '</div>';
+
+        document.getElementById("kpi-grid").innerHTML = html;
+        var gCard = document.getElementById("kpi-graveyard-card");
+        if (gCard) {
+          gCard.addEventListener("click", openDrawer);
+        }
+      }
+
+      function renderPipeline(data) {
+        var html = "";
+        data.phases.forEach(function (p) {
+          var cls = "phase-node " + p.status.toLowerCase();
+          html += ''
+            + '<div class="' + cls + '">'
+            + '  <div class="phase-top">'
+            + '    <span class="phase-code">' + esc(p.code) + '</span>'
+            + '    <span class="phase-status-tag ' + esc(p.status) + '">' + esc(p.status) + '</span>'
+            + '  </div>'
+            + '  <div class="phase-title">' + esc(p.title) + '</div>'
+            + '  <div class="phase-detail">' + esc(p.detail) + '</div>'
+            + '</div>';
+        });
+        document.getElementById("phase-pipeline").innerHTML = html;
+      }
+
+      function renderScorecard(data) {
+        var sc = data.scorecard;
+        var table = document.getElementById("scorecard-table");
+        if (STATE.highlightLethal) {
+          table.classList.add("highlight-lethal");
+        } else {
+          table.classList.remove("highlight-lethal");
+        }
+
+        // Map gate id -> metadata and group start
+        var gateMeta = {};
+        var groupStarts = {};
+        sc.groups.forEach(function (grp) {
+          if (grp.gates && grp.gates.length > 0) {
+            groupStarts[grp.gates[0]] = true;
+          }
+        });
+        sc.gates.forEach(function (g) {
+          gateMeta[g.id] = g;
+        });
+
+        // Update filter button counts
+        var totalC = sc.candidates.length;
+        var killedC = sc.candidates.filter(function (c) { return c.killed; }).length;
+        var activeC = totalC - killedC;
+        var filterBtns = document.querySelectorAll("#cand-filters .filter-pill");
+        for (var i = 0; i < filterBtns.length; i++) {
+          var f = filterBtns[i].getAttribute("data-filter");
+          if (f === "ALL") { filterBtns[i].textContent = "All (" + totalC + ")"; }
+          if (f === "ACTIVE") { filterBtns[i].textContent = "Active (" + activeC + ")"; }
+          if (f === "KILLED") { filterBtns[i].textContent = "Killed (" + killedC + ")"; }
+        }
+
+        // Filter rows
+        var rows = sc.candidates.filter(function (c) {
+          if (STATE.candFilter === "ACTIVE") { return !c.killed; }
+          if (STATE.candFilter === "KILLED") { return c.killed; }
+          return true;
+        });
+
+        // Build thead
+        var thead = '<thead><tr><th class="cand-col-head" rowspan="2">Candidate Program</th>';
+        sc.groups.forEach(function (grp) {
+          var cls = "group-head" + (grp.lethal ? " lethal-group" : "");
+          var suffix = grp.lethal ? " · LETHAL" : "";
+          thead += '<th class="' + cls + '" colspan="' + grp.gates.length + '">'
+            + esc(grp.id + ": " + grp.name + suffix) + '</th>';
+        });
+        thead += '</tr><tr>';
+        sc.gates.forEach(function (g) {
+          var cls = "gate-col-head"
+            + (groupStarts[g.id] ? " group-start" : "")
+            + (g.lethal ? " lethal-col" : "");
+          thead += '<th class="' + cls + '" data-gate="' + esc(g.id) + '" title="' + esc(g.description) + '">'
+            + esc(g.id) + '<span class="gate-short">' + esc(g.short) + '</span></th>';
+        });
+        thead += '</tr></thead>';
+
+        // Build tbody
+        var tbody = '<tbody>';
+        if (rows.length === 0) {
+          tbody += '<tr><td colspan="16" style="padding:22px;color:var(--text-muted);text-align:center;">No candidates match this filter.</td></tr>';
+        } else {
+          rows.forEach(function (cand) {
+            var rowCls = cand.killed ? "killed-row" : "";
+            var statusTag = cand.killed
+              ? '<span class="badge badge-killed">KILLED (' + esc(cand.killed_by.join(", ")) + ')</span>'
+              : '<span class="badge badge-open">' + cand.counts.pass + 'P · ' + cand.counts.fail + 'F · ' + cand.counts.open + 'O</span>';
+
+            tbody += '<tr class="' + rowCls + '"><td class="cand-name-cell">'
+              + '<div>' + esc(cand.name) + '</div>'
+              + '<div class="cand-row-meta"><span>' + esc(cand.status_note || "Pending") + '</span>' + statusTag + '</div>'
+              + '</td>';
+
+            sc.gates.forEach(function (g) {
+              var cell = cand.cells[g.id] || { status: "OPEN", epistemic: "OPEN", evidence: "Pending" };
+              var tdCls = "cell-td"
+                + (groupStarts[g.id] ? " group-start" : "")
+                + (g.lethal ? " lethal-col" : "");
+              var sym = "·";
+              if (cell.status === "PASS") { sym = "✓"; }
+              else if (cell.status === "FAIL") { sym = "✕"; }
+              else if (cell.status === "PARTIAL") { sym = "◐"; }
+
+              var isSel = STATE.selectedCell
+                && STATE.selectedCell.candId === cand.id
+                && STATE.selectedCell.gateId === g.id;
+
+              var tileCls = "gate-tile status-" + cell.status
+                + (g.lethal ? " is-lethal" : "")
+                + (isSel ? " selected" : "");
+
+              tbody += '<td class="' + tdCls + '" data-gate="' + esc(g.id) + '">'
+                + '<button type="button" class="' + tileCls + '" '
+                + 'data-cand="' + esc(cand.id) + '" data-gate="' + esc(g.id) + '" '
+                + 'aria-label="' + esc(cand.name + " " + g.id + " " + cell.status) + '">'
+                + sym + '</button></td>';
+            });
+            tbody += '</tr>';
+          });
+        }
+        tbody += '</tbody>';
+
+        table.innerHTML = thead + tbody;
+
+        // Wire hover column highlighting & gate preview
+        function setHoverGate(gid) {
+          var allCols = table.querySelectorAll("[data-gate]");
+          for (var j = 0; j < allCols.length; j++) {
+            if (gid && allCols[j].getAttribute("data-gate") === gid) {
+              allCols[j].classList.add("col-hover");
+            } else {
+              allCols[j].classList.remove("col-hover");
+            }
+          }
+          var bar = document.getElementById("gate-preview-bar");
+          if (gid && gateMeta[gid]) {
+            var gm = gateMeta[gid];
+            var lethalBadge = gm.lethal ? ' <span class="badge badge-lethal">LETHAL GATE</span>' : '';
+            bar.innerHTML = '<span class="gate-preview-code">' + esc(gm.id) + '</span>'
+              + lethalBadge
+              + '<span class="gate-preview-text">' + esc(gm.description) + '</span>';
+          }
+        }
+
+        var heads = table.querySelectorAll("th.gate-col-head");
+        for (var h = 0; h < heads.length; h++) {
+          heads[h].addEventListener("mouseenter", function () {
+            setHoverGate(this.getAttribute("data-gate"));
+          });
+          heads[h].addEventListener("mouseleave", function () {
+            setHoverGate(null);
+          });
+        }
+
+        var tiles = table.querySelectorAll(".gate-tile");
+        for (var t = 0; t < tiles.length; t++) {
+          tiles[t].addEventListener("mouseenter", function () {
+            setHoverGate(this.getAttribute("data-gate"));
+          });
+          tiles[t].addEventListener("mouseleave", function () {
+            setHoverGate(null);
+          });
+          tiles[t].addEventListener("click", function () {
+            var cid = this.getAttribute("data-cand");
+            var gid = this.getAttribute("data-gate");
+            STATE.selectedCell = { candId: cid, gateId: gid };
+            var allTiles = table.querySelectorAll(".gate-tile.selected");
+            for (var x = 0; x < allTiles.length; x++) {
+              allTiles[x].classList.remove("selected");
+            }
+            this.classList.add("selected");
+            renderInspector(cid, gid);
+          });
+        }
+
+        // Default select first cell on initial load for immediate clarity
+        if (!STATE.selectedCell && rows.length > 0 && sc.gates.length > 0) {
+          STATE.selectedCell = { candId: rows[0].id, gateId: sc.gates[0].id };
+          var firstTile = table.querySelector('.gate-tile[data-cand="' + rows[0].id + '"][data-gate="' + sc.gates[0].id + '"]');
+          if (firstTile) { firstTile.classList.add("selected"); }
+          renderInspector(rows[0].id, sc.gates[0].id);
+        } else if (STATE.selectedCell) {
+          renderInspector(STATE.selectedCell.candId, STATE.selectedCell.gateId);
+        }
+      }
+
+      function renderInspector(candId, gateId) {
+        var data = STATE.data;
+        if (!data) { return; }
+        var cand = null;
+        var gate = null;
+        data.scorecard.candidates.forEach(function (c) { if (c.id === candId) { cand = c; } });
+        data.scorecard.gates.forEach(function (g) { if (g.id === gateId) { gate = g; } });
+        if (!cand || !gate) { return; }
+
+        var cell = cand.cells[gate.id] || { status: "OPEN", epistemic: "OPEN", evidence: "Pending", files: [], citation: "" };
+        var lethalTag = gate.lethal ? '<span class="badge badge-lethal">GROUP ' + esc(gate.group) + ' · LETHAL</span>' : '<span class="badge badge-open">GROUP ' + esc(gate.group) + '</span>';
+
+        var filesHtml = "";
+        if (cell.files && cell.files.length > 0) {
+          filesHtml = '<div class="file-chips">';
+          cell.files.forEach(function (f) {
+            filesHtml += '<span class="file-chip">' + esc(f) + '</span>';
+          });
+          filesHtml += '</div>';
+        }
+
+        var citeHtml = cell.citation ? '<div style="margin-top:6px;font-family:var(--mono);font-size:11.5px;color:var(--text-muted);">Ref: ' + esc(cell.citation) + '</div>' : '';
+
+        var html = ''
+          + '<div class="inspector-header">'
+          + '  <div class="inspector-title">' + esc(cand.name) + ' × ' + esc(gate.id) + ' (' + esc(gate.short) + ')</div>'
+          + '  <div class="pill-group">'
+          +      lethalTag
+          + '    <span class="badge ' + badgeClassFor(cell.status) + '">GATE: ' + esc(cell.status) + '</span>'
+          + '    <span class="badge ' + badgeClassFor(cell.epistemic) + '">' + esc(cell.epistemic) + '</span>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="inspector-grid">'
+          + '  <div>'
+          + '    <div class="inspector-label">Gate Requirement (' + esc(gate.group_name) + ')</div>'
+          + '    <div>' + esc(gate.description) + '</div>'
+          + '  </div>'
+          + '  <div>'
+          + '    <div class="inspector-label">Current Evidence &amp; Verification Status</div>'
+          + '    <div>' + esc(cell.evidence) + '</div>'
+          +      citeHtml
+          +      filesHtml
+          + '  </div>'
+          + '</div>';
+
+        document.getElementById("gate-inspector").innerHTML = html;
+      }
+
+      function renderCalibrations(data) {
+        var html = "";
+        data.calibrations.forEach(function (c) {
+          var maFiles = c.method_a.artifact_count > 0 ? " (" + c.method_a.artifact_count + " files)" : "";
+          var mbFiles = c.method_b.artifact_count > 0 ? " (" + c.method_b.artifact_count + " files)" : "";
+
+          html += ''
+            + '<div class="cal-card">'
+            + '  <div>'
+            + '    <div class="cal-head">'
+            + '      <span class="cal-id">' + esc(c.id) + '</span>'
+            + '      <span class="badge ' + badgeClassFor(c.status) + '">' + esc(formatStatusLabel(c.status)) + '</span>'
+            + '    </div>'
+            + '    <div class="cal-title">' + esc(c.short_title) + '</div>'
+            + '    <div class="cal-target">' + esc(c.target) + '</div>'
+            + '  </div>'
+            + '  <div class="cal-checks">'
+            + '    <div class="cal-check-row">'
+            + '      <span class="cal-check-label" title="' + esc(c.method_a.label) + '">A: ' + esc(c.method_a.label) + '</span>'
+            + '      <span class="badge ' + badgeClassFor(c.method_a.status) + '">' + esc(c.method_a.status) + maFiles + '</span>'
+            + '    </div>'
+            + '    <div class="cal-check-row">'
+            + '      <span class="cal-check-label" title="' + esc(c.method_b.label) + '">B: ' + esc(c.method_b.label) + '</span>'
+            + '      <span class="badge ' + badgeClassFor(c.method_b.status) + '">' + esc(c.method_b.status) + mbFiles + '</span>'
+            + '    </div>'
+            + '    <div class="cal-check-row">'
+            + '      <span class="cal-check-label">4-Pass Blind Referee</span>'
+            + '      <span class="badge ' + badgeClassFor(c.referee.status) + '">' + esc(formatStatusLabel(c.referee.status)) + '</span>'
+            + '    </div>'
+            + '  </div>'
+            + '</div>';
+        });
+        document.getElementById("cal-grid").innerHTML = html;
+      }
+
+      function renderMilestones(data) {
+        var f = STATE.milestoneFilter;
+        var items = data.milestones.filter(function (m) {
+          if (f === "ALL") { return true; }
+          if (f === "NEW") { return m.novelty === "NEW"; }
+          if (f === "LEAN") { return !!m.lean_verified; }
+          return String(m.epistemic || "").toUpperCase() === f;
+        });
+
+        var el = document.getElementById("milestone-timeline");
+        if (items.length === 0) {
+          el.innerHTML = '<div class="empty-state"><strong>No milestones match filter "' + esc(f) + '" yet.</strong>As dual-verified calibrations, Round 1–2 frontier derivations, and Lean 4 proofs pass hostile refereeing, they appear here automatically via <code>tools/sync_site.py</code>.</div>';
+          return;
+        }
+
+        var html = "";
+        items.forEach(function (m) {
+          var itemCls = "milestone-item";
+          if (m.epistemic === "KILLED") { itemCls += " is-killed"; }
+          if (m.epistemic === "PROVED") { itemCls += " is-proved"; }
+
+          var badges = '<span class="badge ' + badgeClassFor(m.epistemic) + '">' + esc(m.epistemic) + '</span>';
+          if (m.novelty) {
+            badges += ' <span class="badge ' + badgeClassFor(m.novelty) + '">' + esc(m.novelty) + '</span>';
+          }
+          if (m.referee_approved) {
+            badges += ' <span class="badge badge-approved">REFEREE APPROVED</span>';
+          }
+          if (m.lean_verified) {
+            badges += ' <span class="badge badge-lean">LEAN 4 VERIFIED</span>';
+          }
+
+          var filesHtml = "";
+          if (m.files && m.files.length > 0) {
+            filesHtml = '<div class="file-chips">';
+            m.files.forEach(function (fp) {
+              filesHtml += '<span class="file-chip">' + esc(fp) + '</span>';
+            });
+            filesHtml += '</div>';
+          }
+
+          html += ''
+            + '<div class="' + itemCls + '">'
+            + '  <div class="milestone-top">'
+            + '    <div class="milestone-meta">'
+            + '      <strong>' + esc(m.id) + '</strong> · ' + esc(m.date) + ' · Phase ' + esc(m.phase)
+            + '    </div>'
+            + '    <div class="pill-group">' + badges + '</div>'
+            + '  </div>'
+            + '  <h3 class="milestone-title">' + esc(m.title) + '</h3>'
+            + '  <p class="milestone-summary">' + esc(m.summary) + '</p>'
+            +    filesHtml
+            + '</div>';
+        });
+        el.innerHTML = html;
+      }
+
+      function renderPredictions(data) {
+        var el = document.getElementById("predictions-panel");
+        if (!data.predictions || data.predictions.length === 0) {
+          el.innerHTML = ''
+            + '<div class="empty-state">'
+            + '  <strong>0 pre-registered predictions logged yet (Phase 0/1 in progress)</strong>'
+            + '  Every quantitative prediction differing from SM + GR EFT will be timestamped in <code>PREDICTIONS.md</code> with value, uncertainty, named experiment, and required sensitivity <em>strictly before</em> comparing with experimental data. Zero post-hoc fitting or numerology.'
+            + '</div>';
+          return;
+        }
+
+        var html = '<div style="overflow-x:auto;"><table class="pred-table"><thead><tr>'
+          + '<th>ID</th><th>Observable</th><th>Prediction</th><th>Experiment</th><th>Status</th>'
+          + '</tr></thead><tbody>';
+        data.predictions.forEach(function (p) {
+          html += '<tr>'
+            + '<td style="font-family:var(--mono);font-weight:700;">' + esc(p.id) + '</td>'
+            + '<td>' + esc(p.observable) + '<div style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">' + esc(p.date) + '</div></td>'
+            + '<td style="font-family:var(--mono);">' + esc(p.value) + '</td>'
+            + '<td>' + esc(p.experiment) + '<div style="font-size:11px;color:var(--text-muted);">' + esc(p.sensitivity) + '</div></td>'
+            + '<td><span class="badge ' + badgeClassFor(p.status) + '">' + esc(p.status) + '</span></td>'
+            + '</tr>';
+        });
+        html += '</tbody></table></div>';
+        el.innerHTML = html;
+      }
+
+      function renderGraveyard(data) {
+        var entries = data.graveyard || [];
+        var killedCands = data.scorecard.candidates.filter(function (c) { return c.killed; });
+
+        var drawerHtml = "";
+        if (entries.length === 0 && killedCands.length === 0) {
+          drawerHtml = ''
+            + '<div class="empty-state">'
+            + '  <strong>0 ideas killed so far</strong>'
+            + '  Honest science rule: every candidate theory, mechanism, or conjecture that fails a decisive check gets a permanent 3-part autopsy here — (1) The Idea, (2) The Exact Killing Test, and (3) Verified Code / Proof Pointer. A precise account of why something fails is a result.'
+            + '</div>';
+        } else {
+          if (killedCands.length > 0) {
+            drawerHtml += '<div style="margin-bottom:14px;"><div class="inspector-label">Candidates Killed by Lethal Gates (A / D)</div>';
+            killedCands.forEach(function (kc) {
+              drawerHtml += '<div class="grave-card"><h4>' + esc(kc.name) + '</h4>'
+                + '<div class="grave-row"><strong>Killed by:</strong> ' + esc(kc.killed_by.join(", ")) + '</div>'
+                + '<div class="grave-row"><strong>Note:</strong> ' + esc(kc.status_note) + '</div></div>';
+            });
+            drawerHtml += '</div>';
+          }
+          entries.forEach(function (g) {
+            drawerHtml += '<div class="grave-card">'
+              + '<h4>' + esc(g.id + " · " + g.title) + (g.date ? ' <span style="font-weight:400;font-size:11.5px;color:var(--text-muted);">(' + esc(g.date) + ')</span>' : '') + '</h4>'
+              + '<div class="grave-row"><strong>1. The Idea:</strong> ' + esc(g.idea) + '</div>'
+              + '<div class="grave-row"><strong>2. Decisive Killing Test:</strong> ' + esc(g.decisive_test) + '</div>'
+              + '<div class="grave-row"><strong>3. Verified Evidence:</strong> ' + esc(g.evidence) + '</div>'
+              + '</div>';
+          });
+        }
+
+        document.getElementById("drawer-body").innerHTML = drawerHtml;
+
+        var inlineEl = document.getElementById("graveyard-inline");
+        if (entries.length === 0 && killedCands.length === 0) {
+          inlineEl.innerHTML = ''
+            + '<div class="empty-state">'
+            + '  <strong>Graveyard feed active · 0 falsified ideas logged</strong>'
+            + '  Sourced directly from <code>GRAVEYARD.md</code> and lethal Group A/D failures in <code>SCORECARD.md</code>.'
+            + '</div>';
+        } else {
+          inlineEl.innerHTML = drawerHtml;
+        }
+      }
+
+      function renderRsi(data) {
+        var r = data.rsi;
+        var libHtml = "";
+        if (r.lib_modules.length === 0) {
+          libHtml = "<li>None yet</li>";
+        } else {
+          r.lib_modules.forEach(function (m) {
+            libHtml += '<li><code>' + esc(m.name) + '</code> — ' + esc(m.summary) + '</li>';
+          });
+        }
+
+        var skillsHtml = "";
+        if (r.skills_cards.length === 0) {
+          skillsHtml = "<li>None yet</li>";
+        } else {
+          r.skills_cards.forEach(function (s) {
+            skillsHtml += '<li><code>' + esc(s.name) + '</code></li>';
+          });
+        }
+
+        var leanHtml = "";
+        if (r.lean.files.length === 0) {
+          leanHtml = '<li>Toolchain <code>' + esc(r.lean.toolchain) + '</code> initialized; 0 formal theorems proved yet (starter stub excluded).</li>';
+        } else {
+          r.lean.files.forEach(function (lf) {
+            leanHtml += '<li><code>' + esc(lf.name) + '</code> — ' + lf.count + ' theorems (' + (lf.verified ? 'verified' : lf.sorry_count + ' sorry') + ')</li>';
+          });
+        }
+
+        var logHtml = "";
+        if (data.recent_log && data.recent_log.length > 0) {
+          logHtml = '<div style="margin-top:14px;"><div class="inspector-label">Recent Agent Log (LOG.md)</div><ul class="log-list">';
+          data.recent_log.slice(0, 5).forEach(function (item) {
+            logHtml += '<li><span class="log-date">' + esc(item.date) + '</span><strong>[' + esc(item.actor) + ']</strong> ' + esc(item.text) + '</li>';
+          });
+          logHtml += '</ul></div>';
+        }
+
+        var journalHtml = "";
+        if (data.journal_latest && data.journal_latest.title) {
+          journalHtml = '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">'
+            + '<div class="inspector-label">Latest Strategic Journal Entry (JOURNAL.md)</div>'
+            + '<div style="font-weight:600;font-size:13px;margin-bottom:5px;">' + esc(data.journal_latest.title) + '</div>';
+          if (data.journal_latest.highlights && data.journal_latest.highlights.length > 0) {
+            journalHtml += '<ul class="rsi-list">';
+            data.journal_latest.highlights.forEach(function (h) {
+              journalHtml += '<li>• ' + esc(h) + '</li>';
+            });
+            journalHtml += '</ul>';
+          }
+          journalHtml += '</div>';
+        }
+
+        var html = ''
+          + '<div class="rsi-grid">'
+          + '  <div class="rsi-box">'
+          + '    <div class="rsi-box-head"><span class="rsi-box-title">lib/ Verified Modules</span><span class="badge badge-derived">' + r.lib_modules.length + '</span></div>'
+          + '    <ul class="rsi-list">' + libHtml + '</ul>'
+          + '  </div>'
+          + '  <div class="rsi-box">'
+          + '    <div class="rsi-box-head"><span class="rsi-box-title">skills/ Distilled Cards</span><span class="badge badge-derived">' + r.skills_cards.length + '</span></div>'
+          + '    <ul class="rsi-list">' + skillsHtml + '</ul>'
+          + '  </div>'
+          + '  <div class="rsi-box">'
+          + '    <div class="rsi-box-head"><span class="rsi-box-title">Lean 4 Formalizations</span><span class="badge badge-lean">' + r.lean.theorems_verified + ' proved</span></div>'
+          + '    <ul class="rsi-list">' + leanHtml + '</ul>'
+          + '  </div>'
+          + '  <div class="rsi-box">'
+          + '    <div class="rsi-box-head"><span class="rsi-box-title">Primary Literature &amp; Map</span><span class="badge badge-open">' + r.literature.total_indexed + ' docs</span></div>'
+          + '    <ul class="rsi-list">'
+          + '      <li>Foundational PDFs: <strong>' + r.literature.foundational_pdfs + '</strong></li>'
+          + '      <li>2022–2026 Frontier Extracts: <strong>' + r.literature.frontier_texts + '</strong></li>'
+          + '      <li>PROBLEMS.md Sub-Problems: <strong>' + (r.problems.exists ? r.problems.total : "Pending Phase 2") + '</strong></li>'
+          + '    </ul>'
+          + '  </div>'
+          + '</div>'
+          + journalHtml
+          + logHtml;
+
+        document.getElementById("rsi-panel").innerHTML = html;
+      }
+
+      function renderAll(data) {
+        STATE.data = data;
+        renderHeader(data);
+        renderKpis(data);
+        renderPipeline(data);
+        renderScorecard(data);
+        renderCalibrations(data);
+        renderMilestones(data);
+        renderPredictions(data);
+        renderGraveyard(data);
+        renderRsi(data);
+      }
+
+      function loadData() {
+        var url = "./data.json?v=" + new Date().getTime();
+        fetch(url)
+          .then(function (resp) {
+            if (!resp.ok) { throw new Error("HTTP " + resp.status); }
+            return resp.json();
+          })
+          .then(function (json) {
+            renderAll(json);
+          })
+          .catch(function (err) {
+            document.getElementById("prog-subtitle").textContent = "Failed to load data.json (" + err.message + "). Serve over HTTP or check qg-tracker/data.json.";
+          });
+      }
+
+      function bindControls() {
+        document.getElementById("btn-theme").addEventListener("click", toggleTheme);
+        document.getElementById("btn-refresh").addEventListener("click", loadData);
+        document.getElementById("btn-open-graveyard").addEventListener("click", openDrawer);
+        document.getElementById("btn-open-graveyard-2").addEventListener("click", openDrawer);
+        document.getElementById("btn-close-graveyard").addEventListener("click", closeDrawer);
+        document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape") { closeDrawer(); }
+        });
+
+        var cBtns = document.querySelectorAll("#cand-filters .filter-pill");
+        for (var i = 0; i < cBtns.length; i++) {
+          cBtns[i].addEventListener("click", function () {
+            for (var j = 0; j < cBtns.length; j++) { cBtns[j].classList.remove("active"); }
+            this.classList.add("active");
+            STATE.candFilter = this.getAttribute("data-filter");
+            if (STATE.data) { renderScorecard(STATE.data); }
+          });
+        }
+
+        document.getElementById("toggle-lethal").addEventListener("change", function () {
+          STATE.highlightLethal = !!this.checked;
+          if (STATE.data) { renderScorecard(STATE.data); }
+        });
+
+        var mBtns = document.querySelectorAll("#milestone-filters .filter-pill");
+        for (var k = 0; k < mBtns.length; k++) {
+          mBtns[k].addEventListener("click", function () {
+            for (var j = 0; j < mBtns.length; j++) { mBtns[j].classList.remove("active"); }
+            this.classList.add("active");
+            STATE.milestoneFilter = this.getAttribute("data-mfilter");
+            if (STATE.data) { renderMilestones(STATE.data); }
+          });
+        }
+      }
+
+      initTheme();
+      bindControls();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
+{% endraw %}
