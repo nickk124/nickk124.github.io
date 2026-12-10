@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T20:34:02Z",
-  "generated_est": "2026-12-10 15:34:02 EST",
+  "generated_utc": "2026-12-10T20:35:29Z",
+  "generated_est": "2026-12-10 15:35:29 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
@@ -1803,7 +1803,7 @@
       "date": "2026-12-10",
       "phase": 3,
       "tier": "major",
-      "title": "Ruled Out E8 Single-Algebra & 3-Generation Division-Algebra Gravity Proposals (Papers #5)",
+      "title": "Ruled Out E8 Single-Algebra & 3-Generation Division-Algebra Gravity Proposals (Paper #5)",
       "epistemic": "PROVED",
       "novelty": "KNOWN + NEW",
       "lean_verified": false,
