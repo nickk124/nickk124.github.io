@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T18:38:28Z",
-  "generated_est": "2026-12-10 13:38:28 EST",
+  "generated_utc": "2026-12-10T18:45:19Z",
+  "generated_est": "2026-12-10 13:45:19 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
     "subtitle": "Unlisted live milestone ledger — dual independent derivations, 4-pass blind hostile refereeing, Lean 4 formalization",
     "current_phase_id": 2,
     "current_phase_label": "Phase 2 (Round 1 Frontier Attacks Active)",
-    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems audited via blind claimcheck). 8 specialized Round 1 subagents (P01, P02, P03, P04, P05, P14, P18, P20) are executing live frontier calculations from [PROBLEMS.md](file:///playpen-shared/nick/physics/PROBLEMS.md).",
+    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems audited via blind claimcheck). 8 specialized Round 1 subagents (P01, P02, P03, P04, P05, P14, P18, P20) are executing live frontier calculations from PROBLEMS.md.",
     "established": [
-      "C06 (Standard Model 1-Generation Anomaly Cancellation) — REFEREE VERDICT: ACCEPT + LEAN 4 claimcheck PASS ([claim.md](file:///playpen-shared/nick/physics/calibration/C06/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C06/referee/report.md), [SMAnomalies.lean](file:///playpen-shared/nick/physics/lean_project/PhysicsFormalization/SMAnomalies.lean), [lean_backtranslation.md](file:///playpen-shared/nick/physics/calibration/C06/referee/lean_backtranslation.md)): Dual blind verification (Method A: 82/82; Method B: 61/61) + 35 Lean 4 theorems (zero sorry, standard/zero axioms) independently audited via blind English back-translation (claimcheck).",
-      "C01 (Critical Dimensions D=26, 10 & 10D Green–Schwarz Anomaly Cancellation dim G = 496) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C01/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C01/referee/report.md)): Dual blind verification (Method A: 64/64 light-cone Fock Lorentz closure + \\hat{A}/\\hat{A}_{3/2}/L + 66-algebra scan; Method B: 125/125 BRST nilpotency + SO(10) skew-eigenvalues + full-rank E₈/D_{16} root-system polynomial rings + unstrided 480^2 Weyl closure) + 38/38 hostile referee probes.",
-      "C05 (Hawking Temperature & Strominger–Vafa Microstates S = A/(4G)) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C05/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C05/referee/report.md)): Dual blind verification (Method A: 57/57 Euclidean/Christoffel + 10D→5D KK SUGRA + Cardy; Method B: 50/50 Parikh–Wilczek WKB + 5D Sen AdS_2× S^3 attractor proving v_1=\\frac{1}{4}v_2 + 300-digit polar Bessel Rademacher matching exact 349-digit d_k(N) to 1.89× 10^{-258}) + independent irrational-moduli & k=4, N=300 referee probes.",
-      "C04 (One-Loop Quantum Correction to Newton's Potential, +41/(10π)) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C04/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C04/referee/report.md)): Dual blind verification (Method A: 35/35 covariant harmonic-gauge diagrams with continuous α \\in ℝ, catching 5 primary-source LaTeX typos; Method B: 25/25 on-shell 2-graviton KLT unitarity cut + blind 2D S^2 quadrature + spin 0,1/2,1 universality) + 25/25 hostile referee probes (including irrational (m_1=\\sqrt{3}, m_2=e) blind extraction, 2PM light-bending \\frac{15π}{4}(GM/b)^2, and SM γ + 3ν shifts \\frac{137}{30π}).",
-      "C03 (Graviton Scattering as Double Copy of Gluon Scattering) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C03/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C03/referee/report.md)): Dual blind verification (Method A: 39/39 4D spinor-helicity KLT=Hodges for n=4,5,6, Weinberg soft limit, simple poles to 100 digits; Method B: 65/65 covariant general-D Feynman BCJ vs. two independent \\mathcal{L}_{\\text{EH}} expansions in D=4,5 + full h\\oplus B\\oplus\\phi 𝒩=0 SUGRA to 50 digits) + 60-digit cross-method phase+magnitude match and full 13/13 \\mathcal{L}_3 & 35/35 \\mathcal{L}_4 mutation probes.",
-      "C02 (Type II Tree-Level Four-Graviton Amplitude & ζ(3) R⁴ Expansion) — REFEREE VERDICT: ACCEPT ([claim.md](file:///playpen-shared/nick/physics/calibration/C02/claim.md), [referee report](file:///playpen-shared/nick/physics/calibration/C02/referee/report.md)): Dual blind verification (Method A: 51/51 worldsheet Virasoro–Shapiro + t_8 t_8 R⁴ = 768 J_0 + exact-integer D=10/11/23/24/25 unitarity across \\ell=0,2,4; Method B: 27/27 open-string KLT squaring + direct 2D quadrature to 5.9× 10^{-16} + 75-digit expansion + Regge trajectory α(t)=2+\\frac{α'}{2}t) + independent non-factorized 10D graviton referee probe.",
-      "P05 ([NEW, PROVED] — First Lean 4 Formalization of Dispersive S-Matrix Positivity, EFThedron & Unbounded-Spin 4D EFT Crossing Bounds) — UNCONDITIONAL REFEREE ACCEPT + 2-STAGE BLIND claimcheck PASS ([Paper](file:///playpen-shared/nick/physics/papers/P05_lean4_dispersive_positivity.md), [DispersivePositivity.lean](file:///playpen-shared/nick/physics/lean_project/PhysicsFormalization/DispersivePositivity.lean), [referee report](file:///playpen-shared/nick/physics/problems/P05/referee/report.md)): 102 public Lean 4 theorems (508 compiled constants, pure Init, 0 sorry, strictly [propext, Classical.choice, Quot.sound]), proving the arbitrary-k× k Hankel/shifted-Stieltjes EFThedron cone and unbounded-spin Caron-Huot–Van Duong crossing bounds -\\frac{519}{50} = -10.38 ≤ g_3 M^2/g_2 ≤ 3 across all J \\in 2\\mathbb{N}, bracketed by a Lean-verified 4-state spinning witness at -10.365726.",
-      "P20 ([NEW, PROVED + COMPUTER-ASSISTED] — Independent Audit & Kill of Chandrasekaran's Dec 9, 2026 Null-Cone Gravity 2611.34924v4) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gate A1 / K5) ([Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md), [referee report](file:///playpen-shared/nick/physics/problems/P20/referee/report.md)): Blind dual-method confirmation of all 4 continuum/rank/gluing obstructions (2611.36695v1, 2611.40520v1) + 2 NEW proofs on v4: (i) non-perturbative internal contradiction between Sec. 4.4/4.6 and Sec. 5.2 on |\\Omega_{\\mathscr A}\\rangle across all Gaussian widths (Arb \\log_{10}\\Pr ≤ -108.60, 10^{-377.23} at s=100, N=200), and (ii) logical circularity of bfent:ads-joint-probability (v1–v4 Sec. 5.4) via Riemann unconditional summability + Hagedorn counterexample. Recorded in SCORECARD.md (A1=FAIL) and GRAVEYARD.md."
+      "C06 (Standard Model 1-Generation Anomaly Cancellation) — REFEREE VERDICT: ACCEPT + LEAN 4 claimcheck PASS (claim.md, referee report, SMAnomalies.lean, lean_backtranslation.md): Dual blind verification (Method A: 82/82; Method B: 61/61) + 35 Lean 4 theorems (zero sorry, standard/zero axioms) independently audited via blind English back-translation (claimcheck).",
+      "C01 (Critical Dimensions D=26, 10 & 10D Green–Schwarz Anomaly Cancellation dim G = 496) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 64/64 light-cone Fock Lorentz closure + \\hat{A}/\\hat{A}_{3/2}/L + 66-algebra scan; Method B: 125/125 BRST nilpotency + SO(10) skew-eigenvalues + full-rank E₈/D_{16} root-system polynomial rings + unstrided 480^2 Weyl closure) + 38/38 hostile referee probes.",
+      "C05 (Hawking Temperature & Strominger–Vafa Microstates S = A/(4G)) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 57/57 Euclidean/Christoffel + 10D→5D KK SUGRA + Cardy; Method B: 50/50 Parikh–Wilczek WKB + 5D Sen AdS_2× S^3 attractor proving v_1=\\frac{1}{4}v_2 + 300-digit polar Bessel Rademacher matching exact 349-digit d_k(N) to 1.89× 10^{-258}) + independent irrational-moduli & k=4, N=300 referee probes.",
+      "C04 (One-Loop Quantum Correction to Newton's Potential, +41/(10π)) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 35/35 covariant harmonic-gauge diagrams with continuous α \\in ℝ, catching 5 primary-source LaTeX typos; Method B: 25/25 on-shell 2-graviton KLT unitarity cut + blind 2D S^2 quadrature + spin 0,1/2,1 universality) + 25/25 hostile referee probes (including irrational (m_1=\\sqrt{3}, m_2=e) blind extraction, 2PM light-bending \\frac{15π}{4}(GM/b)^2, and SM γ + 3ν shifts \\frac{137}{30π}).",
+      "C03 (Graviton Scattering as Double Copy of Gluon Scattering) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 39/39 4D spinor-helicity KLT=Hodges for n=4,5,6, Weinberg soft limit, simple poles to 100 digits; Method B: 65/65 covariant general-D Feynman BCJ vs. two independent \\mathcal{L}_{\\text{EH}} expansions in D=4,5 + full h\\oplus B\\oplus\\phi 𝒩=0 SUGRA to 50 digits) + 60-digit cross-method phase+magnitude match and full 13/13 \\mathcal{L}_3 & 35/35 \\mathcal{L}_4 mutation probes.",
+      "C02 (Type II Tree-Level Four-Graviton Amplitude & ζ(3) R⁴ Expansion) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 51/51 worldsheet Virasoro–Shapiro + t_8 t_8 R⁴ = 768 J_0 + exact-integer D=10/11/23/24/25 unitarity across \\ell=0,2,4; Method B: 27/27 open-string KLT squaring + direct 2D quadrature to 5.9× 10^{-16} + 75-digit expansion + Regge trajectory α(t)=2+\\frac{α'}{2}t) + independent non-factorized 10D graviton referee probe.",
+      "P05 ([NEW, PROVED] — First Lean 4 Formalization of Dispersive S-Matrix Positivity, EFThedron & Unbounded-Spin 4D EFT Crossing Bounds) — UNCONDITIONAL REFEREE ACCEPT + 2-STAGE BLIND claimcheck PASS (Paper, DispersivePositivity.lean, referee report): 102 public Lean 4 theorems (508 compiled constants, pure Init, 0 sorry, strictly [propext, Classical.choice, Quot.sound]), proving the arbitrary-k× k Hankel/shifted-Stieltjes EFThedron cone and unbounded-spin Caron-Huot–Van Duong crossing bounds -\\frac{519}{50} = -10.38 ≤ g_3 M^2/g_2 ≤ 3 across all J \\in 2\\mathbb{N}, bracketed by a Lean-verified 4-state spinning witness at -10.365726.",
+      "P20 ([NEW, PROVED + COMPUTER-ASSISTED] — Independent Audit & Kill of Chandrasekaran's Dec 9, 2026 Null-Cone Gravity 2611.34924v4) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gate A1 / K5) (Paper, referee report): Blind dual-method confirmation of all 4 continuum/rank/gluing obstructions (2611.36695v1, 2611.40520v1) + 2 NEW proofs on v4: (i) non-perturbative internal contradiction between Sec. 4.4/4.6 and Sec. 5.2 on |\\Omega_{\\mathscr A}\\rangle across all Gaussian widths (Arb \\log_{10}\\Pr ≤ -108.60, 10^{-377.23} at s=100, N=200), and (ii) logical circularity of bfent:ads-joint-probability (v1–v4 Sec. 5.4) via Riemann unconditional summability + Hagedorn counterexample. Recorded in SCORECARD.md (A1=FAIL) and GRAVEYARD.md."
     ],
     "in_progress": [
       "Round 1 Frontier Research Wave (8 Parallel Domain-Specialized Subagents):",
@@ -43,7 +43,7 @@
       "code": "Phase 0",
       "title": "Tooling & Conventions",
       "status": "COMPLETED",
-      "detail": "Python CAS/SDP/PDG 2026 venv, Lean 4 v4.36.0, lib/conventions.py & RSI checklist"
+      "detail": "Python CAS/SDP/PDG 2026 toolkit, Lean 4 v4.36.0, pinned conventions & verification checklist"
     },
     {
       "id": 1,
@@ -57,7 +57,7 @@
       "code": "Phase 2",
       "title": "Audit & Problem Map",
       "status": "ACTIVE",
-      "detail": "Primary-source 2026 literature & PDG audit + PROBLEMS.md (≥ 24 sub-problems)"
+      "detail": "Primary-source 2026 literature & PDG audit + ranked map of ≥ 24 frontier sub-problems"
     },
     {
       "id": 3,
@@ -111,24 +111,15 @@
       "method_a": {
         "label": "Light-cone Lorentz closure & index polynomials",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C01/method_a/report.md",
-          "calibration/C01/method_a/verify.py"
-        ]
+        "artifact_count": 2
       },
       "method_b": {
         "label": "Covariant BRST central charges & explicit E₈ / SO(32) roots",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C01/method_b/report.md",
-          "calibration/C01/method_b/verify.py"
-        ]
+        "artifact_count": 2
       },
       "referee": {
-        "status": "APPROVED",
-        "files": []
+        "status": "APPROVED"
       }
     },
     {
@@ -143,24 +134,15 @@
       "method_a": {
         "label": "ℂP¹ Virasoro-Shapiro amplitude & D=10 Gegenbauer positivity",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C02/method_a/report.md",
-          "calibration/C02/method_a/verify.py"
-        ]
+        "artifact_count": 2
       },
       "method_b": {
         "label": "Open-string KLT squaring + 2D quadrature + Regge trajectory",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C02/method_b/report.md",
-          "calibration/C02/method_b/verify.py"
-        ]
+        "artifact_count": 2
       },
       "referee": {
-        "status": "APPROVED",
-        "files": []
+        "status": "APPROVED"
       }
     },
     {
@@ -175,24 +157,15 @@
       "method_a": {
         "label": "4D spinor-helicity KLT & Hodges determinants + Weinberg soft limit",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C03/method_a/report.md",
-          "calibration/C03/method_a/verify.py"
-        ]
+        "artifact_count": 2
       },
       "method_b": {
         "label": "Covariant BCJ numerators vs expanded √(-g) R Feynman rules (D=4,5)",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C03/method_b/report.md",
-          "calibration/C03/method_b/verify.py"
-        ]
+        "artifact_count": 2
       },
       "referee": {
-        "status": "APPROVED",
-        "files": []
+        "status": "APPROVED"
       }
     },
     {
@@ -207,24 +180,15 @@
       "method_a": {
         "label": "Direct covariant harmonic-gauge 1-loop Feynman diagrams",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C04/method_a/report.md",
-          "calibration/C04/method_a/verify.py"
-        ]
+        "artifact_count": 2
       },
       "method_b": {
         "label": "On-shell generalized unitarity 2-graviton t-channel cut via KLT",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C04/method_b/report.md",
-          "calibration/C04/method_b/verify.py"
-        ]
+        "artifact_count": 2
       },
       "referee": {
-        "status": "APPROVED",
-        "files": []
+        "status": "APPROVED"
       }
     },
     {
@@ -239,24 +203,15 @@
       "method_a": {
         "label": "Euclidean horizon geometry + 10D→5D SUGRA reduction + Cardy formula",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C05/method_a/report.md",
-          "calibration/C05/method_a/verify.py"
-        ]
+        "artifact_count": 2
       },
       "method_b": {
         "label": "Parikh-Wilczek WKB tunneling + Sen attractor + exact partition count",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C05/method_b/report.md",
-          "calibration/C05/method_b/verify.py"
-        ]
+        "artifact_count": 2
       },
       "referee": {
-        "status": "APPROVED",
-        "files": []
+        "status": "APPROVED"
       }
     },
     {
@@ -271,24 +226,15 @@
       "method_a": {
         "label": "Symbolic Diophantine hypercharge uniqueness + Witten π₄(SU(2)) parity",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C06/method_a/report.md",
-          "calibration/C06/method_a/verify.py"
-        ]
+        "artifact_count": 2
       },
       "method_b": {
         "label": "Explicit 32×32 Clifford → Spin(10) 16-spinor traces (1,740 checks) + cobordism",
         "status": "COMPLETE",
-        "artifact_count": 2,
-        "files": [
-          "calibration/C06/method_b/report.md",
-          "calibration/C06/method_b/verify.py"
-        ]
+        "artifact_count": 2
       },
       "referee": {
-        "status": "APPROVED",
-        "files": []
+        "status": "APPROVED"
       }
     }
   ],
@@ -485,106 +431,91 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Calibration & audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
@@ -605,106 +536,91 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
@@ -725,106 +641,91 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
@@ -845,106 +746,91 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
@@ -965,106 +851,91 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
@@ -1085,106 +956,91 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
@@ -1205,106 +1061,91 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
@@ -1325,106 +1166,91 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit pending",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
@@ -1445,113 +1271,98 @@
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
             "evidence": "Audit in progress (P18)",
-            "citation": "",
-            "files": []
+            "citation": ""
           }
         }
       },
       {
         "id": "null-cone-algebraic-quantization-arxiv-2611-34924v1-v4",
         "name": "Null-Cone Algebraic Quantization (arXiv:2611.34924v1–v4)",
-        "status_note": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
+        "status_note": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
         "killed": true,
         "killed_by": [
           "A1",
@@ -1567,107 +1378,92 @@
           "A1": {
             "status": "FAIL",
             "epistemic": "KILLED",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "A2": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "A5": {
             "status": "FAIL",
             "epistemic": "KILLED",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock ([P20 Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md))",
-            "citation": "",
-            "files": []
+            "evidence": "KILLED (Gate A1 / K5): O(N^2) clock collapse, v4 Sec. 4.6 vs 5.2 contradiction, circular gluing & Sec. 5.4 AdS cut, infinite-rank subtracted clock (P20 Paper)",
+            "citation": ""
           }
         }
       }
@@ -1689,10 +1485,6 @@
         "Postquantum Gravity",
         "Nonlocal Gravity",
         "Hostile Referee Active"
-      ],
-      "files": [
-        "problems/P04/claim.md",
-        "problems/P14/claim.md"
       ]
     },
     {
@@ -1711,11 +1503,6 @@
         "Candidate Killed",
         "Gate A1 FAIL",
         "Referee Accepted"
-      ],
-      "files": [
-        "papers/P20_null_cone_gravity_audit.md",
-        "SCORECARD.md",
-        "GRAVEYARD.md"
       ]
     },
     {
@@ -1734,10 +1521,6 @@
         "Lean 4",
         "102 Theorems",
         "Referee Accepted"
-      ],
-      "files": [
-        "papers/P05_lean4_dispersive_positivity.md",
-        "lean_project/PhysicsFormalization/DispersivePositivity.lean"
       ]
     },
     {
@@ -1755,11 +1538,6 @@
         "Calibration 6/6",
         "Referee Approved",
         "Lean 4"
-      ],
-      "files": [
-        "calibration/C01/claim.md",
-        "calibration/C04/claim.md",
-        "lean_project/PhysicsFormalization/SMAnomalies.lean"
       ]
     },
     {
@@ -1778,11 +1556,6 @@
         "PDG 2026",
         "Lean 4",
         "Literature"
-      ],
-      "files": [
-        "literature/BASELINE_DOSSIER.md",
-        "METHODOLOGY_AND_LESSONS.md",
-        "PROBLEMS.md"
       ]
     }
   ],
@@ -1793,27 +1566,24 @@
       "date": "",
       "idea": "Background-independent algebraic quantization of 4D vacuum GR on intersecting null cones using a positive exponentiated null-focusing clock and finite-rank spectral truncation to obtain finite entanglement/gravitational partition functions.",
       "decisive_test": "Killing test: Four orthogonal regulators + Arb-certified Chernoff bounds prove the regulated unsubtracted clock edge diverges as O(N^2) (collapsing P_{[0,\\ell]}→ 0 and creating an inescapable v4 Sec. 4.4/4.6 vs Sec. 5.2 contradiction on |\\Omega_{\\mathscr A}\\rangle, \\log_{10}\\Pr ≤ -377.23), while nonlinear transport preserves δ'(w-w'), identity gluing and v4 Sec. 5.4 AdS joint-cut convergence are logically circular (\\iff Z_β<\\infty), and the vacuum-subtracted quadratic clock has infinite spectral rank.",
-      "evidence": "[P20 Short Paper](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md) | [Method A](file:///playpen-shared/nick/physics/problems/P20/method_a/verify.py) | [Method B](file:///playpen-shared/nick/physics/problems/P20/method_b/verify.py) | [Referee ACCEPT](file:///playpen-shared/nick/physics/problems/P20/referee/report.md)"
+      "evidence": "P20 Short Paper | Method A | Method B | Referee ACCEPT"
     }
   ],
   "predictions": [],
   "rsi": {
     "lib_modules": [
       {
-        "name": "conventions.py",
-        "path": "lib/conventions.py",
+        "name": "Conventions",
         "summary": "Pinned conventions, live PDG 2026 constants, and adversarial check utilities."
       }
     ],
     "skills_cards": [
       {
-        "name": "ANTI_BUG_AND_REFEREE_CHECKLIST.md",
-        "path": "skills/ANTI_BUG_AND_REFEREE_CHECKLIST.md",
-        "title": "Anti-Bug & Hostile Referee Checklist (skills/ANTI_BUG_AND_REFEREE_CHECKLIST.md)"
+        "name": "Anti-Bug & Hostile Referee Checklist (``)",
+        "title": "Anti-Bug & Hostile Referee Checklist (``)"
       },
       {
-        "name": "RSI_LOOP.md",
-        "path": "skills/RSI_LOOP.md",
+        "name": "Recursive Self-Improvement (RSI) Loop for Our Theoretical Physics Team",
         "title": "Recursive Self-Improvement (RSI) Loop for Our Theoretical Physics Team"
       }
     ],
@@ -1821,156 +1591,13 @@
       "toolchain": "leanprover/lean4:v4.36.0",
       "files": [
         {
-          "name": "DispersivePositivity.lean",
-          "path": "lean_project/PhysicsFormalization/DispersivePositivity.lean",
-          "theorems": [
-            "rat_sq_nonneg",
-            "rat_pow_two_eq",
-            "rat_pow_two_nonneg",
-            "rat_mul_pos",
-            "rat_pow_pos",
-            "rat_pow_nonneg",
-            "rat_pow_add",
-            "rat_mul_inv",
-            "rat_pow_ne_zero",
-            "rat_div_nonneg",
-            "rat_div_pos",
-            "rat_mul_div_cancel",
-            "rat_mul_div_cancel_left",
-            "rat_le_div_iff",
-            "rat_div_le_iff",
-            "rat_div_add_div_same",
-            "rat_div_sub_div_same",
-            "rat_div_mul_div",
-            "rat_div_pow_add",
-            "rat_inv_one",
-            "rat_eq_of_mul_left",
-            "rat_one_div_pow",
-            "list_sum_nonneg",
-            "list_sum_pos_of_mem_pos",
-            "list_map_sum_zero",
-            "list_map_sum_add",
-            "list_map_sum_sub",
-            "list_map_sum_mul_left",
-            "list_map_sum_mul_right",
-            "list_map_sum_congr",
-            "list_map_sum_le",
-            "list_map_sum_swap",
-            "weighted_lagrange_identity",
-            "weighted_cauchy_schwarz",
-            "g_nonneg",
-            "g_strict_pos_of_witness",
-            "h_eq_shifted_sum",
-            "shifted_moment_nonneg",
-            "g_monotone_decay",
-            "hankel_2x2_det_nonneg",
-            "shifted_hankel_2x2_nonneg",
-            "efthedron_double_sided_2x2",
-            "hankel_quad_form_nonneg",
-            "hankel_3x3_psd",
-            "shifted_hankel_quad_form_nonneg",
-            "shifted_hankel_3x3_psd",
-            "even_g_monotone_decay",
-            "even_hankel_quad_form_nonneg",
-            "even_shifted_hankel_quad_form_nonneg",
-            "legendreTaylorCoeff_vanish",
-            "legendreTaylorCoeff_bonnet",
-            "legendrePoly_eq_taylor",
-            "su_pole_identity",
-            "kernelCoeff_generating_identities",
-            "dispCoeff_1_0",
-            "dispCoeff_1_1",
-            "dispCoeff_2_0",
-            "null4_from_crossing",
-            "null5_from_crossing",
-            "null6_from_crossing",
-            "null4Poly_calibration",
-            "null5Poly_calibration",
-            "null6Poly_calibration",
-            "spinExpectation_add",
-            "spinExpectation_sub",
-            "spinExpectation_scale",
-            "spinExpectation_dualNullComb_zero",
-            "dual_certificate_sound",
-            "dual_certificate_upper_sound",
-            "dual_certificate_ratio_lower_sound",
-            "dual_certificate_ratio_upper_sound",
-            "dual_certificate_unit_sound",
-            "kernels_match_dispCoeff",
-            "g2Spin_nonneg",
-            "g2Spin_pos_of_witness",
-            "g4Spin_bounds",
-            "spinToForward_valid",
-            "g2Spin_eq_forward",
-            "g4Spin_eq_forward",
-            "spinToForward_bridge",
-            "chvd_g3_upper_bound",
-            "chvd_g3_ratio_upper_bound",
-            "dual_poly_X4_nonneg",
-            "chvd_g3_lower_bound_X4",
-            "chvd_g3_two_sided_X4",
-            "dualPolyX456Int_nonneg",
-            "chvd_g3_lower_bound_X456",
-            "chvd_g3_two_sided_X456",
-            "massiveScalarForward_valid",
-            "massiveScalarSpin_valid",
-            "massiveScalar_exact_calibration",
-            "massiveScalar_feynman_amplitude_eft_match",
-            "massiveScalar_saturates_forward_boundary",
-            "spin24Extremal_valid",
-            "spin24Extremal_exact_calibration",
-            "spin2468Extremal_valid",
-            "spin2468Extremal_exact_calibration",
-            "massiveSpin2_calibration",
-            "venezianoRegge5_valid",
-            "virasoroShapiroRegge5_valid",
-            "venezianoRegge5_strict_interior",
-            "virasoroShapiroRegge5_strict_interior"
-          ],
+          "name": "DispersivePositivity",
           "count": 102,
           "sorry_count": 0,
           "verified": true
         },
         {
-          "name": "SMAnomalies.lean",
-          "path": "lean_project/PhysicsFormalization/SMAnomalies.lean",
-          "theorems": [
-            "spectrum_anomaly_eq",
-            "spectrum_nuR_anomaly_eq",
-            "anom_nuR_zero_eq",
-            "sm_hypercharges_cancel",
-            "sm_hypercharges_cancel_rat",
-            "sm_hypercharges_cancel_general_Nc",
-            "anom_U1_cubed_factor_no_nuR",
-            "sm_hypercharge_classification_no_nuR",
-            "sm_hypercharge_uniqueness_no_nuR",
-            "anom_U1_cubed_factor_no_nuR_rat",
-            "sm_hypercharge_classification_no_nuR_rat",
-            "sm_charge_quantization_rat",
-            "anom_U1_cubed_factor_with_nuR",
-            "sm_hypercharge_classification_with_nuR",
-            "branch_ii_swap_equivalence",
-            "majorana_nuR_collapses_to_sm",
-            "majorana_or_weinberg_forces_ynu_zero",
-            "majorana_nuR_uniquely_forces_sm",
-            "anom_U1_cubed_factor_with_nuR_rat",
-            "sm_hypercharge_classification_with_nuR_rat",
-            "sm_plus_b_minus_l_plane_rat",
-            "b_minus_l_requires_nuR",
-            "b_minus_l_unique_nuR_charge",
-            "b_minus_l_requires_nuR_rat",
-            "six_dvd_triple_prod",
-            "six_mul_twoT",
-            "twoT_add_four",
-            "twoT_mod_two_iff",
-            "sm_witten_anomaly_iff",
-            "witten_su2_parity_law",
-            "witten_spin_examples",
-            "chargeSum_linear_comb",
-            "chargeCubeSum_linear_comb",
-            "general_cubic_merger",
-            "cdf_chiral_witness"
-          ],
+          "name": "SMAnomalies",
           "count": 35,
           "sorry_count": 0,
           "verified": true
@@ -2006,12 +1633,12 @@
     {
       "date": "2026-12-10",
       "actor": "Coordinator — P20",
-      "text": "UNCONDITIONAL REFEREE ACCEPT ([NEW, PROVED], Gate A1 = FAIL, KILLED)! Chandrasekaran's Dec 9, 2026 null-cone gravity (2611.34924v4) killed by dual blind verification + Devil's-Advocate referee (confirming Silva 2611.36695v1 & Mogni 2611.40520v1 + 2 NEW v4 proofs: all-width internal contradiction Sec. 4.4/4.6 vs 5.2 and AdS joint-cut Riemann circularity). Published [papers/P20_null_cone_gravity_audit.md](file:///playpen-shared/nick/physics/papers/P20_null_cone_gravity_audit.md); updated SCORECARD.md and GRAVEYARD.md."
+      "text": "UNCONDITIONAL REFEREE ACCEPT ([NEW, PROVED], Gate A1 = FAIL, KILLED)! Chandrasekaran's Dec 9, 2026 null-cone gravity (2611.34924v4) killed by dual blind verification + Devil's-Advocate referee (confirming Silva 2611.36695v1 & Mogni 2611.40520v1 + 2 NEW v4 proofs: all-width internal contradiction Sec. 4.4/4.6 vs 5.2 and AdS joint-cut Riemann circularity). Published ; updated SCORECARD.md and GRAVEYARD.md."
     },
     {
       "date": "2026-12-10",
       "actor": "Coordinator — P05",
-      "text": "UNCONDITIONAL REFEREE ACCEPT ([NEW, PROVED])! First-in-literature zero-dependency Lean 4 formalization of dispersive S-matrix positivity, arbitrary-k× k EFThedron cones, and unbounded-spin 4D Caron-Huot–Van Duong crossing bounds (-519/50 = -10.38 <= g_3 M^2/g_2 <= 3, 102 public theorems, 508 compiled constants, 0 sorry, strictly [propext, Classical.choice, Quot.sound], audited via 2-stage blind claimcheck). Published short paper at [papers/P05_lean4_dispersive_positivity.md](file:///playpen-shared/nick/physics/papers/P05_lean4_dispersive_positivity.md)."
+      "text": "UNCONDITIONAL REFEREE ACCEPT ([NEW, PROVED])! First-in-literature zero-dependency Lean 4 formalization of dispersive S-matrix positivity, arbitrary-k× k EFThedron cones, and unbounded-spin 4D Caron-Huot–Van Duong crossing bounds (-519/50 = -10.38 <= g_3 M^2/g_2 <= 3, 102 public theorems, 508 compiled constants, 0 sorry, strictly [propext, Classical.choice, Quot.sound], audited via 2-stage blind claimcheck). Published short paper at"
     },
     {
       "date": "2026-12-10",
@@ -2041,7 +1668,7 @@
     {
       "date": "2026-12-10",
       "actor": "Literature Scout",
-      "text": "Opened & verified 70 primary papers (33 MB) into [BASELINE_DOSSIER.md](file:///playpen-shared/nick/physics/literature/BASELINE_DOSSIER.md). Key corrections/discoveries: (1) Caron-Huot et al. is 2102.08951 (2102.02847 is Guerrieri-Penedones-Vieira); (2) Dec 3, 2026 2612.06295 posted 1.16M candidate KKLT dS vacua + retracted 2406.13751 Pfaffian claim; (3) LVK 2607.19293 (GWTC-5.0 TGR) explicitly skipped MDR & anisotropic SME tests — huge world-record opening for d=5,6,7 SME bounds from public GWOSC O1–O4b; (4) Dong 2610.19149 removed scalar D=4 IR log via Dirichlet walls — spinning Einstein-Maxwell & graviton R^3/R⁴ IR-finite bounds wide open; (5) LVK O1–O4c1 SGWB 2608.23477 immediately tightens Oppenheim-Sajjad 2605.05375 CQ gravity window."
+      "text": "Opened & verified 70 primary papers (33 MB) into BASELINE_DOSSIER.md. Key corrections/discoveries: (1) Caron-Huot et al. is 2102.08951 (2102.02847 is Guerrieri-Penedones-Vieira); (2) Dec 3, 2026 2612.06295 posted 1.16M candidate KKLT dS vacua + retracted 2406.13751 Pfaffian claim; (3) LVK 2607.19293 (GWTC-5.0 TGR) explicitly skipped MDR & anisotropic SME tests — huge world-record opening for d=5,6,7 SME bounds from public GWOSC O1–O4b; (4) Dong 2610.19149 removed scalar D=4 IR log via Dirichlet walls — spinning Einstein-Maxwell & graviton R^3/R⁴ IR-finite bounds wide open; (5) LVK O1–O4c1 SGWB 2608.23477 immediately tightens Oppenheim-Sajjad 2605.05375 CQ gravity window."
     },
     {
       "date": "2026-12-10",
@@ -2051,7 +1678,7 @@
     {
       "date": "2026-12-10",
       "actor": "Coordinator",
-      "text": "Initialized /playpen-shared/nick/physics workspace, core ledgers (STATUS.md, SCORECARD.md, PREDICTIONS.md, GRAVEYARD.md), and local Python virtual environment (sympy, mpmath, cvxpy, clarabel, scs, pdg, astropy, pandas, h5py). Noted /playpen-shared has 56 GB free; keeping all toolchains and data strictly under workspace and lean in disk usage."
+      "text": "Initialized workspace, core ledgers (STATUS.md, SCORECARD.md, PREDICTIONS.md, GRAVEYARD.md), and local Python virtual environment (sympy, mpmath, cvxpy, clarabel, scs, pdg, astropy, pandas, h5py). Noted /playpen-shared` has 56 GB free; keeping all toolchains and data strictly under workspace and lean in disk usage."
     }
   ]
 }

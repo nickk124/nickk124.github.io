@@ -1365,7 +1365,7 @@ sitemap: false
             <span class="badge badge-open">Select a cell above</span>
           </div>
           <div style="font-size:13px; color:var(--text-muted);">
-            Click any (Candidate, Gate) cell in the heatmap to view its exact gate requirement, epistemic certification, citation, and verification artifact paths.
+            Click any (Candidate, Gate) cell in the heatmap to view its exact gate requirement, epistemic certification, citation, and verification summary.
           </div>
         </div>
       </div>
@@ -1398,8 +1398,8 @@ sitemap: false
 
       <div>
         <div class="section-head">
-          <h2 class="section-title"><span class="section-num">07</span> RSI &amp; Formalization Telemetry</h2>
-          <span class="section-note">Compounding lib/, skills/ &amp; Lean 4</span>
+          <h2 class="section-title"><span class="section-num">07</span> Research Toolkit &amp; Formalization</h2>
+          <span class="section-note">Reusable modules, checklists &amp; Lean 4</span>
         </div>
         <div class="card" id="rsi-panel"></div>
       </div>
@@ -1418,7 +1418,7 @@ sitemap: false
         <span class="legend-item"><span class="badge badge-new">NEW</span> Original vs <span class="badge badge-known">KNOWN</span> literature</span>
       </div>
       <div>
-        Unlisted scientific ledger generated from workspace markdown files via <code>tools/sync_site.py</code>. Strictly excluded from site navigation, search indexing, and public sitemaps.
+        Unlisted scientific research log updated automatically from verified ledger records. Strictly excluded from site navigation, search indexing, and public sitemaps.
       </div>
     </footer>
   </div>
@@ -1776,17 +1776,8 @@ sitemap: false
         data.scorecard.gates.forEach(function (g) { if (g.id === gateId) { gate = g; } });
         if (!cand || !gate) { return; }
 
-        var cell = cand.cells[gate.id] || { status: "OPEN", epistemic: "OPEN", evidence: "Pending", files: [], citation: "" };
+        var cell = cand.cells[gate.id] || { status: "OPEN", epistemic: "OPEN", evidence: "Pending", citation: "" };
         var lethalTag = gate.lethal ? '<span class="badge badge-lethal">GROUP ' + esc(gate.group) + ' · LETHAL</span>' : '<span class="badge badge-open">GROUP ' + esc(gate.group) + '</span>';
-
-        var filesHtml = "";
-        if (cell.files && cell.files.length > 0) {
-          filesHtml = '<div class="file-chips">';
-          cell.files.forEach(function (f) {
-            filesHtml += '<span class="file-chip">' + esc(f) + '</span>';
-          });
-          filesHtml += '</div>';
-        }
 
         var citeHtml = cell.citation ? '<div style="margin-top:6px;font-family:var(--mono);font-size:11.5px;color:var(--text-muted);">Ref: ' + esc(cell.citation) + '</div>' : '';
 
@@ -1808,7 +1799,6 @@ sitemap: false
           + '    <div class="inspector-label">Current Evidence &amp; Verification Status</div>'
           + '    <div>' + esc(cell.evidence) + '</div>'
           +      citeHtml
-          +      filesHtml
           + '  </div>'
           + '</div>';
 
@@ -1874,15 +1864,6 @@ sitemap: false
           badges += ' <span class="badge badge-lean">LEAN 4 VERIFIED</span>';
         }
 
-        var filesHtml = "";
-        if (m.files && m.files.length > 0) {
-          filesHtml = '<div class="file-chips">';
-          m.files.forEach(function (fp) {
-            filesHtml += '<span class="file-chip">' + esc(fp) + '</span>';
-          });
-          filesHtml += '</div>';
-        }
-
         return ''
           + '<details class="' + rowCls + '">'
           + '  <summary class="milestone-trigger">'
@@ -1901,7 +1882,6 @@ sitemap: false
           + '      <span class="pill-group">' + badges + '</span>'
           + '    </div>'
           + '    <p class="milestone-summary">' + esc(m.summary) + '</p>'
-          +      filesHtml
           + '  </div>'
           + '</details>';
       }
@@ -2025,7 +2005,7 @@ sitemap: false
           libHtml = "<li>None yet</li>";
         } else {
           r.lib_modules.forEach(function (m) {
-            libHtml += '<li><code>' + esc(m.name) + '</code> — ' + esc(m.summary) + '</li>';
+            libHtml += '<li><strong>' + esc(m.name) + '</strong> — ' + esc(m.summary) + '</li>';
           });
         }
 
@@ -2034,22 +2014,22 @@ sitemap: false
           skillsHtml = "<li>None yet</li>";
         } else {
           r.skills_cards.forEach(function (s) {
-            skillsHtml += '<li><code>' + esc(s.name) + '</code></li>';
+            skillsHtml += '<li>' + esc(s.name) + '</li>';
           });
         }
 
         var leanHtml = "";
         if (r.lean.files.length === 0) {
-          leanHtml = '<li>Toolchain <code>' + esc(r.lean.toolchain) + '</code> initialized; 0 formal theorems proved yet (starter stub excluded).</li>';
+          leanHtml = '<li>Toolchain <code>' + esc(r.lean.toolchain) + '</code> initialized; 0 formal theorems proved yet.</li>';
         } else {
           r.lean.files.forEach(function (lf) {
-            leanHtml += '<li><code>' + esc(lf.name) + '</code> — ' + lf.count + ' theorems (' + (lf.verified ? 'verified' : lf.sorry_count + ' sorry') + ')</li>';
+            leanHtml += '<li><strong>' + esc(lf.name) + '</strong> — ' + lf.count + ' theorems (' + (lf.verified ? 'verified' : lf.sorry_count + ' sorry') + ')</li>';
           });
         }
 
         var logHtml = "";
         if (data.recent_log && data.recent_log.length > 0) {
-          logHtml = '<div style="margin-top:14px;"><div class="inspector-label">Recent Agent Log (LOG.md)</div><ul class="log-list">';
+          logHtml = '<div style="margin-top:14px;"><div class="inspector-label">Recent Research Log</div><ul class="log-list">';
           data.recent_log.slice(0, 5).forEach(function (item) {
             logHtml += '<li><span class="log-date">' + esc(item.date) + '</span><strong>[' + esc(item.actor) + ']</strong> ' + esc(item.text) + '</li>';
           });
@@ -2059,7 +2039,7 @@ sitemap: false
         var journalHtml = "";
         if (data.journal_latest && data.journal_latest.title) {
           journalHtml = '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">'
-            + '<div class="inspector-label">Latest Strategic Journal Entry (JOURNAL.md)</div>'
+            + '<div class="inspector-label">Latest Strategic Journal Entry</div>'
             + '<div style="font-weight:600;font-size:13px;margin-bottom:5px;">' + esc(data.journal_latest.title) + '</div>';
           if (data.journal_latest.highlights && data.journal_latest.highlights.length > 0) {
             journalHtml += '<ul class="rsi-list">';
@@ -2074,11 +2054,11 @@ sitemap: false
         var html = ''
           + '<div class="rsi-grid">'
           + '  <div class="rsi-box">'
-          + '    <div class="rsi-box-head"><span class="rsi-box-title">lib/ Verified Modules</span><span class="badge badge-derived">' + r.lib_modules.length + '</span></div>'
+          + '    <div class="rsi-box-head"><span class="rsi-box-title">Verified Code Modules</span><span class="badge badge-derived">' + r.lib_modules.length + '</span></div>'
           + '    <ul class="rsi-list">' + libHtml + '</ul>'
           + '  </div>'
           + '  <div class="rsi-box">'
-          + '    <div class="rsi-box-head"><span class="rsi-box-title">skills/ Distilled Cards</span><span class="badge badge-derived">' + r.skills_cards.length + '</span></div>'
+          + '    <div class="rsi-box-head"><span class="rsi-box-title">Distilled Physics Skills</span><span class="badge badge-derived">' + r.skills_cards.length + '</span></div>'
           + '    <ul class="rsi-list">' + skillsHtml + '</ul>'
           + '  </div>'
           + '  <div class="rsi-box">'
@@ -2090,7 +2070,7 @@ sitemap: false
           + '    <ul class="rsi-list">'
           + '      <li>Foundational PDFs: <strong>' + r.literature.foundational_pdfs + '</strong></li>'
           + '      <li>2022–2026 Frontier Extracts: <strong>' + r.literature.frontier_texts + '</strong></li>'
-          + '      <li>PROBLEMS.md Sub-Problems: <strong>' + (r.problems.exists ? r.problems.total : "Pending Phase 2") + '</strong></li>'
+          + '      <li>Mapped Sub-Problems: <strong>' + (r.problems.exists ? r.problems.total : "Pending") + '</strong></li>'
           + '    </ul>'
           + '  </div>'
           + '</div>'
