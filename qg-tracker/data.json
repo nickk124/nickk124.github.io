@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T18:45:19Z",
-  "generated_est": "2026-12-10 13:45:19 EST",
+  "generated_utc": "2026-12-10T18:59:45Z",
+  "generated_est": "2026-12-10 13:59:45 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
     "subtitle": "Unlisted live milestone ledger — dual independent derivations, 4-pass blind hostile refereeing, Lean 4 formalization",
     "current_phase_id": 2,
-    "current_phase_label": "Phase 2 (Round 1 Frontier Attacks Active)",
-    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems audited via blind claimcheck). 8 specialized Round 1 subagents (P01, P02, P03, P04, P05, P14, P18, P20) are executing live frontier calculations from PROBLEMS.md.",
+    "current_phase_label": "Phase 3 (Round 1 Closure & Round 2 Frontier Attacks Active)",
+    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems). 3 frontier papers unconditionally referee-ACCEPTed (P05 Lean 4 EFThedron/crossing, P20 Null-Cone QG kill, P14 Higher-Derivative/Fakeon/Nonlocal QG kill; 2 candidate programs killed on Scorecard). P04 is under 4-pass hostile refereeing; P02, P03, P18 are in blind Method B verification; P01 is completing O1–O4b blind SME; Round 2 (P08, P13, P22, P25) is actively running.",
     "established": [
       "C06 (Standard Model 1-Generation Anomaly Cancellation) — REFEREE VERDICT: ACCEPT + LEAN 4 claimcheck PASS (claim.md, referee report, SMAnomalies.lean, lean_backtranslation.md): Dual blind verification (Method A: 82/82; Method B: 61/61) + 35 Lean 4 theorems (zero sorry, standard/zero axioms) independently audited via blind English back-translation (claimcheck).",
       "C01 (Critical Dimensions D=26, 10 & 10D Green–Schwarz Anomaly Cancellation dim G = 496) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 64/64 light-cone Fock Lorentz closure + \\hat{A}/\\hat{A}_{3/2}/L + 66-algebra scan; Method B: 125/125 BRST nilpotency + SO(10) skew-eigenvalues + full-rank E₈/D_{16} root-system polynomial rings + unstrided 480^2 Weyl closure) + 38/38 hostile referee probes.",
@@ -17,18 +17,21 @@
       "C03 (Graviton Scattering as Double Copy of Gluon Scattering) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 39/39 4D spinor-helicity KLT=Hodges for n=4,5,6, Weinberg soft limit, simple poles to 100 digits; Method B: 65/65 covariant general-D Feynman BCJ vs. two independent \\mathcal{L}_{\\text{EH}} expansions in D=4,5 + full h\\oplus B\\oplus\\phi 𝒩=0 SUGRA to 50 digits) + 60-digit cross-method phase+magnitude match and full 13/13 \\mathcal{L}_3 & 35/35 \\mathcal{L}_4 mutation probes.",
       "C02 (Type II Tree-Level Four-Graviton Amplitude & ζ(3) R⁴ Expansion) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 51/51 worldsheet Virasoro–Shapiro + t_8 t_8 R⁴ = 768 J_0 + exact-integer D=10/11/23/24/25 unitarity across \\ell=0,2,4; Method B: 27/27 open-string KLT squaring + direct 2D quadrature to 5.9× 10^{-16} + 75-digit expansion + Regge trajectory α(t)=2+\\frac{α'}{2}t) + independent non-factorized 10D graviton referee probe.",
       "P05 ([NEW, PROVED] — First Lean 4 Formalization of Dispersive S-Matrix Positivity, EFThedron & Unbounded-Spin 4D EFT Crossing Bounds) — UNCONDITIONAL REFEREE ACCEPT + 2-STAGE BLIND claimcheck PASS (Paper, DispersivePositivity.lean, referee report): 102 public Lean 4 theorems (508 compiled constants, pure Init, 0 sorry, strictly [propext, Classical.choice, Quot.sound]), proving the arbitrary-k× k Hankel/shifted-Stieltjes EFThedron cone and unbounded-spin Caron-Huot–Van Duong crossing bounds -\\frac{519}{50} = -10.38 ≤ g_3 M^2/g_2 ≤ 3 across all J \\in 2\\mathbb{N}, bracketed by a Lean-verified 4-state spinning witness at -10.365726.",
-      "P20 ([NEW, PROVED + COMPUTER-ASSISTED] — Independent Audit & Kill of Chandrasekaran's Dec 9, 2026 Null-Cone Gravity 2611.34924v4) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gate A1 / K5) (Paper, referee report): Blind dual-method confirmation of all 4 continuum/rank/gluing obstructions (2611.36695v1, 2611.40520v1) + 2 NEW proofs on v4: (i) non-perturbative internal contradiction between Sec. 4.4/4.6 and Sec. 5.2 on |\\Omega_{\\mathscr A}\\rangle across all Gaussian widths (Arb \\log_{10}\\Pr ≤ -108.60, 10^{-377.23} at s=100, N=200), and (ii) logical circularity of bfent:ads-joint-probability (v1–v4 Sec. 5.4) via Riemann unconditional summability + Hagedorn counterexample. Recorded in SCORECARD.md (A1=FAIL) and GRAVEYARD.md."
+      "P20 ([NEW, PROVED + COMPUTER-ASSISTED] — Independent Audit & Kill of Chandrasekaran's Dec 9, 2026 Null-Cone Gravity 2611.34924v4) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gate A1 / K5) (Paper, referee report): Blind dual-method confirmation of all 4 continuum/rank/gluing obstructions (2611.36695v1, 2611.40520v1) + 2 NEW proofs on v4: (i) non-perturbative internal contradiction between Sec. 4.4/4.6 and Sec. 5.2 on |\\Omega_{\\mathscr A}\\rangle across all Gaussian widths (Arb \\log_{10}\\Pr ≤ -108.60, 10^{-377.23} at s=100, N=200), and (ii) logical circularity of bfent:ads-joint-probability (v1–v4 Sec. 5.4) via Riemann unconditional summability + Hagedorn counterexample. Recorded in SCORECARD.md (A1=FAIL) and GRAVEYARD.md.",
+      "P14 ([PROVED, computer-assisted; KNOWN + NEW] — All-Orders Unitarity, Microcausality & OS Reflection-Positivity Audit of Higher-Derivative, Fakeon & Nonlocal Gravity) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gate A2) (Paper, referee report): Blind dual verification + 2-round hostile referee kill all 4 prescriptions (Stelle Feynman, Lee–Wick/Merlin, Anselmi Fakeon, bare entire-function IDG) on Gate A2, with [NEW] Arb-certified true 4D massless Tomboulis OS-RP Hankel violations (λ_{\\min} < 0) and Tomboulis \\frac{1}{2}\\operatorname{Ein}(z^{2n}) 1-loop first-sheet complex ghost poles obeying |w_*(\\epsilon)| \\sim [\\ln(2\\ln(1/\\epsilon)) + \\ln\\ln(2\\ln(1/\\epsilon))]^{1/(2n)} (pinned at 1.17\\text{–}1.42\\,M^2 across \\epsilon=10^{-3}→ 10^{-100}, with exact large-N vs finite-N breakdown analysis). Recorded in SCORECARD.md (A2=FAIL) and GRAVEYARD.md."
     ],
     "in_progress": [
-      "Round 1 Frontier Research Wave (8 Parallel Domain-Specialized Subagents):",
-      "P01: Public GWOSC O1–O4b blinded anisotropic d=5,6,7 SME bounds (phenomenologist)",
-      "P02: Spinning & IR-finite D=4 gravitational positivity — Einstein–Maxwell WGC & pure graviton R^3/R⁴ via Dirichlet walls + Arb certification (bootstrap_theorist)",
-      "P03: Beyond-leading-order audit of 30 (2406.13751) + 1.16M (2612.06295, Dec 3, 2026) KKLT candidate de Sitter vacua (string_geometer)",
-      "P04: Squeezing postquantum classical gravity (2605.05375) with LVK O1–O4c1 SGWB (2608.23477), sub-mm force tests (2611.38148), & decoherence + pre-registered predictions (phenomenologist)",
-      "P05: First-in-literature Lean 4 formalization of Dispersive S-Matrix Positivity, EFThedron Hankel–Stieltjes cone, & certified rational SDP duals (lean_formalizer)",
-      "P14: All-orders unitarity & causality audit of Stelle, Lee–Wick/Merlin, Anselmi fakeon, and nonlocal infinite-derivative gravity (foundations_architect)",
-      "P18: Connes–Chamseddine NCG spectral action 2-loop RGE vs live PDG 2026 (m_H = 125.131± 0.112 GeV) & Weyl-squared ghost quantization (phenomenologist)",
-      "P20: Independent operator-theoretic & numerical audit of Chandrasekaran 2611.34924v4 (Dec 9, 2026) vs Mogni 2611.40520v1 (foundations_architect)"
+      "Round 1 Closure (6 Active Subagents):",
+      "P04: 4-pass Devil's-Advocate hostile referee auditing dual-matched Postquantum Classical Gravity 2026 squeeze (claim.md, <0.06% A/B agreement)",
+      "P01: Public GWOSC O1–O4b blinded anisotropic d=5,6,7 SME bounds (Method A final 87-event direct-strain build)",
+      "P02: Blind orthogonal Method B on spinning & IR-finite D=4 gravitational positivity (Dirichlet walls, WGC, R^3/R⁴, Krein super-oscillation)",
+      "P03: Blind orthogonal Method B on beyond-LO audit of 30 (2406.13751) + 1.16M (2612.06295) KKLT candidate dS vacua",
+      "P18: Blind orthogonal Method B on Connes–Chamseddine NCG 2-loop RGE vs PDG 2026 & tachyonic spin-2 ghost quantization",
+      "Round 2 Frontier & Off-the-Map Wave (4 Active Subagents):",
+      "P08: String theory uniqueness & deformed amplitudes (Coon, hypergeometric, satellite) bootstrap (Method A)",
+      "P13: Asymptotic Safety Lorentzian Källén–Lehmann \\eta_h > 0 ghost theorem & UV black-hole entropy (Method A)",
+      "P22: Off-the-Map #1 — Snyder exact-SO(1,3)-invariant noncommutative QFT & gravity (Method A)",
+      "P25: Off-the-Map #2 — E₈, octonions & J_3(\\mathbb{O}) unification audit (Method A)"
     ],
     "next_up": [
       "Complete all 6 calibrations (C01–C06), dual-verified and referee-approved.",
@@ -79,19 +82,19 @@
     "calibrations_in_progress": 0,
     "calibrations_total": 6,
     "gates_total": 150,
-    "gates_evaluated": 2,
+    "gates_evaluated": 3,
     "gates_pass": 0,
-    "gates_fail": 2,
+    "gates_fail": 3,
     "gates_partial": 0,
-    "gates_open": 148,
+    "gates_open": 147,
     "candidates_total": 10,
-    "candidates_active": 9,
-    "candidates_killed": 1,
-    "new_results_approved": 2,
-    "established_count": 8,
+    "candidates_active": 8,
+    "candidates_killed": 2,
+    "new_results_approved": 3,
+    "established_count": 9,
     "lean_theorems_verified": 137,
     "lean_sorry_count": 0,
-    "graveyard_count": 1,
+    "graveyard_count": 2,
     "predictions_count": 0,
     "lib_modules_count": 1,
     "skills_cards_count": 2,
@@ -1047,104 +1050,106 @@
       {
         "id": "higher-derivative-gravity-stelle-lee-wick-fakeon-nonlocal",
         "name": "Higher-Derivative Gravity (Stelle / Lee-Wick / Fakeon / Nonlocal)",
-        "status_note": "Audit pending",
-        "killed": false,
-        "killed_by": [],
+        "status_note": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
+        "killed": true,
+        "killed_by": [
+          "A2"
+        ],
         "counts": {
           "pass": 0,
-          "fail": 0,
-          "open": 15,
+          "fail": 1,
+          "open": 14,
           "partial": 0
         },
         "cells": {
           "A1": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "A2": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "A3": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "A4": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "A5": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "B6": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "B7": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "B8": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "C9": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "C10": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "D11": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "D12": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "D13": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "E14": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           },
           "E15": {
             "status": "OPEN",
             "epistemic": "OPEN",
-            "evidence": "Audit pending",
+            "evidence": "KILLED (Gate A2): All 4 prescriptions fail simultaneous unitarity, microcausality & OS reflection positivity (polynomial \\sum\\text{Res}=-1; Merlin Wigner advance & Kubo–Kugo 2\\text{Re}Z<-1; Fakeon 100% KK break & \\ell_\\chi=12.47\\,\\text{pm}/6.3× 10^{15}λ_C; bare entire-function IDG Arb-certified OS-RP λ_{\\min}<0 & Tomboulis 1-loop doubly-log complex ghost tower at 1.17\\text{–}1.42\\,M^2 up to \\epsilon=10^{-100}; P14 Paper)",
             "citation": ""
           }
         }
@@ -1471,20 +1476,38 @@
   },
   "milestones": [
     {
-      "id": "M005",
+      "id": "M006",
       "date": "2026-12-10",
-      "phase": 2,
+      "phase": 3,
       "tier": "minor",
-      "title": "Dual-Blind Matches & Hostile Refereeing Active on Postquantum Gravity and Higher-Derivative Gravity",
+      "title": "Postquantum Gravity Dual-Verified (<0.06% Match) & Sent to Hostile Referee; 9 Parallel Fronts Active",
       "epistemic": "IN PROGRESS",
       "novelty": "NEW",
       "lean_verified": false,
       "referee_approved": false,
-      "summary": "Blind Method A and Method B matched to <0.06% on postquantum classical gravity (closing the transverse-positivity loophole by 10 decades via LVK O1-O4c1 and falsifying point-local CQ gravity via 2026 Na-cluster interferometry — now under hostile referee audit) and completed first referee revision on higher-derivative, fakeon & nonlocal gravity. Additional blind checks and Round 2 attacks (GWOSC SME, D=4 spinning bootstrap, 1.16M KKLT dS, NCG, string uniqueness, Asymptotic Safety, Snyder NCQFT, E8/octonions) are running in parallel.",
+      "summary": "Blind Method A and Method B independently agreed to <0.06% on postquantum classical gravity (closing the transverse-positivity loophole by 10 decades via LVK O1-O4c1 and falsifying point-local CQ gravity via 2026 Na-cluster interferometry; now in 4-pass hostile refereeing). Blind checks and Round 2 attacks on GWOSC SME, D=4 spinning bootstrap, 1.16M KKLT dS, NCG, string uniqueness, Asymptotic Safety, Snyder NCQFT, and E8/octonions are actively running.",
       "tags": [
         "Postquantum Gravity",
-        "Nonlocal Gravity",
-        "Hostile Referee Active"
+        "Round 2 Active",
+        "Hostile Referee"
+      ]
+    },
+    {
+      "id": "M005",
+      "date": "2026-12-10",
+      "phase": 3,
+      "tier": "major",
+      "title": "Ruled Out Higher-Derivative, Fakeon & Bare Nonlocal Gravity on Unitarity/Causality (Gate A2)",
+      "epistemic": "PROVED",
+      "novelty": "NEW",
+      "lean_verified": false,
+      "referee_approved": true,
+      "summary": "Unconditionally accepted after a 2-round blind hostile referee audit: kills all four higher-derivative gravitational prescriptions (Stelle Feynman, Lee-Wick/Merlin, Anselmi fakeon, and bare entire-function nonlocal IDG) on Gate A2, adding Arb-certified true 4D massless Tomboulis reflection-positivity violations and Arb-certified 1-loop first-sheet complex ghost poles obeying an exact doubly-logarithmic escape law (pinned at 1.17-1.42 M^2 across 97 orders of magnitude in coupling).",
+      "tags": [
+        "NEW Paper #3",
+        "Candidate Killed",
+        "Gate A2 FAIL",
+        "Referee Accepted"
       ]
     },
     {
@@ -1567,6 +1590,14 @@
       "idea": "Background-independent algebraic quantization of 4D vacuum GR on intersecting null cones using a positive exponentiated null-focusing clock and finite-rank spectral truncation to obtain finite entanglement/gravitational partition functions.",
       "decisive_test": "Killing test: Four orthogonal regulators + Arb-certified Chernoff bounds prove the regulated unsubtracted clock edge diverges as O(N^2) (collapsing P_{[0,\\ell]}→ 0 and creating an inescapable v4 Sec. 4.4/4.6 vs Sec. 5.2 contradiction on |\\Omega_{\\mathscr A}\\rangle, \\log_{10}\\Pr ≤ -377.23), while nonlinear transport preserves δ'(w-w'), identity gluing and v4 Sec. 5.4 AdS joint-cut convergence are logically circular (\\iff Z_β<\\infty), and the vacuum-subtracted quadratic clock has infinite spectral rank.",
       "evidence": "P20 Short Paper | Method A | Method B | Referee ACCEPT"
+    },
+    {
+      "id": "G02",
+      "title": "2. Higher-Derivative, Fakeon & Bare Entire-Function Nonlocal Gravity (Stelle / Lee–Wick / Anselmi Fakeon / IDG e^{H(\\Box)}) — KILLED (Gate A2)",
+      "date": "",
+      "idea": "Achieve perturbative renormalizability or UV finiteness of 4D quantum gravity via local curvature polynomials C \\mathcal{F}_C(\\Box) C (quantized with Feynman +i\\epsilon, Lee–Wick/Merlin, or Anselmi fakeon contours) or entire-function infinite-derivative form factors e^{-H(\\Box)}/k^2 (H=z, z^2, Tomboulis \\frac{1}{2}\\operatorname{Ein}(z^{2n})).",
+      "decisive_test": "Killing test: Local polynomials (d≥ 0) force \\sum_{\\text{massive}}\\operatorname{Res} D_2 = -1 < 0 (Feynman: negative cuts + 1st-sheet poles; Merlin: 100% t<0 precursor, -4/\\Gamma Wigner advance, CEMZ |S|=3, Kubo–Kugo 2\\operatorname{Re}Z<-1; Fakeon: 100% Kramers–Kronig break, 50/50 PV precursor, \\ell_\\chi = 12.47\\,\\text{pm} = 6.32× 10^{15}λ_C at m_\\chi=10^{11}\\,\\text{GeV}); bare entire-function IDG fails OS reflection positivity (\\tilde G''(0)<0, Arb-certified 4D massless λ_{\\min}(H_{3× 3}) < 0 across D1/D2/Tomboulis D3) and spawns Arb-certified 1-loop first-sheet complex ghost poles / Stokes-ray loop breakdown obeying |w_*(\\epsilon)| \\sim [\\ln(2\\ln(1/\\epsilon))+\\ln\\ln(2\\ln(1/\\epsilon))]^{1/(2n)} (pinned at 1.17\\text{–}1.42\\,M^2 even at \\epsilon = 10^{-100}).",
+      "evidence": "P14 Short Paper | Method A | Method B | Referee ACCEPT"
     }
   ],
   "predictions": [],
@@ -1630,6 +1661,11 @@
     ]
   },
   "recent_log": [
+    {
+      "date": "2026-12-10",
+      "actor": "Coordinator — P14",
+      "text": "UNCONDITIONAL REFEREE ACCEPT (Round 2, Gate A2 = FAIL, KILLED)! All 4 higher-derivative/fakeon/nonlocal gravity prescriptions killed on Gate A2 after resolving all 5 Round 1 referee items (1802.01036v1 & 1502.00106v2 prior art, true 4D massless Arb Tomboulis OS-RP certificates, doubly-logarithmic escape law & large-N/finite-N scope, 2109.06889v2 Eq. 4.9 skeleton check). Published ; updated SCORECARD.md (A2=FAIL), GRAVEYARD.md (#2), and BUG-008."
+    },
     {
       "date": "2026-12-10",
       "actor": "Coordinator — P20",
