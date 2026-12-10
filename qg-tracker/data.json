@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T20:05:03Z",
-  "generated_est": "2026-12-10 15:05:03 EST",
+  "generated_utc": "2026-12-10T20:34:02Z",
+  "generated_est": "2026-12-10 15:34:02 EST",
   "status_last_updated": "2026-12-10",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
     "subtitle": "Unlisted live milestone ledger — dual independent derivations, 4-pass blind hostile refereeing, Lean 4 formalization",
     "current_phase_id": 3,
     "current_phase_label": "Phase 3 (Round 1 Closure & Round 2 Frontier Attacks Active)",
-    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems). 4 frontier papers unconditionally referee-ACCEPTed + Wave-1 Zero-Slop Red-Team audited (P05 Lean 4 EFThedron/crossing, P20 Null-Cone QG kill, P14 Higher-Derivative/Fakeon/Nonlocal QG kill, P04 Postquantum Classical Gravity 2026 squeeze & point-local kill; 3 candidate programs killed on Scorecard). P18, P03, and P25 are dual-reconciled and under 4-pass hostile refereeing; blind Method B runs are active on P01, P02, P08, P13, and P22.",
+    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems). 5 frontier papers unconditionally referee-ACCEPTed (P05 Lean 4 EFThedron/crossing, P20 Null-Cone QG kill, P14 Higher-Derivative/Fakeon/Nonlocal QG kill, P04 Postquantum Classical Gravity 2026 squeeze & point-local kill, P25 E₈/octonions/J_3(𝕆) exact algebraic audit; 5 candidate rows killed on Scorecard). P13 (Asymptotic Safety Lorentzian Herglotz/tachyonic-ghost discovery) cleared Round 1 hostile referee with MINOR_REVISION (physics 100% confirmed, zero prior art) and is finishing minor polish; P18 and P03 are in Round 2 repair; P22 (Snyder NCQFT/gravity) is under 4-pass hostile refereeing; blind Method B runs are active on P01, P02, and P08.",
     "established": [
       "C06 (Standard Model 1-Generation Anomaly Cancellation) — REFEREE VERDICT: ACCEPT + LEAN 4 claimcheck PASS (claim.md, referee report, SMAnomalies.lean, lean_backtranslation.md): Dual blind verification (Method A: 82/82; Method B: 61/61) + 35 Lean 4 theorems (zero sorry, standard/zero axioms) independently audited via blind English back-translation (claimcheck).",
       "C01 (Critical Dimensions D=26, 10 & 10D Green–Schwarz Anomaly Cancellation dim G = 496) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 64/64 light-cone Fock Lorentz closure + A/A_{3/2}/L + 66-algebra scan; Method B: 125/125 BRST nilpotency + SO(10) skew-eigenvalues + full-rank E₈/D_16 root-system polynomial rings + unstrided 480^2 Weyl closure) + 38/38 hostile referee probes.",
@@ -19,19 +19,19 @@
       "P05 ([NEW, PROVED] — First Lean 4 Formalization of Dispersive S-Matrix Positivity, EFThedron & Unbounded-Spin 4D EFT Crossing Bounds) — UNCONDITIONAL REFEREE ACCEPT + 2-STAGE BLIND claimcheck PASS (Paper, DispersivePositivity.lean, referee report): 102 public Lean 4 theorems (508 compiled theorems / 644 module constants, pure Init, 0 sorry, strictly [propext, Classical.choice, Quot.sound]), proving the arbitrary-k× k Hankel/shifted-Stieltjes EFThedron cone and unbounded-spin Caron-Huot–Van Duong crossing bounds -519/50 = -10.38 ≤ g_3 M^2/g_2 ≤ 3 across all J ∈ 2ℕ, bracketed by a Lean-verified 4-state spinning witness at -10.365726.",
       "P20 ([NEW, PROVED + COMPUTER-ASSISTED] — Independent Audit & Kill of Chandrasekaran's Dec 9, 2026 Null-Cone Gravity 2611.34924v4) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gate A1 / K5) (Paper, referee report): Blind dual-method confirmation of all 4 continuum/rank/gluing obstructions (2611.36695v1, 2611.40520v1) + 2 NEW proofs on v4: (i) non-perturbative internal contradiction between Sec. 4.4/4.6 and Sec. 5.2 on |Omega_{mathscr A}⟩ across all Gaussian widths (Arb log_10Pr ≤ -108.60, 10^{-377.23} at s=100, N=200), and (ii) logical circularity of bfent:ads-joint-probability (v1–v4 Sec. 5.4) via Riemann unconditional summability + Hagedorn counterexample. Recorded in SCORECARD.md (A1=FAIL) and GRAVEYARD.md.",
       "P14 ([PROVED, computer-assisted; KNOWN + NEW] — All-Orders Unitarity, Microcausality & OS Reflection-Positivity Audit of Higher-Derivative, Fakeon & Nonlocal Gravity) — UNCONDITIONAL REFEREE ACCEPT (KILLED on Gate A2) (Paper, referee report): Blind dual verification + 2-round hostile referee kill all 4 prescriptions (Stelle Feynman, Lee–Wick/Merlin, Anselmi Fakeon, bare entire-function IDG) on Gate A2, with [NEW]Arb-certified true 4D massless Tomboulis OS-RP Hankel violations (lambda_min < 0) and Tomboulis 1/2Ein(z^2n) 1-loop first-sheet complex ghost poles obeying |w_*(ε)| ~ [ln(2ln(1/ε)) + lnln(2ln(1/ε))]^{1/(2n)} (pinned at 1.17–1.42 M^2 across ε=10^-3→ 10^-100, with exact large-N vs finite-N breakdown analysis). Recorded in SCORECARD.md (A2=FAIL) and GRAVEYARD.md.",
-      "P04 ([PROVED, computer-assisted; NEW] — Destroying the Transverse-Positivity Loophole & Falsifying Point-Local Covariant Postquantum Classical Gravity with 2026 Public Data) — UNCONDITIONAL REFEREE ACCEPT (POINT-LOCAL KILLED on Gate D11) (Paper, referee report): Blind dual verification (<0.06% match) + 2-round Devil's-Advocate referee prove D_2,scalar ≡ D_2,breath + 2 D_2,tensor and exact FLRW+fluid weakening ≤ 1.1545×, closing 2605.05375's transverse-positivity loophole by 10.0 decades via LVK O1–O4c1 Table 5; 100-digit Arb arithmetic falsifies r_C → 0 via Pedalino et al. (*Nature* 2026, 2507.21211) by 793×/75.5–84.5× (1.2× 10^6× vs LPF alone at nuclear scale); maps compact smeared polygon [15.3 nm, 1.70 mm]; catches 3 published CQ errors; pre-registers ET/BMV/MAQRO falsification thresholds (P04-A) in PREDICTIONS.md. Recorded in SCORECARD.md (D11=FAIL, E14=PASS) and GRAVEYARD.md."
+      "P04 ([PROVED, computer-assisted; NEW] — Destroying the Transverse-Positivity Loophole & Falsifying Point-Local Covariant Postquantum Classical Gravity with 2026 Public Data) — UNCONDITIONAL REFEREE ACCEPT (POINT-LOCAL KILLED on Gate D11) (Paper, referee report): Blind dual verification (<0.06% match) + 2-round Devil's-Advocate referee prove D_2,scalar ≡ D_2,breath + 2 D_2,tensor and exact FLRW+fluid weakening ≤ 1.1545×, closing 2605.05375's transverse-positivity loophole by 10.0 decades via LVK O1–O4c1 Table 5; 100-digit Arb arithmetic falsifies r_C → 0 via Pedalino et al. (*Nature* 2026, 2507.21211) by 793×/75.5–84.5× (1.2× 10^6× vs LPF alone at nuclear scale); maps compact smeared polygon [15.3 nm, 1.70 mm]; catches 3 published CQ errors; pre-registers ET/BMV/MAQRO falsification thresholds (P04-A) in PREDICTIONS.md. Recorded in SCORECARD.md (D11=FAIL, E14=PASS) and GRAVEYARD.md.",
+      "P25 ([PROVED, computer-assisted; KNOWN + NEW] — Exact Algebraic, Chirality & Dynamics Audit of E₈, Division-Algebraic, ℂℓ(6)/ℂℓ(10), J_3(𝕆), Sedenion & Spin(11,3) Unification) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (E₈ KILLED on Gates A1/A2/A3/A5/B6/B7; 3-Gen/QG Division-Algebra Proposals OBSTRUCTED on A1/B6/B7) (Paper, referee report): 100% exact rational/ℚ(i)/FLINT/Kac-cocycle dual verification across 16 opened primary papers (71/71 + 6/6 modules PASS): machine-proves Distler–Garibaldi (6,560 diagrams, 255 involutions, all 9 FS=-1 cases); kills Wilson (2210.06029), MDW (2204.05310, 5 ghost gluons + iota-refutation), Lisi (64+1,792 [Psi,Psi] terms), and gauged Spin(11,3) (30 mixed ghosts); proves orthogonal-frame SU(2)_{L/R} annihilation without fixing J_3(ℂ), [NEW] colinear-tripotent hypercharge anomaly impossibility (bigl[Tr(Y^{(k)}|_{W_a})bigr]=4I_3, det=64≠ 0 closing 2607.10833 §5.2), and [NEW] sharper Furey ℂℓ(6) Eq. 14/19 piecewise u_1→ d, e^-toν zero-transition no-go; honestly certifies Class IIa 1-gen internal kinematics (1611.09182, 2504.16465, 2606.15235, 2607.10833). Recorded in SCORECARD.md and GRAVEYARD.md."
     ],
     "in_progress": [
-      "Under 4-Pass Devil's-Advocate Hostile Refereeing (3 Active):",
-      "P18: Dual-matched (3.68e-16 2-loop RGE agreement) Connes–Chamseddine NCG vs PDG 2026 & tachyonic spin-2 ghost",
-      "P03: Dual-reconciled beyond-LO audit of all 30 (2406.13751) + all 1,159,086 (2612.06295) KKLT candidate dS vacua & Multi-Modulus Concavity Theorem",
-      "P25: Dual-reconciled exact algebraic audit of E₈ revivals (2210.06029, 2204.05310, 0711.0770) & J_3(𝕆) / ℂℓ(6) / triality / sedenion 3-generation proposals",
-      "Blind Orthogonal Method B Cross-Checks (5 Active):",
+      "Referee Round 2 Polish / Active Hostile Refereeing (4 Active):",
+      "P13: Asymptotic Safety Lorentzian Herglotz/tachyonic-ghost discovery (2507.22169, 2606.19321) — Round 1 MINOR_REVISION (physics 100% bulletproof, zero prior art), applying final equation/contour polish",
+      "P18: Connes–Chamseddine NCG vs PDG 2026 & tachyonic spin-2 ghost (+ bonus Exact Mellin Zero-Sum No-Go) — Round 2 repair",
+      "P03: KKLT 30 (2406.13751) + 1,159,086 (2612.06295) beyond-LO audit — Round 2 repair (factor-of-2 + +c_2 CS term + generalized 718-modulus concavity)",
+      "P22: Snyder exact-SO(1,3)-invariant NCQFT & gravity — under 4-pass hostile refereeing",
+      "Blind Orthogonal Method B Cross-Checks (3 Active):",
       "P01: GWOSC O1–O4b blinded anisotropic d=5,6,7,8 SME bounds + m_g + Table D52 h-vs-hbar audit",
       "P02: Spinning & IR-finite D=4 gravitational positivity (Dirichlet walls, WGC, R^3/R⁴, Krein super-oscillation)",
-      "P08: String theory uniqueness & deformed amplitudes (Coon, hypergeometric, rescued M_r^{rm CR}, satellites, 6-pt NL1–NL3, sub-√(s) Regge no-go) bootstrap",
-      "P13: Asymptotic Safety Lorentzian unitarity & Herglotz/tachyonic-ghost audit (2507.22169, 2606.19321) + BH entropy",
-      "P22: Snyder exact-SO(1,3)-invariant NCQFT & gravity audit"
+      "P08: String theory uniqueness & deformed amplitudes (Coon, hypergeometric, rescued M_r^{rm CR}, satellites, 6-pt NL1–NL3, sub-√(s) Regge no-go) bootstrap"
     ],
     "next_up": [
       "Close out 4-pass hostile refereeing and publish expert-checkable short papers for P18 (NCG), P03 (KKLT 30 + 1.16M), and P25 (E₈/octonions/J_3(𝕆)).",
@@ -81,20 +81,20 @@
     "calibrations_approved": 6,
     "calibrations_in_progress": 0,
     "calibrations_total": 6,
-    "gates_total": 165,
-    "gates_evaluated": 5,
+    "gates_total": 195,
+    "gates_evaluated": 14,
     "gates_pass": 2,
-    "gates_fail": 3,
+    "gates_fail": 12,
     "gates_partial": 0,
-    "gates_open": 160,
-    "candidates_total": 11,
+    "gates_open": 181,
+    "candidates_total": 13,
     "candidates_active": 8,
-    "candidates_killed": 3,
+    "candidates_killed": 5,
     "new_results_approved": 4,
-    "established_count": 10,
+    "established_count": 11,
     "lean_theorems_verified": 137,
     "lean_sorry_count": 0,
-    "graveyard_count": 3,
+    "graveyard_count": 5,
     "predictions_count": 2,
     "lib_modules_count": 1,
     "skills_cards_count": 2,
@@ -1577,10 +1577,245 @@
             "citation": ""
           }
         }
+      },
+      {
+        "id": "e-single-algebra-unification-0711-0770-1006-4908-2204-05310-2210-06029",
+        "name": "E₈ Single-Algebra Unification (0711.0770, 1006.4908, 2204.05310, 2210.06029)",
+        "status_note": "KILLED (Gates A1, A2, A3, A5, B6, B7): Exact machine proof of Distler–Garibaldi (all 9 cases FS=-1, 6,560 diagrams, 255 involutions dimmathfrak{e}_8^-1≤ 128 < 180); Wilson 2210.06029 mirror-doubled 16oplus16-bar + 12 vierbeins (or 0 spinors); MDW 2204.05310 5 ghost gluons + 21 ghosts + iota-refutation; Lisi 64+1,792 omitted [Psi,Psi] terms + Coleman–Mandula (P25 Paper)",
+        "killed": true,
+        "killed_by": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "counts": {
+          "pass": 0,
+          "fail": 6,
+          "open": 9,
+          "partial": 0
+        },
+        "cells": {
+          "A1": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1, A2, A3, A5, B6, B7): Exact machine proof of Distler–Garibaldi (all 9 cases FS=-1, 6,560 diagrams, 255 involutions dimmathfrak{e}_8^-1≤ 128 < 180); Wilson 2210.06029 mirror-doubled 16oplus16-bar + 12 vierbeins (or 0 spinors); MDW 2204.05310 5 ghost gluons + 21 ghosts + iota-refutation; Lisi 64+1,792 omitted [Psi,Psi] terms + Coleman–Mandula (P25 Paper)",
+            "citation": ""
+          },
+          "A2": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1, A2, A3, A5, B6, B7): Exact machine proof of Distler–Garibaldi (all 9 cases FS=-1, 6,560 diagrams, 255 involutions dimmathfrak{e}_8^-1≤ 128 < 180); Wilson 2210.06029 mirror-doubled 16oplus16-bar + 12 vierbeins (or 0 spinors); MDW 2204.05310 5 ghost gluons + 21 ghosts + iota-refutation; Lisi 64+1,792 omitted [Psi,Psi] terms + Coleman–Mandula (P25 Paper)",
+            "citation": ""
+          },
+          "A3": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1, A2, A3, A5, B6, B7): Exact machine proof of Distler–Garibaldi (all 9 cases FS=-1, 6,560 diagrams, 255 involutions dimmathfrak{e}_8^-1≤ 128 < 180); Wilson 2210.06029 mirror-doubled 16oplus16-bar + 12 vierbeins (or 0 spinors); MDW 2204.05310 5 ghost gluons + 21 ghosts + iota-refutation; Lisi 64+1,792 omitted [Psi,Psi] terms + Coleman–Mandula (P25 Paper)",
+            "citation": ""
+          },
+          "A4": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "A5": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED (Gates A1, A2, A3, A5, B6, B7): Exact machine proof of Distler–Garibaldi (all 9 cases FS=-1, 6,560 diagrams, 255 involutions dimmathfrak{e}_8^-1≤ 128 < 180); Wilson 2210.06029 mirror-doubled 16oplus16-bar + 12 vierbeins (or 0 spinors); MDW 2204.05310 5 ghost gluons + 21 ghosts + iota-refutation; Lisi 64+1,792 omitted [Psi,Psi] terms + Coleman–Mandula (P25 Paper)",
+            "citation": ""
+          },
+          "B6": {
+            "status": "FAIL",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gates A1, A2, A3, A5, B6, B7): Exact machine proof of Distler–Garibaldi (all 9 cases FS=-1, 6,560 diagrams, 255 involutions dimmathfrak{e}_8^-1≤ 128 < 180); Wilson 2210.06029 mirror-doubled 16oplus16-bar + 12 vierbeins (or 0 spinors); MDW 2204.05310 5 ghost gluons + 21 ghosts + iota-refutation; Lisi 64+1,792 omitted [Psi,Psi] terms + Coleman–Mandula (P25 Paper)",
+            "citation": ""
+          },
+          "B7": {
+            "status": "FAIL",
+            "epistemic": "OPEN",
+            "evidence": "KILLED (Gates A1, A2, A3, A5, B6, B7): Exact machine proof of Distler–Garibaldi (all 9 cases FS=-1, 6,560 diagrams, 255 involutions dimmathfrak{e}_8^-1≤ 128 < 180); Wilson 2210.06029 mirror-doubled 16oplus16-bar + 12 vierbeins (or 0 spinors); MDW 2204.05310 5 ghost gluons + 21 ghosts + iota-refutation; Lisi 64+1,792 omitted [Psi,Psi] terms + Coleman–Mandula (P25 Paper)",
+            "citation": ""
+          },
+          "B8": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C9": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C10": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D11": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D12": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D13": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E14": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E15": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          }
+        }
+      },
+      {
+        "id": "division-algebra-j-3-clifford-sedenion-3-gen-qg-proposals-1806-09450-1910-08395-2006-16265v2-2104-01786-2409-17948v2-2607-18450v3-2609-10569",
+        "name": "Division-Algebra / J_3(𝕆) / Clifford / Sedenion 3-Gen & QG Proposals (1806.09450, 1910.08395, 2006.16265v2, 2104.01786, 2409.17948v2, 2607.18450v3, 2609.10569)",
+        "status_note": "KILLED as 3-Gen/QG Theory (Gate A1/B6/B7; also A2/A5 FAIL if Spin(11,3) gauged as 4D YM: 30 mixed ghosts): Zero 4D action/gravity; J_3(𝕆)_{ℂ} orth. frames kill SU(2)_{L/R} & colinear tripotents fail TrY=0 (det(4I_3)=64); Furey ℂℓ(6) Eq.14/19 kills u_1→ d, e^-toν; FH exotic (3,2,-5/6); 2607.18450 misses top; Gresnigt breaks omega_10 (9.7980). *(1-gen internal kinematics 1611.09182, 2504.16465, 2606.15235, 2607.10833 PASS 100% within scope; P25 Paper)*",
+        "killed": true,
+        "killed_by": [
+          "A1"
+        ],
+        "counts": {
+          "pass": 0,
+          "fail": 3,
+          "open": 12,
+          "partial": 0
+        },
+        "cells": {
+          "A1": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED as 3-Gen/QG Theory (Gate A1/B6/B7; also A2/A5 FAIL if Spin(11,3) gauged as 4D YM: 30 mixed ghosts): Zero 4D action/gravity; J_3(𝕆)_{ℂ} orth. frames kill SU(2)_{L/R} & colinear tripotents fail TrY=0 (det(4I_3)=64); Furey ℂℓ(6) Eq.14/19 kills u_1→ d, e^-toν; FH exotic (3,2,-5/6); 2607.18450 misses top; Gresnigt breaks omega_10 (9.7980). *(1-gen internal kinematics 1611.09182, 2504.16465, 2606.15235, 2607.10833 PASS 100% within scope; P25 Paper)*",
+            "citation": ""
+          },
+          "A2": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "A3": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "A4": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "A5": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "B6": {
+            "status": "FAIL",
+            "epistemic": "OPEN",
+            "evidence": "KILLED as 3-Gen/QG Theory (Gate A1/B6/B7; also A2/A5 FAIL if Spin(11,3) gauged as 4D YM: 30 mixed ghosts): Zero 4D action/gravity; J_3(𝕆)_{ℂ} orth. frames kill SU(2)_{L/R} & colinear tripotents fail TrY=0 (det(4I_3)=64); Furey ℂℓ(6) Eq.14/19 kills u_1→ d, e^-toν; FH exotic (3,2,-5/6); 2607.18450 misses top; Gresnigt breaks omega_10 (9.7980). *(1-gen internal kinematics 1611.09182, 2504.16465, 2606.15235, 2607.10833 PASS 100% within scope; P25 Paper)*",
+            "citation": ""
+          },
+          "B7": {
+            "status": "FAIL",
+            "epistemic": "OPEN",
+            "evidence": "KILLED as 3-Gen/QG Theory (Gate A1/B6/B7; also A2/A5 FAIL if Spin(11,3) gauged as 4D YM: 30 mixed ghosts): Zero 4D action/gravity; J_3(𝕆)_{ℂ} orth. frames kill SU(2)_{L/R} & colinear tripotents fail TrY=0 (det(4I_3)=64); Furey ℂℓ(6) Eq.14/19 kills u_1→ d, e^-toν; FH exotic (3,2,-5/6); 2607.18450 misses top; Gresnigt breaks omega_10 (9.7980). *(1-gen internal kinematics 1611.09182, 2504.16465, 2606.15235, 2607.10833 PASS 100% within scope; P25 Paper)*",
+            "citation": ""
+          },
+          "B8": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C9": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C10": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D11": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D12": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D13": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E14": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E15": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          }
+        }
       }
     ]
   },
   "milestones": [
+    {
+      "id": "M008",
+      "date": "2026-12-10",
+      "phase": 3,
+      "tier": "major",
+      "title": "Ruled Out E8 Single-Algebra & 3-Generation Division-Algebra Gravity Proposals (Papers #5)",
+      "epistemic": "PROVED",
+      "novelty": "KNOWN + NEW",
+      "lean_verified": false,
+      "referee_approved": true,
+      "summary": "Unconditionally accepted after blind dual verification (71/71 symbolic/numeric checks + 6 orthogonal modules across 16 opened primary papers) and a 2-round hostile referee audit: kills both E8 single-algebra unification (Distler-Garibaldi, Wilson 2022, Manogue-Dray-Wilson 2022, Lisi) and 3-generation division-algebra / Albert-algebra / Clifford / sedenion quantum gravity proposals on Gates A1, B6, and B7 (plus A2/A5 for gauged Spin(11,3)), adding a new colinear-tripotent hypercharge anomaly impossibility theorem (det = 64 != 0) closing the 2026 octonion escape hatch and a sharper piecewise Cl(6) weak-doublet obstruction, while honestly certifying that 1-generation internal kinematics passes.",
+      "tags": [
+        "NEW Paper #5",
+        "Candidates Killed",
+        "Gate A1/B6/B7 FAIL",
+        "Referee Accepted"
+      ]
+    },
     {
       "id": "M007",
       "date": "2026-12-10",
@@ -1731,6 +1966,22 @@
       "idea": "Unify classical general relativity with quantum matter via a local Markovian covariant classical-quantum path integral (avoiding graviton quantization) while invoking transverse positivity (α > 3β) to evade GW constraints on scalar metric diffusion.",
       "decisive_test": "Killing test: Exact 4D linearized Riemann + FLRW+fluid SymPy proof establishes pure transverse breathing wave h_b = 2ψ, ≤ 1.1545× cosmic fluid weakening, and exact identity D_2,scalar ≡ D_2,breath + 2 D_2,tensor, closing the transverse-positivity loophole by 10.0 decades via LVK O1–O4c1 Table 5; paired with Pedalino et al. (*Nature* 2026, 2507.21211, 172 kDa Na clusters), 100-digit Arb interval arithmetic strictly falsifies r_C → 0 by 793× (full unif) / 75.5–84.5× (transverse) even for a featureless 8 nm continuum sphere (and by 1.2× 10^6× vs LPF alone at the ^23Na nuclear level). *(Non-local smeared CQ gravity survives only inside 15.3 nm ≤ r_C ≤ 1.70 mm with a decoupled preferred-frame temporal cutoff.)*",
       "evidence": "P04 Short Paper | Method A | Method B | Referee ACCEPT"
+    },
+    {
+      "id": "G04",
+      "title": "4. E₈ Single-Algebra Unification (0711.0770, 1006.4908, 2204.05310, 2210.06029) — KILLED (Gates A1, A2, A3, A5, B6, B7)",
+      "date": "",
+      "idea": "Unify 4D Lorentz gravity and all 3 chiral Standard Model generations inside the single 248-dimensional adjoint representation of a real or complex form of E₈ (E_{8(-24)}, E_{8(8)}, or R(E_{8,ℂ})).",
+      "decisive_test": "Killing test: Exact rational/ℚ(i) dual verification proves Distler–Garibaldi across all 6,560 weighted Dynkin diagrams, all 255 torus involutions (maxdimmathfrak{e}_8^-1=128<180), and all 9 maximal compact centralizers (FS=-1, zero chiral generations); exhaustively kills Wilson (2210.06029: V_2,1=16oplus16-bar + 12 vierbeins, or 0 spinors), Manogue–Dray–Wilson (2204.05310: 5 ghost gluons in mathfrak{sl}(3,ℝ), 21 ghosts in mathfrak{so}(7,3), iota=ad_{X_1} leaves mathfrak{e}_{8(-24)}), and Lisi (0711.0770: 0 spin-1/2 in (8_v,8_v), Coleman–Mandula mixing, exact 64 Cartan + 1,792 bosonic omitted [Psi,Psi] curvature terms).",
+      "evidence": "P25 Short Paper | Method A | Method B | Referee ACCEPT"
+    },
+    {
+      "id": "G05",
+      "title": "5. 3-Generation Division-Algebraic / J_3(𝕆) / ℂℓ(6) / Sedenion QG Proposals (1806.09450, 1910.08395, 2006.16265v2, 2104.01786, 2409.17948v2, 2607.18450v3, 2609.10569) — KILLED as 3-Gen/QG Theory (Gates A1, B6, B7; A2/A5 if Spin(11,3) gauged)",
+      "date": "",
+      "idea": "Killing test: Zero models define a 4D quantum action or massless spin-2 graviton (and gauging Spin(11,3) as 4D YM incurs 30 mixed + 3 Lorentz ghosts); in J_3(𝕆)_{ℂ}, orthogonal Jordan frames annihilate SU(2)_{L/R} even without fixing J_3(ℂ) while colinear tripotents (2607.10833 §5.2) overlap (dim=24<48) and forbid any nonzero anomaly-free U(1)_Y ∈ mathfrak{u}(1)^3 (bigl[Tr(Y^{(k)}|_{W_a})bigr]=4I_3, det=64≠ 0); inside Furey's own ℂℓ(6) Eq. (14)/Eq. (19) piecewise classes, every u_1→ d and e^-→nu_1,2,3 vanishes identically; Furey–Hughes (2409.17948v2) yields exotic (3,2,-5/6) + 4-to-1+ nonlinear collapse; Furey (2607.18450v3) omits the top quark; Gresnigt (2609.10569) breaks Spin(10) chirality omega_10 (9.7980) with 928 unused dims. *(1-generation internal kinematics in 1611.09182, 2504.16465, 2606.15235, 2607.10833 survives 100% cleanly within its stated algebraic scope.)*",
+      "decisive_test": "See evidence pointer.",
+      "evidence": "P25 Short Paper | Method A | Method B | Referee ACCEPT"
     }
   ],
   "predictions": [
@@ -1799,8 +2050,8 @@
       "exists": true,
       "total": 26,
       "open": 14,
-      "in_progress": 8,
-      "resolved": 4
+      "in_progress": 7,
+      "resolved": 5
     }
   },
   "journal_latest": {
@@ -1813,6 +2064,16 @@
     ]
   },
   "recent_log": [
+    {
+      "date": "2026-12-10",
+      "actor": "Coordinator",
+      "text": "P25 (Paper #5) UNCONDITIONAL ROUND 2 REFEREE ACCEPT — Published exact algebraic audit of E₈, division-algebraic, ℂℓ(6)/ℂℓ(10), J_3(𝕆), sedenion, and Spin(11,3) unification (71/71 + 6/6 modules PASS, 16 opened primary papers); added E₈ Single-Algebra Unification & 3-Gen Division-Algebra/QG Proposals to SCORECARD.md and GRAVEYARD.md (#4 & #5)."
+    },
+    {
+      "date": "2026-12-10",
+      "actor": "Coordinator",
+      "text": "Completed Wave 1 Zero-Slop Red-Team remediation (P04, P05, P14, P20, SCORECARD.md, STATUS.md, PREDICTIONS.md, and zero-path/zero-LaTeX website sync)."
+    },
     {
       "date": "2026-12-10",
       "actor": "Coordinator — P04",
@@ -1862,16 +2123,6 @@
       "date": "2026-12-10",
       "actor": "Literature Scout",
       "text": "Opened & verified 70 primary papers (33 MB) into BASELINE_DOSSIER.md. Key corrections/discoveries: (1) Caron-Huot et al. is 2102.08951 (2102.02847 is Guerrieri-Penedones-Vieira); (2) Dec 3, 2026 2612.06295 posted 1.16M candidate KKLT dS vacua + retracted 2406.13751 Pfaffian claim; (3) LVK 2607.19293 (GWTC-5.0 TGR) explicitly skipped MDR & anisotropic SME tests — huge world-record opening for d=5,6,7 SME bounds from public GWOSC O1–O4b; (4) Dong 2610.19149 removed scalar D=4 IR log via Dirichlet walls — spinning Einstein-Maxwell & graviton R^3/R⁴ IR-finite bounds wide open; (5) LVK O1–O4c1 SGWB 2608.23477 immediately tightens Oppenheim-Sajjad 2605.05375 CQ gravity window."
-    },
-    {
-      "date": "2026-12-10",
-      "actor": "Coordinator — C06",
-      "text": "Dual blind verification of Standard Model one-generation anomaly cancellation PASSED (Method A: 82/82 symbolic Gröbner + Diophantine + Witten parity; Method B: 61/61 explicit 32× 32 Clifford → 16× 16 Spin(10) + 1,740 SM & 2,210 SM×(B-L) traces + ℤ_6 cobordism). Dispatched to 4-pass referee_v2 and Lean 4 formalizer (SMAnomalies.lean)."
-    },
-    {
-      "date": "2026-12-10",
-      "actor": "Coordinator",
-      "text": "Initialized workspace, core ledgers (STATUS.md, SCORECARD.md, PREDICTIONS.md, GRAVEYARD.md), and local Python virtual environment (sympy, mpmath, cvxpy, clarabel, scs, pdg, astropy, pandas, h5py). Noted workspace has 56 GB free; keeping all toolchains and data strictly under workspace and lean in disk usage."
     }
   ]
 }
