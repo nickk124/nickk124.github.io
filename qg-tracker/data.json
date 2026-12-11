@@ -1,20 +1,20 @@
 {
   "schema_version": 2,
-  "generated_utc": "2026-12-11T15:10:53Z",
-  "generated_est": "Dec 11, 2026 at 10:10 AM EST",
+  "generated_utc": "2026-12-11T18:53:25Z",
+  "generated_est": "Dec 11, 2026 at 01:53 PM EST",
   "program": {
     "title": "Unifying Quantum Physics & Gravity",
     "subtitle": "Testing candidate theories of quantum gravity against mathematical consistency and experimental data.",
-    "status_banner": "First full audit complete (25 verified studies; 21 standalone proposals ruled out; only string theory and holography remain open). Now running Phase 2: one-loop four-dimensional scattering bounds and explicit hidden-sector string models."
+    "status_banner": "First full audit complete (28 verified studies; 21 standalone proposals ruled out; only string theory and holography remain open). Now running Phase 2: one-loop four-dimensional scattering bounds and explicit hidden-sector string models."
   },
   "kpis": {
-    "studies_verified": 25,
+    "studies_verified": 28,
     "proposals_ruled_out": 21,
     "families_ruled_out": 17,
     "frameworks_open": 2,
-    "lean_theorems_verified": 225,
-    "major_milestones": 6,
-    "minor_milestones": 17,
+    "lean_theorems_verified": 287,
+    "major_milestones": 7,
+    "minor_milestones": 18,
     "predictions_count": 4
   },
   "milestones": [
@@ -50,130 +50,144 @@
       "id": "item-5",
       "date": "2026-12-11",
       "tier": "major",
-      "title": "Built 225 computer-checked mathematical proofs in Lean 4 covering particle anomalies, scattering bounds, and string conjectures",
-      "summary": "To eliminate human algebra errors, we formalized 225 theorems in the Lean 4 proof assistant with zero skipped steps and only standard mathematical axioms. These cover Standard Model anomaly cancellation (35 theorems), scattering-amplitude positivity bounds across all particle spins (102 theorems), and Swampland quantum-gravity conjectures (88 theorems), each independently back-translated to verify the formal statement matches the physics."
+      "title": "Built 287 computer-checked mathematical proofs in Lean 4 across five modules",
+      "summary": "To eliminate human algebra errors, we formalized 287 theorems in the Lean 4 proof assistant with zero skipped steps and only standard mathematical axioms. These cover Standard Model anomaly cancellation (35 theorems), tree-level scattering positivity bounds (102 theorems), Swampland quantum-gravity conjectures (88 theorems), finite-coupling one-loop graviton unitarity and string uniqueness (40 theorems), and de Sitter holography, doubled SYK, and discrete wormholes (22 theorems) — each independently back-translated to verify the formal statement matches the physics."
     },
     {
       "id": "item-6",
+      "date": "2026-12-11",
+      "tier": "major",
+      "title": "Derived first infrared-finite one-loop 4D graviton scattering bounds, finite-coupling string limits, and caught three 2025 JHEP bootstrap errata",
+      "summary": "Audited the two flagship 2025 JHEP one-loop gravitational bootstrap papers and proved three unpublished errors: a dimensional normalization factor off by 12.6x to 24,937x in dimensions 6 through 12, a factor-of-2 plus relative sign inversion flipping major figures and bounds in the second paper, and a failed Weinberg infrared limit. Extending parallel-wall bounds to one loop in four dimensions revealed a universal sign flip around wall width 44, rapid fourth-power loop growth, and a new optimal wall scaling. In ten dimensions, exact elastic decay-width unitarity slashes the maximum coupling of surviving non-string scattering alternatives by over 6x, narrowing them toward string theory at finite coupling."
+    },
+    {
+      "id": "item-7",
       "date": "2026-12-11",
       "tier": "major",
       "title": "Audited 1.16 million string-theory dark-energy models and caught a quark-mixing bug in a 2026 Physical Review D string Standard Model",
       "summary": "We checked every published candidate de Sitter (accelerating-universe) vacuum in string theory (30 from 2024 and 1.16 million from December 2026) beyond leading approximations and found that zero of them remain under full mathematical control. Separately, auditing the leading 2025-2026 string models of the Standard Model uncovered a reversed particle-generation bug in a peer-reviewed 2026 Physical Review D paper (giving an 847-sigma quark-mixing mismatch) and showed the December 2026 model hits strong coupling in its hidden sector."
     },
     {
-      "id": "item-7",
+      "id": "item-8",
       "date": "2026-12-11",
       "tier": "minor",
-      "title": "Launched Phase 2: testing one-loop quantum gravity scattering bounds and constructing hidden-sector string models",
-      "summary": "Moving beyond auditing existing theories, we began two constructive calculations identified as the highest-leverage next steps: computing one-loop quantum-gravity corrections to four-dimensional scattering bounds without ad hoc cutoffs, and explicitly building hidden-sector bundles on realistic string compactifications to test whether supersymmetry breaking can reach the TeV scale."
+      "title": "Built explicit hidden-sector string models (finding a Yukawa-vs.-control trilemma) and proved a 91-order dark-energy shortfall under the All-Moduli Tadpole Conjecture",
+      "summary": "Constructed the unique viable hidden-sector bundle on the December 2026 heterotic Standard Model, rescuing it from strong coupling while proving no hidden bundle can lift it to weak string volume or TeV-scale supersymmetry breaking. Contrasting this against TeV-scale hidden bundles on earlier models exposes a sharp trade-off between realistic quark/lepton masses and mathematical control. Separately, audited all 905,684 CICY and 532.6 million reflexive four-dimensional Calabi-Yau manifolds under the All-Moduli Tadpole Conjecture and proved with certified arithmetic that their discrete flux counts fall short of tuning the observed cosmological constant by at least 91 orders of magnitude."
     },
     {
-      "id": "item-8",
+      "id": "item-9",
+      "date": "2026-12-11",
+      "tier": "minor",
+      "title": "Audited non-perturbative de Sitter holography (doubled SYK and sine-dilaton gravity) and found four unpublished JHEP 2025 errata",
+      "summary": "Audited eight flagship papers on double-scaled SYK and periodic sine-dilaton models of expanding-universe holography (with 22 new computer-checked Lean 4 proofs). Caught an unpublished dropped algebraic factor across three leading papers (two published in JHEP in 2025) that makes published two-point functions vanish at the critical dimension, violate unitarity above it, and turn complex for heavy fields, plus three special-function sign and convergence errors. Proved a loophole-closed four-point breakdown in doubled SYK models (holding for both independent and shared random couplings), simplified the discrete wormhole sum via an exact Bessel-Lommel identity, and verified why two- and three-dimensional models cannot lift to four-dimensional gravitons."
+    },
+    {
+      "id": "item-10",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Completed third independent cold audit across all 25 papers with zero broken proofs",
       "summary": "A fresh reviewer explicitly tasked with defending the original authors re-checked our proofs, re-ran our Lean 4 formalizations, and audited every primary paper we cited. Every core theorem, falsification, and published error catch survived intact, and we fixed 12 minor wording and cross-table syncing details."
     },
     {
-      "id": "item-9",
+      "id": "item-11",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Ruled out pure-gravity regular black holes and checked string corrections near singularities",
       "summary": "Showed that models trying to remove black-hole singularities purely by adding an infinite series of higher-curvature gravity terms fail causality, high-energy unitarity, and stability tests, and fail algebraically in four dimensions. For string theory, confirmed that perturbative high-energy corrections pass flat-space causality but still cannot resolve black-hole interiors or create a cosmological bounce."
     },
     {
-      "id": "item-10",
+      "id": "item-12",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Ruled out non-local phase-space gravity (including a November 2026 proposal) and Relative Locality",
       "summary": "Tested two radical proposals that abandon ordinary spacetime locality. Proved that the November 2026 phase-space cutoff proposal destroys measured electron magnetism, high-energy electromagnetic running, Higgs-to-gluon decays, and strong-magnetic-field physics, while curved momentum space (Relative Locality) suffers from macroscopic causal loops and predicts a spontaneous 1.2 centimeter-per-second recoil in stationary everyday objects."
     },
     {
-      "id": "item-11",
+      "id": "item-13",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Tested whether the string-theory Tadpole Conjecture eliminates the vast landscape of vacua",
       "summary": "Caught two unpublished arithmetic errors in flagship string-landscape papers and proved a sharp split: if the Tadpole Conjecture constrains every geometric modulus, it crushes the landscape to tiny geometries with at most 24 moduli; if it constrains only complex-structure moduli, enormous numbers of string vacua still survive on verified four-dimensional Calabi-Yau mirrors."
     },
     {
-      "id": "item-12",
+      "id": "item-14",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Ruled out Verlinde's emergent gravity on 175 real galaxies, plus induced and standalone thermodynamic gravity",
       "summary": "Tested three emergent-gravity proposals. Verlinde's emergent gravity fails solar-system planetary orbits by millions of standard deviations and fails on 175 real measured galaxies (worsening to over 21 sigma once exact enclosed mass is used). Sakharov's matter-induced gravity develops an unstable spin-2 ghost below the Planck scale, and standalone thermodynamic gravity cannot reproduce quantum graviton loops."
     },
     {
-      "id": "item-13",
+      "id": "item-15",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Ruled out standalone maximal supergravity as a Theory of Everything while confirming its value as a calculation lab",
       "summary": "Maximal four-dimensional supergravity remains the best theoretical laboratory for studying graviton scattering amplitudes, and its seven- and eight-loop high-energy behavior is still open. However, we proved it cannot be a standalone unified theory because its symmetry algebra cannot fit the Standard Model's chiral quarks and leptons, its accelerating-universe solutions are unstable, and it lacks black-hole microstates."
     },
     {
-      "id": "item-14",
+      "id": "item-16",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Mapped exact limits of observer-based de Sitter algebras and finite-dimensional quantum-gravity codes",
       "summary": "Showed that recent algebraic descriptions of an expanding universe break mathematical trace consistency as soon as finite gravitational backreaction is turned on, and proved that finite-dimensional quantum-gravity models cannot preserve exact relativistic symmetry or global linear black-hole interior reconstruction. Also caught four incompatible normalization errors in a 2025 journal paper."
     },
     {
-      "id": "item-15",
+      "id": "item-17",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Falsified the minimal five-dimensional Dark Dimension benchmark with gamma-ray and collider data",
       "summary": "Tested a popular string-inspired model proposing one extra dimension of a few micrometers to explain dark energy and dark matter. Gamma-ray telescope data, Big Bang nucleosynthesis, solar-system bounds, and Large Hadron Collider limits rule out the minimal flat version and its minimal supersymmetric gravitino partner, while logging concrete targets for upcoming tabletop gravity and gamma-ray experiments."
     },
     {
-      "id": "item-16",
+      "id": "item-18",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Audited flat-space celestial holography and caught published gauge-group normalization errors",
       "summary": "Confirmed that flat-space holography remains an open frontier while ruling out three narrow sub-models (standard unitary two-dimensional celestial conformal field theory, bare Einstein gravity transforms, and self-dual curved-space gravity). Caught unpublished gauge-group scaling errors in two 2021-2022 papers and showed that four-particle scattering rules alone do not uniquely select string theory."
     },
     {
-      "id": "item-17",
+      "id": "item-19",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Ruled out real-parameter Loop Quantum Gravity and spin-foam models across 39 papers",
       "summary": "Audited discrete geometric spin-network and spin-foam models. Found large parity violations in single building blocks, a massive spin-2 ghost across all parameter choices in a recent effective area-metric formulation, four independent failures to produce chiral Standard Model fermions (including a 2,838-sigma neutrino-count refutation of a 2022 lattice proposal), and a mismatch in universal logarithmic black-hole entropy corrections."
     },
     {
-      "id": "item-18",
+      "id": "item-20",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Ruled out four-dimensional finite-layer Causal Sets and foliated Causal Dynamical Triangulations",
       "summary": "Proved with certified high-precision arithmetic that four-dimensional discrete causal-set wave operators carry complex ghost poles and break quantum positivity. For foliated Causal Dynamical Triangulations, caught an unpublished factor-of-3/2 error in a 2019 calculation and showed that quantum symmetry-breaking effects require 12 to 25 orders of magnitude of fine-tuning against astrophysical limits."
     },
     {
-      "id": "item-19",
+      "id": "item-21",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Derived new infrared-finite four-dimensional graviton scattering bounds",
       "summary": "In four dimensions, long-range gravity usually makes scattering positivity bounds blow up. Extending a recent parallel-wall geometric trick to spinning photons and gravitons, we derived the first certified infrared-finite four-dimensional bounds on electromagnetic and higher-curvature gravity couplings, and proved why the parallel-wall method hits a sharp mathematical floor."
     },
     {
-      "id": "item-20",
+      "id": "item-22",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Falsified nonlinear Schrodinger-Newton gravity and parameter-free gravitational wavefunction collapse",
       "summary": "Proved that nonlinear Schrodinger-Newton quantum mechanics allows faster-than-light signaling even at infinite separation via a new exact self-focusing constant. Showed that 2026 underground X-ray data from XENONnT rule out parameter-free gravitational collapse by 89 to 450,000 times, caught four published unit-conversion and lattice-volume errors, and proved a new minimum-temperature floor for dissipative collapse models."
     },
     {
-      "id": "item-21",
+      "id": "item-23",
       "date": "2026-12-11",
       "tier": "minor",
       "title": "Tested whether string theory is the unique consistent tree-level theory of quantum gravity",
       "summary": "Proved that four-particle scattering rules alone do NOT uniquely force string theory — we explicitly constructed alternative unitary four-particle amplitudes that obey every standard rule. However, adding six-particle consistency constraints eliminates all tested non-string alternatives and pinches the allowed space tightly around string theory."
     },
     {
-      "id": "item-22",
+      "id": "item-24",
       "date": "2026-12-10",
       "tier": "minor",
       "title": "Ruled out Noncommutative Geometry, Snyder spacetime, higher-derivative gravity, E8 unification, and a December 2026 null-cone proposal",
       "summary": "Completed five independent early-round falsifications: Connes-Chamseddine noncommutative geometry fails 2026 Higgs and top-quark data plus a new universal ghost theorem; Snyder noncommutative spacetime breaks quantum gauge symmetry and macroscopic energy conservation; local and nonlocal higher-derivative gravity all fail unitarity or causality; E8 and 3-generation octonion algebras cannot fit chiral matter or gravity; and a December 2026 null-cone gravity preprint collapses in the continuum limit."
     },
     {
-      "id": "item-23",
+      "id": "item-25",
       "date": "2026-12-10",
       "tier": "minor",
       "title": "Calibrated our entire calculation pipeline on six classic benchmarks of particle physics and gravity",
@@ -194,7 +208,7 @@
         "D": "OPEN",
         "E": "PARTIAL"
       },
-      "detail": "The only broad framework to survive all mathematical consistency and experimental kill tests so far. Our audits exposed four concrete remaining walls: zero of 1.16 million published de Sitter candidates stay under full control; realistic heterotic Standard Model compactifications hit strong coupling and leave dozens of unstabilized moduli; perturbative corrections cannot resolve black-hole or Big Bang singularities; and uniqueness beyond tree-level scattering is still unproved."
+      "detail": "The only broad framework to survive all mathematical consistency and experimental kill tests so far. Our audits exposed four concrete remaining walls: zero of 1.16 million published de Sitter candidates stay under full control; realistic heterotic Standard Model compactifications face a sharp Yukawa-vs.-control trilemma (the unique viable hidden bundle rescues strong coupling but still leaves high-scale supersymmetry breaking and unstabilized moduli), while an All-Moduli Tadpole Conjecture leaves a 91-order dark-energy shortfall on four-dimensional Calabi-Yau manifolds; perturbative corrections cannot resolve black-hole or Big Bang singularities; and while ten-dimensional finite-coupling unitarity narrows four-particle alternatives toward string theory by over 6x, strict weak-coupling uniqueness still requires multi-particle constraints."
     },
     {
       "id": "holography-emergent-spacetime",
@@ -209,7 +223,7 @@
         "D": "OPEN",
         "E": "OPEN"
       },
-      "detail": "Anti-de Sitter holography gives a genuine non-perturbative definition of quantum gravity and black-hole evaporation, but only with the wrong sign of the cosmological constant. For flat space, we ruled out three narrow celestial-holography sub-models and caught published gauge-group normalization errors; extending holography to our expanding universe remains unsolved."
+      "detail": "Anti-de Sitter holography gives a genuine non-perturbative definition of quantum gravity and black-hole evaporation, but only with the wrong sign of the cosmological constant. For flat space, we ruled out three narrow celestial-holography sub-models and caught published gauge-group normalization errors. For expanding universes, our audit of eight double-scaled SYK and periodic sine-dilaton de Sitter holography papers caught an unpublished dropped algebraic factor across three flagship papers (breaking unitarity for half the operator spectrum), proved a loophole-closed four-point breakdown in doubled SYK models, and verified why two- and three-dimensional topological models cannot lift to four-dimensional gravitons."
     },
     {
       "id": "smeared-postquantum-classical-gravity",
@@ -643,6 +657,14 @@
         "finding": "Caught two arithmetic errors in flagship moduli-stabilization papers (a missing factor of 3/2 in a Hodge-number count and an off-by-one moduli count on a Calabi-Yau fourfold)."
       },
       {
+        "area": "One-Loop Gravitational S-Matrix Bootstrap (JHEP, 2025)",
+        "finding": "Found three unpublished errors across the two flagship 2025 JHEP one-loop bootstrap papers: a loop-measure factor off by 12.6x to 24,937x in dimensions 6 through 12 (plus a missing polynomial term, a dropped factor of 8 in 8D, and a broken Weinberg infrared limit), and a factor-of-2 plus relative sign inversion flipping mixed gravity-EFT and crossing-symmetric plots in the second paper."
+      },
+      {
+        "area": "Doubled-SYK de Sitter Holography & Liouville Gravity (2023–2025)",
+        "finding": "Found an unpublished dropped algebraic factor across three flagship de Sitter holography papers (including two 2025 JHEP publications) that causes published two-point correlators to vanish at the critical dimension, violate unitarity above it, and turn complex for heavy fields, alongside three special-function sign and convergence errors in a 2025 Liouville-de Sitter paper."
+      },
+      {
         "area": "Celestial Holography & Observer de Sitter Algebras (2021–2025)",
         "finding": "Caught gauge-group Casimir scaling errors in two 2021–2022 celestial holography papers and four incompatible normalization errors in a 2025 de Sitter algebra paper."
       },
@@ -666,6 +688,16 @@
         "name": "Swampland & Quantum-Gravity Conjectures",
         "count": 88,
         "scope": "Exact algebraic proofs for Weak Gravity extremal charge-to-mass ratios, Distance Conjecture species scales, Tadpole bounds, and black-hole entropy inequalities."
+      },
+      {
+        "name": "Finite-Coupling Graviton Positivity & String Uniqueness",
+        "count": 40,
+        "scope": "Exact rational and integer proofs covering nonlinear partial-wave unitarity disks, K-matrix saturation, parallel-wall kinematic positivity, all-order Newton power-sum locality, universal satellite defect factorization, and ten-dimensional elastic decay-width narrowing."
+      },
+      {
+        "name": "De Sitter Holography, Doubled SYK & Discrete Wormholes",
+        "count": 22,
+        "scope": "Exact rational and inductive proofs covering q-deformed chord decoupling, the dropped unitarity-breaking factor, sine-dilaton entropy ratios, all-N Bessel-Lommel discrete-wormhole telescoping, and four-dimensional graviton, Weyl, and Higuchi ghost obstructions."
       }
     ]
   }
