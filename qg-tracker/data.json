@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_utc": "2026-12-11T15:09:07Z",
-  "generated_est": "Dec 11, 2026 at 10:09 AM EST",
+  "generated_utc": "2026-12-11T15:10:53Z",
+  "generated_est": "Dec 11, 2026 at 10:10 AM EST",
   "program": {
     "title": "Unifying Quantum Physics & Gravity",
     "subtitle": "Testing candidate theories of quantum gravity against mathematical consistency and experimental data.",
@@ -545,5 +545,128 @@
       "experiment": "Sub-millimeter tabletop gravity experiments, future gamma-ray space telescopes, dark-energy galaxy surveys, and the Large Hadron Collider",
       "summary": "If one hidden extra dimension of a few micrometers explains dark energy, Newton's inverse-square law must deviate at 7.4 micrometers (or 14.8 micrometers in symmetric setups), inner-galaxy gamma-ray telescopes will see decaying extra-dimensional gravitons, and dark-energy surveys will measure a non-zero evolution rate."
     }
-  ]
+  ],
+  "technical_details": {
+    "calibrations": [
+      {
+        "name": "Critical Dimensions & 10D Anomaly Cancellation",
+        "result": "D = 26 (bosonic), D = 10 (superstring), and dim G = 496 (SO(32) or E8 x E8)",
+        "methods": "Light-cone Lorentz algebra & index polynomials vs. covariant BRST central charges & explicit root systems"
+      },
+      {
+        "name": "Type II String Four-Graviton Amplitude",
+        "result": "Supergravity pole + zeta(3) R^4 leading string correction and 10D unitarity positivity",
+        "methods": "Virasoro-Shapiro worldsheet integral & Gegenbauer partial waves vs. open-string KLT squaring & Regge limits"
+      },
+      {
+        "name": "Graviton Scattering as Double Copy of Gluons",
+        "result": "Exact tree-level 4- and 5-graviton match to Einstein-Hilbert gravity via Yang-Mills squared",
+        "methods": "4D spinor-helicity KLT & Hodges determinants vs. covariant BCJ numerators & expanded Einstein-Hilbert Feynman rules"
+      },
+      {
+        "name": "One-Loop Quantum Correction to Newton's Law",
+        "result": "Universal long-distance quantum gravity coefficient +41/(10 pi) G hbar / (c^3 r^2)",
+        "methods": "Covariant harmonic-gauge 1-loop Feynman diagrams vs. on-shell generalized unitarity 2-graviton cut"
+      },
+      {
+        "name": "Hawking Temperature & Black-Hole Microstate Counting",
+        "result": "T_H = hbar c^3 / (8 pi G M k_B) and exact Strominger-Vafa 5D black-hole entropy S = A/(4G)",
+        "methods": "Euclidean horizon geometry + Cardy formula vs. quantum tunneling + attractor mechanism + exact partition count"
+      },
+      {
+        "name": "Standard Model Anomaly Cancellation (One Generation)",
+        "result": "Exact cancellation of all gauge, mixed gauge-gravitational, and Witten global SU(2) anomalies",
+        "methods": "Symbolic Diophantine hypercharge uniqueness vs. explicit Spin(10) 16-spinor Clifford traces (1,740 checks)"
+      }
+    ],
+    "gates": [
+      {
+        "group": "Consistency (Lethal — failing any gate rules out the theory)",
+        "items": [
+          "1. Mathematically defined: degrees of freedom, dynamics, and observables stated precisely enough that independent calculations agree.",
+          "2. Unitary and causal: positive probabilities, no ghosts or tachyons, causal signal propagation, stable vacuum.",
+          "3. Anomaly-free: all gauge, gravitational, mixed, and global quantum anomalies cancel.",
+          "4. High-energy predictive: controlled scattering above the Planck scale with microstate density matching black-hole entropy.",
+          "5. Evades known no-go theorems: Weinberg-Witten, Coleman-Mandula, soft gravitons, fermion doubling, Kaluza-Klein chirality, Maldacena-Nunez, no global symmetries, and radiative Lorentz-violation fine-tuning."
+        ]
+      },
+      {
+        "group": "Gravity & Matter Recovery",
+        "items": [
+          "6. General relativity: massless spin-2 graviton with universal coupling, Einstein's equations, and the +41/(10 pi) quantum loop correction.",
+          "7. Standard Model: exact SU(3) x SU(2) x U(1) gauge group, three chiral generations, Higgs, and measured masses and mixings.",
+          "8. Cosmology: four large dimensions, cosmic acceleration, dark matter, baryon asymmetry, and cosmic microwave background perturbations."
+        ]
+      },
+      {
+        "group": "Black Holes",
+        "items": [
+          "9. Black-hole entropy: S = A/(4G) from microscopic state counting, including universal one-loop logarithmic corrections.",
+          "10. Unitary evaporation: microscopic Page curve plus an explicit account of the interior singularity."
+        ]
+      },
+      {
+        "group": "Experimental Data (Lethal — contradicting data rules out the theory)",
+        "items": [
+          "11. Gravity & spacetime tests: Lorentz/CPT invariance, equivalence principle, short-range gravity, binary pulsars, and gravitational-wave propagation.",
+          "12. Particle physics limits: proton decay, electric dipole moments, flavor physics, neutrino masses, and collider searches.",
+          "13. Cosmological observations: Big Bang nucleosynthesis, cosmic microwave background, large-scale structure, and dark energy."
+        ]
+      },
+      {
+        "group": "Predictive Power",
+        "items": [
+          "14. Falsifiable prediction: at least one concrete number differing from low-energy general relativity + Standard Model, logged before comparing with data.",
+          "15. Explanatory power: at least one unexplained Standard Model or cosmological fact derived without fitting."
+        ]
+      }
+    ],
+    "errata": [
+      {
+        "area": "String Standard Model (Physical Review D, 2026)",
+        "finding": "Caught a reversed particle-generation assignment in the published quark-mass benchmark, turning a claimed realistic CKM quark-mixing match into an 847-sigma discrepancy."
+      },
+      {
+        "area": "Gravitational-Wave Lorentz-Violation Tables & Software (2026)",
+        "finding": "Found a factor of (2 pi)^2 = 39.48 unit-conversion error (h vs. h-bar) in Table D52 of the 2026 Data Tables for Lorentz and CPT Violation, plus an opposite Fourier sign convention in the official bilby_tgr modified-dispersion code."
+      },
+      {
+        "area": "Asymptotic Safety Spectral Propagators (2025–2026)",
+        "finding": "Exact inversion of the published graviton propagators in the two flagship 2025–2026 Lorentzian Asymptotic Safety papers revealed hidden unstable Euclidean ghost poles whose negative residues match the authors' own published numbers and explain two unexpected sign flips."
+      },
+      {
+        "area": "Classical-Quantum Gravity Loophole (May 2026)",
+        "finding": "Proved an exact breathing-mode cancellation identity closing a claimed 10-order-of-magnitude gravitational-wave loophole in point-local postquantum classical gravity."
+      },
+      {
+        "area": "String-Landscape Tadpole Conjecture Benchmarks (2021–2023)",
+        "finding": "Caught two arithmetic errors in flagship moduli-stabilization papers (a missing factor of 3/2 in a Hodge-number count and an off-by-one moduli count on a Calabi-Yau fourfold)."
+      },
+      {
+        "area": "Celestial Holography & Observer de Sitter Algebras (2021–2025)",
+        "finding": "Caught gauge-group Casimir scaling errors in two 2021–2022 celestial holography papers and four incompatible normalization errors in a 2025 de Sitter algebra paper."
+      },
+      {
+        "area": "Causal Dynamical Triangulations & Gravitational Collapse (2019–2026)",
+        "finding": "Caught an unpublished factor-of-3/2 radiative speed-of-light error in a 2019 foliated-gravity study and four unit-conversion / crystal-lattice volume errors across gravitational-collapse papers."
+      }
+    ],
+    "lean_modules": [
+      {
+        "name": "Standard Model Anomaly Cancellation",
+        "count": 35,
+        "scope": "Exact rational and integer proofs of all perturbative gauge, mixed gauge-gravitational, and global SU(2) parity cancellation conditions for one and three generations."
+      },
+      {
+        "name": "Scattering Positivity & Unitarity Bounds",
+        "count": 102,
+        "scope": "Exact dispersion-relation positivity identities, crossing symmetries, spinor-helicity selection rules, and finite-coupling unitarity bounds across scalar, photon, and graviton scattering."
+      },
+      {
+        "name": "Swampland & Quantum-Gravity Conjectures",
+        "count": 88,
+        "scope": "Exact algebraic proofs for Weak Gravity extremal charge-to-mass ratios, Distance Conjecture species scales, Tadpole bounds, and black-hole entropy inequalities."
+      }
+    ]
+  }
 }

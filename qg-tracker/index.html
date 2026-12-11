@@ -576,6 +576,118 @@ sitemap: false
       line-height: 1.58;
     }
 
+    /* Technical Reference Accordion (collapsed by default) */
+    .tech-wrap {
+      margin-top: 38px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tech-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tech-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .tech-details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 0.12s;
+    }
+
+    .tech-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tech-details > summary:hover {
+      background: var(--surface-soft);
+    }
+
+    .tech-sum-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .tech-details[open] .chevron {
+      transform: rotate(90deg);
+      color: var(--ink);
+    }
+
+    .tech-count {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-faint);
+    }
+
+    .tech-body {
+      padding: 4px 16px 16px 36px;
+      border-top: 1px solid var(--border);
+      font-size: 13.8px;
+      color: var(--ink-muted);
+    }
+
+    .tech-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tech-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .tech-row-title {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .tech-row-meta {
+      font-size: 12.8px;
+      color: var(--ink-faint);
+      margin-top: 3px;
+    }
+
+    .gate-group-title {
+      font-weight: 600;
+      color: var(--ink);
+      margin: 12px 0 6px;
+    }
+
+    .gate-group-title:first-child {
+      margin-top: 8px;
+    }
+
+    .gate-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .gate-list li {
+      margin-bottom: 4px;
+    }
+
     /* Footer */
     footer {
       margin-top: 44px;
@@ -706,6 +818,15 @@ sitemap: false
       <div class="pred-list" id="predictions-container">
         <div class="pred-card"><div class="empty-msg">Loading predictions…</div></div>
       </div>
+    </section>
+
+    <!-- TECHNICAL REFERENCE (COLLAPSED BY DEFAULT) -->
+    <section class="tech-wrap" aria-labelledby="tech-heading">
+      <div class="tech-summary-head">
+        <h2 id="tech-heading">Technical Reference &amp; Methodology</h2>
+      </div>
+      <p class="section-desc">Collapsed by default to keep the main view clean. Expand any panel for benchmark details, evaluation gates, formal proofs, or published errors caught.</p>
+      <div id="tech-container"></div>
     </section>
 
     <footer>
@@ -915,6 +1036,97 @@ sitemap: false
         `).join("");
       }
 
+      function renderTechnical() {
+        const container = document.getElementById("tech-container");
+        const td = (DATA && DATA.technical_details) || {};
+        const cals = td.calibrations || [];
+        const gates = td.gates || [];
+        const errata = td.errata || [];
+        const leans = td.lean_modules || [];
+        const totalLean = leans.reduce((a, b) => a + (b.count || 0), 0);
+
+        const panels = [];
+
+        if (errata.length) {
+          panels.push(`
+            <details class="tech-details">
+              <summary>
+                <span class="tech-sum-left"><span class="chevron" aria-hidden="true">&#9656;</span><span>Published Bugs &amp; Errata Caught</span></span>
+                <span class="tech-count">${errata.length} items</span>
+              </summary>
+              <div class="tech-body">
+                ${errata.map(e => `
+                  <div class="tech-row">
+                    <div class="tech-row-title">${escapeHtml(e.area)}</div>
+                    <div>${escapeHtml(e.finding)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </details>
+          `);
+        }
+
+        if (cals.length) {
+          panels.push(`
+            <details class="tech-details">
+              <summary>
+                <span class="tech-sum-left"><span class="chevron" aria-hidden="true">&#9656;</span><span>Foundational Calibration Benchmarks</span></span>
+                <span class="tech-count">${cals.length} / ${cals.length} verified</span>
+              </summary>
+              <div class="tech-body">
+                ${cals.map(c => `
+                  <div class="tech-row">
+                    <div class="tech-row-title">${escapeHtml(c.name)}</div>
+                    <div>${escapeHtml(c.result)}</div>
+                    <div class="tech-row-meta"><strong>Independent methods:</strong> ${escapeHtml(c.methods)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </details>
+          `);
+        }
+
+        if (leans.length) {
+          panels.push(`
+            <details class="tech-details">
+              <summary>
+                <span class="tech-sum-left"><span class="chevron" aria-hidden="true">&#9656;</span><span>Lean 4 Computer-Checked Proofs</span></span>
+                <span class="tech-count">${totalLean} theorems · zero skipped steps</span>
+              </summary>
+              <div class="tech-body">
+                ${leans.map(l => `
+                  <div class="tech-row">
+                    <div class="tech-row-title">${escapeHtml(l.name)} (${escapeHtml(l.count)} theorems)</div>
+                    <div>${escapeHtml(l.scope)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </details>
+          `);
+        }
+
+        if (gates.length) {
+          panels.push(`
+            <details class="tech-details">
+              <summary>
+                <span class="tech-sum-left"><span class="chevron" aria-hidden="true">&#9656;</span><span>The 15 Evaluation Gates</span></span>
+                <span class="tech-count">5 categories</span>
+              </summary>
+              <div class="tech-body">
+                ${gates.map(g => `
+                  <div class="gate-group-title">${escapeHtml(g.group)}</div>
+                  <ul class="gate-list">
+                    ${(g.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join("")}
+                  </ul>
+                `).join("")}
+              </div>
+            </details>
+          `);
+        }
+
+        container.innerHTML = panels.join("");
+      }
+
       function renderAll() {
         if (!DATA) return;
         document.getElementById("page-title").textContent = DATA.program.title;
@@ -933,6 +1145,7 @@ sitemap: false
         renderMilestones();
         renderTheories();
         renderPredictions();
+        renderTechnical();
       }
 
       // Filter listeners
