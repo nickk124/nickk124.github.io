@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_utc": "2026-12-11T15:00:55Z",
-  "generated_est": "Dec 11, 2026 at 10:00 AM EST",
+  "generated_utc": "2026-12-11T15:09:07Z",
+  "generated_est": "Dec 11, 2026 at 10:09 AM EST",
   "program": {
     "title": "Unifying Quantum Physics & Gravity",
-    "subtitle": "A plain-English research tracker testing candidate theories of quantum gravity against mathematics and real experimental data.",
+    "subtitle": "Testing candidate theories of quantum gravity against mathematical consistency and experimental data.",
     "status_banner": "First full audit complete (25 verified studies; 21 standalone proposals ruled out; only string theory and holography remain open). Now running Phase 2: one-loop four-dimensional scattering bounds and explicit hidden-sector string models."
   },
   "kpis": {
