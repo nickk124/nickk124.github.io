@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-11T02:18:49Z",
-  "generated_est": "2026-12-10 21:18:49 EST",
+  "generated_utc": "2026-12-11T04:11:52Z",
+  "generated_est": "2026-12-10 23:11:52 EST",
   "status_last_updated": "2026-12-11",
   "program": {
     "title": "QFT + Gravity Unification · Live Research Log",
     "subtitle": "Unlisted live milestone ledger — dual independent derivations, 4-pass blind hostile refereeing, Lean 4 formalization",
     "current_phase_id": 3,
-    "current_phase_label": "Phase 3 (Round 2/3 Closure & Round 4 Active)",
-    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems). 15 frontier papers unconditionally referee-ACCEPTed + 225 machine-checked Lean 4 theorems (P05 102 Lean 4 thms, P20, P14, P04, P25, P13 [Wave-2 hardened], P03, P22, P18 [Wave-2 hardened], P08, P24, P02, P06 88 Lean 4 thms, P17 Causal Sets/CDT, P16 LQG & EPRL Spin Foams; 13 candidate rows killed on Scorecard — only 2 textbook rows left: P15 N=8 SUGRA & P19 Celestial/Emergent Spacetime!). P01 (GWOSC O1–O4b SME) is completing Method B Round-2 fixes; Round 4 (P15 Method B, P19 A, P10 A, P07 A) is actively running!",
+    "current_phase_label": "Phase 3–4 (20 Referee-ACCEPTed Papers; ALL Textbook Scorecard Rows Closed!)",
+    "current_phase_summary": "Step 1 Calibration is 6/6 REFEREE ACCEPT (+ 35 Lean 4 theorems). 20 frontier papers unconditionally referee-ACCEPTed + 225 machine-checked Lean 4 theorems (P05 102 Lean 4 thms, P20, P14, P04, P25, P13, P03, P22, P18, P08, P24, P02, P06 88 Lean 4 thms, P17, P16, P19 Celestial/Emergent Holography, P10 Dark Dimension & Gravitino, P11+P21 dS Type II_1 & Non-Isometric Codes, P15 N=8 SUGRA & Amplitudes, and P01 World-Record GWOSC O1–O4b Anisotropic SME + m_g; 15 Graveyard entries; 100% of all textbook Scorecard rows closed!). The final 5 frontier problems (P26 Sakharov/Jacobson/Verlinde + SPARC, P07 Dec 2026 Heterotic CY3 SM, P09 Tadpole Conjecture & Vacuum Selection, P12 Singularity Resolution vs. Causality, and P23 Born-Reciprocal/Metastring) are in active refereeing / blind verification!",
     "established": [
       "C06 (Standard Model 1-Generation Anomaly Cancellation) — REFEREE VERDICT: ACCEPT + LEAN 4 claimcheck PASS (claim.md, referee report, SMAnomalies.lean, lean_backtranslation.md): Dual blind verification (Method A: 82/82; Method B: 61/61) + 35 Lean 4 theorems (zero sorry, standard/zero axioms) independently audited via blind English back-translation (claimcheck).",
       "C01 (Critical Dimensions D=26, 10 & 10D Green–Schwarz Anomaly Cancellation dim G = 496) — REFEREE VERDICT: ACCEPT (claim.md, referee report): Dual blind verification (Method A: 64/64 light-cone Fock Lorentz closure + A/A_{3/2}/L + 66-algebra scan; Method B: 125/125 BRST nilpotency + SO(10) skew-eigenvalues + full-rank E₈/D_16 root-system polynomial rings + unstrided 480^2 Weyl closure) + 38/38 hostile referee probes.",
@@ -30,23 +30,25 @@
       "P02 ([PROVED, computer-assisted; NEW] — Spinning & IR-Finite D = 4 Gravitational Positivity Bounds: Einstein–Maxwell WGC, Pure-Graviton R^3/R⁴, & Krein Super-Oscillation) — UNCONDITIONAL ROUND 3 REFEREE ACCEPT (Paper, referee report): Dual blind verification (35.5s41/41 PASS-W error + 135.7s54/54 PASS, exit 0, 0 warnings) + 3-round hostile referee extend Dong's (2610.19149) scalar Dirichlet strip to J=1, 2 via Abelian SO(2) holomorphic de-rotation (e^{-2iJχ}) & Neumann m=0 decoupling, certifying IR-finite D=4 Einstein–Maxwell bounds (g2 >= -75.9503/-71.0519 gap-free 2D Askey Arb, -58.6070/-59.0418-2*chi ℓinℤ LP, TE16*a1+2.225*b/M_P^2 >= -87.84, pole-safe 2/3-mode WV 124.39/137.25), 100% gap-free 3-region Arb untruncated pure-graviton fwdB4 bounds over ALL (μ,ℓ)∈[1,∞)timesℤ with exact -4*chi, exact cos(4χ)+cos(8arctan(2k/q)), 8-corner (g_5, g_6, g_6') absorption, and H_+ + H_- spin-2 witness PASS (g4 <= 61.0542 [A] / 64.0711 [B], |g3|^2 <= 844.880 [A] / 857.299 [B] [Eq. 4.6: 244.22] at Y0=40; 111.5813/114.9640, 1441.420/1462.582 [446.33] at Y0=65), and the 80/160-digit Krein super-oscillation obstruction (|h*|_2^2: 3.2045 -> 7.1904e18).",
       "P06 ([PROVED, Lean 4 + Arb + SDP; KNOWN + NEW] — Swampland Conjectures: Axionic WGC 2605.05305v1, 4-Phase Stieltjes Cumulants, Class S / SharpDC 2608.28333v2, & Species Polytopes 2405.20332v1) — UNCONDITIONAL STAGE-2 REFEREE ACCEPT + 2-STAGE BLIND LEAN 4 claimcheck PASS (Paper, SwamplandPositivity.lean, referee report): Dual blind verification (16.41s43/43 PASS + 7.49s byte-exact, exit 0, 0 warnings under -W error) + 88 public Lean 4 theorems (pure Init, 0 sorry, -DwarningAsError=true, strictly [propext, Classical.choice, Quot.sound], Tier-I moment theory vs Tier-II algebraic lemmas cleanly separated) prove 4 2605.05305v1 App. C (C9)–(C11) defects, KK dual-radius identity beta_{rm crit}^{rm AdS}=√(2)|vecζ_{rm KK_1}|, 4D CY3 n=3 & transversely PD S=T diagonal + rigid-CY3 IIA R-R C_3 gamma_D2=2 (hep-th/0412183v1) violations, exact 4-phase C^1-smooth kappa_5(r) refuting Fn. 10, complete 5-theory sporadic 4D N=2 Lagrangian SharpDC classification (5/11 global min for 1309.5160 SU(3)× SU(2)+1/2(8,2) + four 10/21 stars + exact 13/27 floor for c>20/3), Sec. 3.2 5-rung anomaly-free ladder (19/40^+ < 257/540 < 43/90 < 29/60 < 1/2), and 2405.20332v1 Eq. (4.15) 9D species polytope erratum. Recorded in SCORECARD.md.",
       "P17 ([PROVED, computer-assisted; KNOWN + NEW] — Causal Set Theory & Causal Dynamical Triangulations Audit: Zero-Float-Trust Pure-Arb Ghost & OS-RP Proofs, Exact g_{rm SA}≡tilde g_2D, & 1805.10299 Eq. 50 Erratum) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (CST KILLED on A2/B8; Foliated CDT KILLED on A5 & A4 if Local UV CFT) (Paper, referee report): Dual strictly blind verification (58.28s78/78 PASS-W error + 113.91s5/5 PASS, exit 0, 0 warnings, ZERO float trust!) certifies 53–55-digit complex ghost pair (Z_*=-25.384± 3.795i, 2ReR_*=-1.7907<-1), gap-free pure-Arb N_{rm zeros}=2 + unclamped 351-pt 5-layer GCB scan (min N_{rm zeros}=2, extending 1502.01655 Eq. A30), pure-Arb OS-RP kill (tilde G_E''(0^+,1)=-1.8715, det H_2<0 at k=1,√(2),π/2, calibrated against positive 2D CS & 4D SA 1502.01655 proved g_{rm SA}≡tilde g_2D, min_eig=+8.991e-7, pure-Arb det H_2,det H_3>0), continuum-avg CPS evasion vs 3.30× 10^4× cosmo/LHC squeeze & k_{rm LP}/ρ^{1/4}=4.93–5.34, AND catches an unpublished [NEW] factor-of-3/2 erratum in 1805.10299 Eq. (50) (true (β)/(6π^2) vs 1/(4π^2), proving 12–25 dec radiative LV / Lambda_max^{rm shift}=3.159× 10^8 GeV). Recorded in SCORECARD.md and GRAVEYARD.md (#11–#12).",
-      "P16 ([PROVED + DERIVED; KNOWN + NEW] — Loop Quantum Gravity & EPRL / Effective Spin Foams Audit) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (KILLED on Gates A3, A5, B6 [fixed γ], B7, C9; plus A2 for Area-Metric EFT & D11 for Fixed-Frame Matter) (Paper, referee report): Dual strictly blind verification across 39 opened papers (15.91s + 14.0s, exit 0, 0 warnings) proves 184–213x parity violation & lambda_1=-354.72<0, flatness N_4≥ 5.099× 10^49–2.673× 10^50 (L_max=0.730–1.105 nm) per 1 M_odot BH (2611.36633v2), triple-proved general-ρ massive spin-2 ghost for ALL ρinℝ in Dittrich (2608.16046v2, crediting 2312.13935v2 Sec. VI; real-basis velocity Hessian (+5.8737, 0, -4.8737)), 4-way chiral fermion kill incl. [NEW] refutation of ZLH (2212.00933v1: 8.000× 1L Π, LEP N_ν=24 2,838.3σ, BBN g_*=72, QCD b_0=-21<0, all-SM CMB N_{rm eff}=2.500) & Thiemann SLAC +1/(6π a)|q_1|, live CPS overshoot 1.383e12x / 4.149e17x, and universal -167/90ln A_H Sen BH log deficit. Recorded in SCORECARD.md and GRAVEYARD.md (#13)."
+      "P16 ([PROVED + DERIVED; KNOWN + NEW] — Loop Quantum Gravity & EPRL / Effective Spin Foams Audit) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (KILLED on Gates A3, A5, B6 [fixed γ], B7, C9; plus A2 for Area-Metric EFT & D11 for Fixed-Frame Matter) (Paper, referee report): Dual strictly blind verification across 39 opened papers (15.91s + 14.0s, exit 0, 0 warnings) proves 184–213x parity violation & lambda_1=-354.72<0, flatness N_4≥ 5.099× 10^49–2.673× 10^50 (L_max=0.730–1.105 nm) per 1 M_odot BH (2611.36633v2), triple-proved general-ρ massive spin-2 ghost for ALL ρinℝ in Dittrich (2608.16046v2, crediting 2312.13935v2 Sec. VI; real-basis velocity Hessian (+5.8737, 0, -4.8737)), 4-way chiral fermion kill incl. [NEW] refutation of ZLH (2212.00933v1: 8.000× 1L Π, LEP N_ν=24 2,838.3σ, BBN g_*=72, QCD b_0=-21<0, all-SM CMB N_{rm eff}=2.500) & Thiemann SLAC +1/(6π a)|q_1|, live CPS overshoot 1.383e12x / 4.149e17x, and universal -167/90ln A_H Sen BH log deficit. Recorded in SCORECARD.md and GRAVEYARD.md (#13).",
+      "P19 (Paper #16, [PROVED, computer-assisted; KNOWN + NEW] — Emergent Spacetime, Celestial Holography & w_{1+∞} Audit) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (ACTIVE FRONTIER for Λ>0 QG+SM; 3 Proved Sub-Hypothesis Kills) (Paper, referee report): Closes Emergent Spacetime / Holography Scorecard row (0 PASS / 0 FAIL / 15 OPEN for real 4D Λ>0 QG+SM; AdS/CFT PASS A1/A2/C9/C10 strictly for Λ<0); proves 3 sub-hypothesis kills (2D OS-RP CCFT, standalone tree EH-GR Mellin, self-dual/Burns Mabuchi gravity with Tr((g^-1Ric)^2)=2/(\\|u\\|^2+1)^4); uncovers [NEW]2206.08322v3 & 2111.11356v2 SU(N_c) errata (exact physical ratio 120/N_c, Fix A + Fix B) and [NEW] 4-tier P08 celestial taxonomy (M_{0.25}^{rm CR} fails via Res_{β=+4}=-25/84).",
+      "P10 (Paper #17, [PROVED + DERIVED + NUMERICAL; KNOWN + NEW] — Dark Dimension & Gravitino Mass Conjecture vs. 2026 Sub-mm, DESI DR2, γ-Ray & LHC Data) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (String Theory Step 2 #5 + P10-A Registered) (Paper, referee report): Kills minimal flat 2-deriv 5D Dark Dimension at ell_{rm Cas}=7.402 mum (R < 0.239–0.266 μm, 743–824 meV, c_n^2=2), exact Cassini 21,739σ/20,000× & Radion 3.10× 10^60rho_Λ crisis, converged 2507.03090v3 Eq. (12) w_{rm DE,eff}(z=1)=-1.0580, catches 2 [NEW] errata (HR v3 Eq. 39 5.49–6.00 m; GMOV 7× Eqs. 3.18–3.19), and proves [NEW] Majorana–Gravitino–LHC Pincer (7.2–24.1× excl. even at exact maximal GMSB g(1^-)=2ln 2). Logged P10-A in PREDICTIONS.md.",
+      "P11+P21 (Paper #18, [PROVED, computer-assisted; KNOWN + NEW] — Observer-Dressed dS Type II_1 Algebras Beyond G_N→ 0 & Finite-Dim Non-Isometric Codes + 2411.07296v2 Errata) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (ACTIVE / OPEN Broad Frameworks; 2 Standalone Sub-Hypothesis Kills) (Paper, referee report): Live PDG 2026 Arb S_{rm dS}^{rm Planck}∈[3.2270,3.4102]× 10^122; [NEW] Trace-Cyclicity Uniqueness Theorem & linear O(G_N) 4D SdS cyclicity kill (even for local beta_c(y)); Giddings 2510.24833v4 + qT_00/q_1q_2/r_12 + Witten finite-1/j positivity kill (-56/243, -2.59e-8); triple-proved finite-D unitary 4D Poincaré triviality; [NEW] universal commuting-Hermitian S_4 Wick commutator identity (2(D^2-1))/(D^4)(\\|A\\|_F^2\\|B\\|_F^2-|⟨ A,Brangle_F|^2) & exact finite-D unconstrained linear floor 1-rank(V)/d_{rm eff}→ 1; and [NEW] verbatim-verified 2411.07296v2 (*JHEP* 02 (2025) 150) 4-incompatible-powers-of-|A| normalization errata (missed by 2606.13559v1 App. D). Recorded in SCORECARD.md and GRAVEYARD.md (#14).",
+      "P15 (Paper #19, [PROVED, computer-assisted; KNOWN + NEW] — 4D N=8 Supergravity & Scattering-Amplitudes Program Audit) — UNCONDITIONAL ROUND 2 REFEREE ACCEPT (Closes FINAL Textbook Scorecard Row; KILLED as Standalone ToE, PASSES as Premier Perturbative Lab) (Paper, referee report): Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff (N=2 χ≠ 0 ±(χ)/12ln g_s); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition + non-SU(8)-covariant Goldstino SU(8)+U(1)_Y SM no-go + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423); full 70× 70 electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata. Recorded in SCORECARD.md and GRAVEYARD.md (#15).",
+      "P01 (Paper #20, [DERIVED + NUMERICAL; NEW] — World-Record Blinded GWOSC O1–O4b Anisotropic d=5,6,7,8 GW SME Bounds & Graviton Mass) — UNCONDITIONAL ROUND 3 REFEREE ACCEPT (P01-A Unblinded / NULL 0.00σ) (Paper, referee report): Pre-registered, calibration-gated, blinded-then-unblinded exact sky-marginalized Bayesian inference across N=40–112 clean BBHs (16/16 MCMC blocks hat R_max < 1.01, ESS_min > 2{,}800; 183/183 1D modes < 1e-3): first-ever simultaneous GW SME bounds at d=6 (9.93e-11/1.03e-10 m^2), d=7 (5.82e-5/3.49e-5 m^3), d=8 (38.6/21.5 m^4; iso 1.38e-2/1.65e-2 m^4), 3.8–6.7× tighter 16-mode d=5 (2.60e-15/1.47e-15 m; 1.72–1.86× on identical 40 O4a events), tighter m_g ≤ 1.62–1.67× 10^-23 eV/c^2 (12.2–15.6%), [NEW] (2π)^2 = 39.4784× h-vs-hbar erratum in 0801.0287v19 Table D52, [NEW]bilby_tgr/mdr/source.py Fourier-sign audit, and zero detections (p_global = 1.0000). Updated PREDICTIONS.md (P01-A)."
     ],
     "in_progress": [
-      "Final Round-2 Revision Polish (1 Active):",
-      "P01: GWOSC O1–O4b blinded anisotropic d=5,6,7,8 SME + m_g (Method A Round-2 complete; Method B completing Round-2 fixes)",
-      "Round 4 Frontier & Textbook Scorecard Closure (4 Active):",
-      "P15: N=8 Supergravity UV boundary, E_{7(7)}, exact SU(8) SM no-go, Sen BH logs (Method A 31/31 PASS-W error13.4s complete; strictly blind Method B active!)",
-      "P19 Method A: Emergent Spacetime & Flat-Space Celestial Holography, w_{1+∞} Jacobi obstructions & Mellin positivity.",
-      "P10 Method A: Dark Dimension & Gravitino Mass Conjecture vs 2026 sub-mm gravity (2611.38148), DESI, NS heating & BBN.",
-      "P07 Method A: Explicit Heterotic Line-Bundle CY3 Standard Model (exact cohomology, μ-stability, anomalies, Yukawa textures vs live PDG 2026 & moduli audit)."
+      "P26 (Paper #21 — Off-Map #4: Sakharov, Jacobson & Verlinde + Real SPARC 175 Galaxies): Round-1 Referee returned MINOR_REVISION (confirming all 5 [NEW] errata, Sakharov BV tachyon across 4 smooth regulators, and Verlinde SPARC kill even under Quasi-dS + Quadrature + physical M_b(<R)); Method B fix DONE (25.54 s), claim.md updated, waiting on Method A's 4 surgical fixes → Round-2 ACCEPT.",
+      "P07 (Paper #22 — Step 2 #4: Dec 9, 2026 Heterotic Line-Bundle CY3 Standard Model vs. Live PDG 2026): Both Method A & blind Method B DONE and reconciled in claim.md; currently in 4-Pass Blind Hostile Referee (dbb38dca-...).",
+      "P09 (Paper #23 — Step 2 #3: Tadpole Conjecture, CY4 Landscape & Vacuum Selection): Method A DONE (65/65 PASS, 51 opened PDFs, 2 [NEW] errata); blind orthogonal Method B active (56ceef01-...).",
+      "P12 (Paper #24 — Step 2 #8: Singularity Resolution vs. CEMZ Causality, Quasi-Topological BHs & Hohm–Zwiebach α' Cosmology): Method A wrapping up (d01b7adb-...).",
+      "P23 (Paper #25 — Off-Map #2: Born-Reciprocal Geometry, Metastring & Relative Locality): Method A active (7ac4dfb7-...)."
     ],
     "next_up": [
-      "Close out 4-pass hostile refereeing and publish expert-checkable short papers for P08 (String uniqueness bootstrap) and P02 (D=4 spinning gravity positivity), and update SCORECARD.md (String Theory row) and PREDICTIONS.md.",
-      "Finish P01 Method A's coarse inner z5 grid & 36D/49D sky-mixture funnel repair (max_rhat <= 1.03), verify exact reconciliation with blind P01 Method B across d=5,6,7,8 and m_g, run 4-pass hostile refereeing, and publish .",
-      "Complete Round 3 Method A → blind orthogonal Method B → 4-pass hostile refereeing (+ 2-stage blind claimcheck for P06's Lean 4 SwamplandPositivity.lean) for P16 (LQG/Spin Foams), P17 (Causal Sets/CDT), P06 (Swampland Axionic WGC + CY3 β + SharpDC), and P24 (Diósi–Penrose/Nonlinear QM).",
-      "Launch Round 3B / Round 4 to close the remaining two textbook SCORECARD.md rows (P15 N=8 SUGRA, P19 Celestial/Emergent Spacetime), push constructive string & cosmology frontiers (P07 Heterotic CY3 SM, P10 Dark Dimension vs 2026 sub-mm/DESI, P11/P21 non-perturbative dS Type II_1 & finite-Hilbert-space kinematics), audit P23/P26, and test genuinely outside-the-box constructive unification candidates designed to clear all obstructions discovered in Kills #1–#8.",
-      "Run Wave 2/3 Zero-Slop Red-Team Audits on Papers #5–#12+ (RED_TEAM_AUDIT_WAVE2.md), write the one-page synthesis MOST_PROMISING.md, and keep https://nickk124.github.io/qg-tracker/ and the private GitHub backup continuously synced."
+      "Close out P26 (Round-2 ACCEPT = Paper #21, killing Sakharov/Jacobson-UV/Verlinde) and P07 (Paper #22, Dec 9, 2026 Heterotic CY3 SM vs. live PDG 2026).",
+      "Complete blind orthogonal Method B → 4-pass hostile refereeing for the final three problems: P09 (Paper #23, Tadpole Conjecture & Vacuum Selection), P12 (Paper #24, Singularity Resolution vs. Causality), and P23 (Paper #25, Born-Reciprocal Geometry & Metastring).",
+      "Run a dedicated Constructive Unification Synthesis Sprint combining every proved no-go across Kills #1–#17+ with every surviving obstruction of String Theory & Holography to write the one-page blueprint MOST_PROMISING.md (single most viable path forward + sharpest decisive calculation to confirm or kill it).",
+      "Run a Cold Wave 3 Red-Team Defense Audit on Papers #10–#25, tighten assert_close_strict once all subagents are idle, and push the final website tracker & private GitHub backup sync."
     ]
   },
   "phases": [
@@ -90,21 +92,21 @@
     "calibrations_approved": 6,
     "calibrations_in_progress": 0,
     "calibrations_total": 6,
-    "gates_total": 255,
-    "gates_evaluated": 55,
-    "gates_pass": 5,
-    "gates_fail": 50,
+    "gates_total": 285,
+    "gates_evaluated": 84,
+    "gates_pass": 14,
+    "gates_fail": 70,
     "gates_partial": 0,
-    "gates_open": 200,
-    "candidates_total": 17,
-    "candidates_active": 4,
-    "candidates_killed": 13,
-    "new_results_approved": 7,
-    "established_count": 21,
+    "gates_open": 201,
+    "candidates_total": 19,
+    "candidates_active": 2,
+    "candidates_killed": 17,
+    "new_results_approved": 8,
+    "established_count": 26,
     "lean_theorems_verified": 225,
     "lean_sorry_count": 0,
-    "graveyard_count": 13,
-    "predictions_count": 3,
+    "graveyard_count": 15,
+    "predictions_count": 4,
     "lib_modules_count": 1,
     "skills_cards_count": 2,
     "papers_indexed_count": 78,
@@ -429,13 +431,13 @@
       {
         "id": "perturbative-string-theory-m-theory",
         "name": "Perturbative String Theory / M-theory",
-        "status_note": "ACTIVE FRONTIER (Calibrations C01/C02/C05 PASS; Gate B8 OPEN: P03 beyond-LO audit of all 30 2406.13751 + all 1,159,086 2612.06295 KKLT dS candidates proves 0 / 1,159,116 strict parametric control, full p=1 Schreyer DBI+CS hitting GV flop walls, DBI-only Concavity killing 30/30 & 1,053,671 [90.91%] with Ex 1 surviving dS at V_min=+4.13e-21, and 1.22–2.08x α'-warping collapsing Tier 5 to 0 [P03 Paper]; Step 2 #6 Swampland: P06 unconditionally ACCEPTed + 88 Lean 4 theorems proves 4 2605.05305v1 App. C defects, KK dual-radius beta_{rm crit}^{rm AdS}=√(2)",
+        "status_note": "ACTIVE FRONTIER (Calibrations C01/C02/C05 PASS; Gate B8 OPEN: P03 beyond-LO audit of all 30 2406.13751 + all 1,159,086 2612.06295 KKLT dS candidates proves 0 / 1,159,116 strict parametric control, full p=1 Schreyer DBI+CS hitting GV flop walls, DBI-only Concavity killing 30/30 & 1,053,671 [90.91%] with Ex 1 surviving dS at V_min=+4.13e-21, and 1.22–2.08x α'-warping collapsing Tier 5 to 0 [P03 Paper]; Step 2 #5 SUSY / Dark Dimension: P10 unconditionally ACCEPTed kills minimal flat 2-deriv 5D Dark Dimension at ell_{rm Cas}=7.402 mum via COMPTEL/EGRET+BBN [R < 0.239–0.266 μm, 743–824 meV, c_n^2=2] + pure d-wave kill [155/2] + Radion 3.10× 10^60rho_Λ crisis [21,739σ/20,000× Cassini] + [NEW] Majorana–Gravitino–LHC Pincer [7.2–24.1× excl. even at g(1^-)=2ln 2], catches 2 [NEW] errata [HR v3 Eq. 39 5.49–6.00 m; GMOV 7× Eqs. 3.18–3.19], & logs P10-A in PREDICTIONS.md [P10 Paper]; Step 2 #6 Swampland: P06 unconditionally ACCEPTed + 88 Lean 4 theorems proves 4 2605.05305v1 App. C defects, KK dual-radius beta_{rm crit}^{rm AdS}=√(2)",
         "killed": false,
         "killed_by": [],
         "counts": {
-          "pass": 0,
+          "pass": 1,
           "fail": 0,
-          "open": 15,
+          "open": 14,
           "partial": 0
         },
         "cells": {
@@ -518,9 +520,9 @@
             "citation": ""
           },
           "E14": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "ACTIVE FRONTIER (Calibrations C01/C02/C05 PASS; Gate B8 OPEN: P03 beyond-LO audit of all 30 2406.13751 + all 1,159,086 2612.06295 KKLT dS candidates proves 0 / 1,159,116 strict parametric control, full p=1 Schreyer DBI+CS hitting GV flop walls, DBI-only Concavity killing 30/30 & 1,053,671 [90.91%] with Ex 1 surviving dS at V_min=+4.13e-21, and 1.22–2.08x α'-warping collapsing Tier 5 to 0 [P03 Paper]; Step 2 #5 SUSY / Dark Dimension: P10 unconditionally ACCEPTed kills minimal flat 2-deriv 5D Dark Dimension at ell_{rm Cas}=7.402 mum via COMPTEL/EGRET+BBN [R < 0.239–0.266 μm, 743–824 meV, c_n^2=2] + pure d-wave kill [155/2] + Radion 3.10× 10^60rho_Λ crisis [21,739σ/20,000× Cassini] + [NEW] Majorana–Gravitino–LHC Pincer [7.2–24.1× excl. even at g(1^-)=2ln 2], catches 2 [NEW] errata [HR v3 Eq. 39 5.49–6.00 m; GMOV 7× Eqs. 3.18–3.19], & logs P10-A in PREDICTIONS.md [P10 Paper]; Step 2 #6 Swampland: P06 unconditionally ACCEPTed + 88 Lean 4 theorems proves 4 2605.05305v1 App. C defects, KK dual-radius beta_{rm crit}^{rm AdS}=√(2)",
             "citation": ""
           },
           "E15": {
@@ -967,26 +969,28 @@
       {
         "id": "emergent-spacetime-holography",
         "name": "Emergent Spacetime / Holography",
-        "status_note": "Audit pending",
-        "killed": false,
-        "killed_by": [],
+        "status_note": "ACTIVE FRONTIER (0 PASS / 0 FAIL / 15 OPEN for real 4D Λ>0 QG+SM; AdS/CFT PASS A1/A2/C9/C10 strictly for Λ<0) — 3 proved sub-hypothesis kills (2D OS-RP CCFT via Arb-e^{-π/2} & 2bar h=k-2<0; standalone tree EH-GR Mellin Λ^2 div.; self-dual n_-=1-L/Burns Mabuchi Tr((g^-1Ric)^2)=2/(\\",
+        "killed": true,
+        "killed_by": [
+          "A2"
+        ],
         "counts": {
-          "pass": 0,
-          "fail": 0,
-          "open": 15,
+          "pass": 3,
+          "fail": 2,
+          "open": 10,
           "partial": 0
         },
         "cells": {
           "A1": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "ACTIVE FRONTIER (0 PASS / 0 FAIL / 15 OPEN for real 4D Λ>0 QG+SM; AdS/CFT PASS A1/A2/C9/C10 strictly for Λ<0) — 3 proved sub-hypothesis kills (2D OS-RP CCFT via Arb-e^{-π/2} & 2bar h=k-2<0; standalone tree EH-GR Mellin Λ^2 div.; self-dual n_-=1-L/Burns Mabuchi Tr((g^-1Ric)^2)=2/(\\",
             "citation": ""
           },
           "A2": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "ACTIVE FRONTIER (0 PASS / 0 FAIL / 15 OPEN for real 4D Λ>0 QG+SM; AdS/CFT PASS A1/A2/C9/C10 strictly for Λ<0) — 3 proved sub-hypothesis kills (2D OS-RP CCFT via Arb-e^{-π/2} & 2bar h=k-2<0; standalone tree EH-GR Mellin Λ^2 div.; self-dual n_-=1-L/Burns Mabuchi Tr((g^-1Ric)^2)=2/(\\",
             "citation": ""
           },
           "A3": {
@@ -1008,9 +1012,9 @@
             "citation": ""
           },
           "B6": {
-            "status": "OPEN",
+            "status": "FAIL",
             "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "evidence": "ACTIVE FRONTIER (0 PASS / 0 FAIL / 15 OPEN for real 4D Λ>0 QG+SM; AdS/CFT PASS A1/A2/C9/C10 strictly for Λ<0) — 3 proved sub-hypothesis kills (2D OS-RP CCFT via Arb-e^{-π/2} & 2bar h=k-2<0; standalone tree EH-GR Mellin Λ^2 div.; self-dual n_-=1-L/Burns Mabuchi Tr((g^-1Ric)^2)=2/(\\",
             "citation": ""
           },
           "B7": {
@@ -1026,15 +1030,15 @@
             "citation": ""
           },
           "C9": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "ACTIVE FRONTIER (0 PASS / 0 FAIL / 15 OPEN for real 4D Λ>0 QG+SM; AdS/CFT PASS A1/A2/C9/C10 strictly for Λ<0) — 3 proved sub-hypothesis kills (2D OS-RP CCFT via Arb-e^{-π/2} & 2bar h=k-2<0; standalone tree EH-GR Mellin Λ^2 div.; self-dual n_-=1-L/Burns Mabuchi Tr((g^-1Ric)^2)=2/(\\",
             "citation": ""
           },
           "C10": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "ACTIVE FRONTIER (0 PASS / 0 FAIL / 15 OPEN for real 4D Λ>0 QG+SM; AdS/CFT PASS A1/A2/C9/C10 strictly for Λ<0) — 3 proved sub-hypothesis kills (2D OS-RP CCFT via Arb-e^{-π/2} & 2bar h=k-2<0; standalone tree EH-GR Mellin Λ^2 div.; self-dual n_-=1-L/Burns Mabuchi Tr((g^-1Ric)^2)=2/(\\",
             "citation": ""
           },
           "D11": {
@@ -1070,70 +1074,77 @@
         }
       },
       {
-        "id": "amplitudes-n-8-sugra",
-        "name": "Amplitudes / N=8 SUGRA",
-        "status_note": "Audit pending",
-        "killed": false,
-        "killed_by": [],
+        "id": "amplitudes-standalone-4d-n-8-supergravity",
+        "name": "Amplitudes / Standalone 4D N=8 Supergravity",
+        "status_note": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
+        "killed": true,
+        "killed_by": [
+          "A2",
+          "A4",
+          "A5",
+          "D11",
+          "D12",
+          "D13"
+        ],
         "counts": {
-          "pass": 0,
-          "fail": 0,
-          "open": 15,
+          "pass": 3,
+          "fail": 11,
+          "open": 1,
           "partial": 0
         },
         "cells": {
           "A1": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "A2": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "A3": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "A4": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "A5": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "B6": {
-            "status": "OPEN",
+            "status": "FAIL",
             "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "B7": {
-            "status": "OPEN",
+            "status": "FAIL",
             "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "B8": {
-            "status": "OPEN",
+            "status": "FAIL",
             "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "C9": {
-            "status": "OPEN",
+            "status": "FAIL",
             "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "C10": {
@@ -1143,33 +1154,33 @@
             "citation": ""
           },
           "D11": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "D12": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "D13": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "E14": {
-            "status": "OPEN",
-            "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           },
           "E15": {
-            "status": "OPEN",
+            "status": "FAIL",
             "epistemic": "OPEN",
-            "evidence": "Not yet evaluated.",
+            "evidence": "KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS); PASSES as Premier Perturbative Amplitudes / Double-Copy Lab: Arb-certified 5L D_c=24/5 div. -17.8804 < 0 (1804.09311 Eq. 6.11; D=4 L=7,8 & 5L N=5 OPEN); Sen 2606.17149v1 +8ln g_s at Planck cutoff γ=1 (N=2 χ≠ 0 ±(χ)/12ln g_s caveat); [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304); exhaustive SO(8) & 51-partition SU(8)+U(1)_Y + non-SU(8)-covariant Goldstino SM no-go (extending Derendinger 1985) + 4-fold I_{rm MN} (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423, crediting 1811.11659/2503.13155v1); full 70× 70 Fano-plane electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0); BH logs C_{rm local}=-10 & repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π) + 4 verified 1309.0804 PDF errata (P15 Paper)",
             "citation": ""
           }
         }
@@ -2257,10 +2268,322 @@
             "citation": ""
           }
         }
+      },
+      {
+        "id": "observer-dressed-de-sitter-type-ii-1-algebras-p11-2206-10780v5",
+        "name": "Observer-Dressed de Sitter Type II_1 Algebras (P11, 2206.10780v5)",
+        "status_note": "ACTIVE / OPEN (incomplete G_N→ 0 EFT); Standalone Finite-G_N Type II_1 Crossed-Product QG KILLED (A1, A4, C9 FAIL): Live PDG 2026 Arb S_{rm dS}^{rm Planck}∈[3.2270,3.4102]× 10^122; exact O(ε^2) CLPW Eq. (3.18) convergence; [NEW] Trace-Cyclicity Uniqueness Theorem + linear O(G_N) 4D SdS cyclicity breakdown (even for local beta_c(y)); Giddings 2510.24833v4 Eqs. (28)–(30) & qT_00/q_1 q_2/r_12 non-factorizability + ℤ_8 QRF Δ S=ln 2; Witten 2308.03663v3 finite-1/j trace-positivity kill (-56/243, -2.59e-8) (P11+P21 Paper)",
+        "killed": true,
+        "killed_by": [
+          "A1",
+          "A4"
+        ],
+        "counts": {
+          "pass": 0,
+          "fail": 3,
+          "open": 12,
+          "partial": 0
+        },
+        "cells": {
+          "A1": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "ACTIVE / OPEN (incomplete G_N→ 0 EFT); Standalone Finite-G_N Type II_1 Crossed-Product QG KILLED (A1, A4, C9 FAIL): Live PDG 2026 Arb S_{rm dS}^{rm Planck}∈[3.2270,3.4102]× 10^122; exact O(ε^2) CLPW Eq. (3.18) convergence; [NEW] Trace-Cyclicity Uniqueness Theorem + linear O(G_N) 4D SdS cyclicity breakdown (even for local beta_c(y)); Giddings 2510.24833v4 Eqs. (28)–(30) & qT_00/q_1 q_2/r_12 non-factorizability + ℤ_8 QRF Δ S=ln 2; Witten 2308.03663v3 finite-1/j trace-positivity kill (-56/243, -2.59e-8) (P11+P21 Paper)",
+            "citation": ""
+          },
+          "A2": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "A3": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "A4": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "ACTIVE / OPEN (incomplete G_N→ 0 EFT); Standalone Finite-G_N Type II_1 Crossed-Product QG KILLED (A1, A4, C9 FAIL): Live PDG 2026 Arb S_{rm dS}^{rm Planck}∈[3.2270,3.4102]× 10^122; exact O(ε^2) CLPW Eq. (3.18) convergence; [NEW] Trace-Cyclicity Uniqueness Theorem + linear O(G_N) 4D SdS cyclicity breakdown (even for local beta_c(y)); Giddings 2510.24833v4 Eqs. (28)–(30) & qT_00/q_1 q_2/r_12 non-factorizability + ℤ_8 QRF Δ S=ln 2; Witten 2308.03663v3 finite-1/j trace-positivity kill (-56/243, -2.59e-8) (P11+P21 Paper)",
+            "citation": ""
+          },
+          "A5": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "B6": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "B7": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "B8": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C9": {
+            "status": "FAIL",
+            "epistemic": "OPEN",
+            "evidence": "ACTIVE / OPEN (incomplete G_N→ 0 EFT); Standalone Finite-G_N Type II_1 Crossed-Product QG KILLED (A1, A4, C9 FAIL): Live PDG 2026 Arb S_{rm dS}^{rm Planck}∈[3.2270,3.4102]× 10^122; exact O(ε^2) CLPW Eq. (3.18) convergence; [NEW] Trace-Cyclicity Uniqueness Theorem + linear O(G_N) 4D SdS cyclicity breakdown (even for local beta_c(y)); Giddings 2510.24833v4 Eqs. (28)–(30) & qT_00/q_1 q_2/r_12 non-factorizability + ℤ_8 QRF Δ S=ln 2; Witten 2308.03663v3 finite-1/j trace-positivity kill (-56/243, -2.59e-8) (P11+P21 Paper)",
+            "citation": ""
+          },
+          "C10": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D11": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D12": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D13": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E14": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E15": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          }
+        }
+      },
+      {
+        "id": "finite-dimensional-non-isometric-quantum-codes-p21-off-map-2-2207-06536v2",
+        "name": "Finite-Dimensional / Non-Isometric Quantum Codes (P21, Off-Map #2, 2207.06536v2)",
+        "status_note": "ACTIVE / OPEN (D11 = PASS (low-complexity) via e^{-S_{rm dS}/2}=10^{-7.20× 10^121}); Exact-Poincaré & Global-Linear-Interior Finite-D QG KILLED (A1, A2, A4, A5 FAIL): Triple-proved finite-D unitary 4D Poincaré triviality ((-,+,+,+) & (+,-,-,-)); exact n_0=8 Page curve (3.2819 bits); [NEW] universal commuting-Hermitian S_4 Wick commutator identity (2(D^2-1))/(D^4)(\\",
+        "killed": true,
+        "killed_by": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "counts": {
+          "pass": 2,
+          "fail": 4,
+          "open": 9,
+          "partial": 0
+        },
+        "cells": {
+          "A1": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "ACTIVE / OPEN (D11 = PASS (low-complexity) via e^{-S_{rm dS}/2}=10^{-7.20× 10^121}); Exact-Poincaré & Global-Linear-Interior Finite-D QG KILLED (A1, A2, A4, A5 FAIL): Triple-proved finite-D unitary 4D Poincaré triviality ((-,+,+,+) & (+,-,-,-)); exact n_0=8 Page curve (3.2819 bits); [NEW] universal commuting-Hermitian S_4 Wick commutator identity (2(D^2-1))/(D^4)(\\",
+            "citation": ""
+          },
+          "A2": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "ACTIVE / OPEN (D11 = PASS (low-complexity) via e^{-S_{rm dS}/2}=10^{-7.20× 10^121}); Exact-Poincaré & Global-Linear-Interior Finite-D QG KILLED (A1, A2, A4, A5 FAIL): Triple-proved finite-D unitary 4D Poincaré triviality ((-,+,+,+) & (+,-,-,-)); exact n_0=8 Page curve (3.2819 bits); [NEW] universal commuting-Hermitian S_4 Wick commutator identity (2(D^2-1))/(D^4)(\\",
+            "citation": ""
+          },
+          "A3": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "A4": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "ACTIVE / OPEN (D11 = PASS (low-complexity) via e^{-S_{rm dS}/2}=10^{-7.20× 10^121}); Exact-Poincaré & Global-Linear-Interior Finite-D QG KILLED (A1, A2, A4, A5 FAIL): Triple-proved finite-D unitary 4D Poincaré triviality ((-,+,+,+) & (+,-,-,-)); exact n_0=8 Page curve (3.2819 bits); [NEW] universal commuting-Hermitian S_4 Wick commutator identity (2(D^2-1))/(D^4)(\\",
+            "citation": ""
+          },
+          "A5": {
+            "status": "FAIL",
+            "epistemic": "KILLED",
+            "evidence": "ACTIVE / OPEN (D11 = PASS (low-complexity) via e^{-S_{rm dS}/2}=10^{-7.20× 10^121}); Exact-Poincaré & Global-Linear-Interior Finite-D QG KILLED (A1, A2, A4, A5 FAIL): Triple-proved finite-D unitary 4D Poincaré triviality ((-,+,+,+) & (+,-,-,-)); exact n_0=8 Page curve (3.2819 bits); [NEW] universal commuting-Hermitian S_4 Wick commutator identity (2(D^2-1))/(D^4)(\\",
+            "citation": ""
+          },
+          "B6": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "B7": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "B8": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C9": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "C10": {
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "ACTIVE / OPEN (D11 = PASS (low-complexity) via e^{-S_{rm dS}/2}=10^{-7.20× 10^121}); Exact-Poincaré & Global-Linear-Interior Finite-D QG KILLED (A1, A2, A4, A5 FAIL): Triple-proved finite-D unitary 4D Poincaré triviality ((-,+,+,+) & (+,-,-,-)); exact n_0=8 Page curve (3.2819 bits); [NEW] universal commuting-Hermitian S_4 Wick commutator identity (2(D^2-1))/(D^4)(\\",
+            "citation": ""
+          },
+          "D11": {
+            "status": "PASS",
+            "epistemic": "DERIVED",
+            "evidence": "ACTIVE / OPEN (D11 = PASS (low-complexity) via e^{-S_{rm dS}/2}=10^{-7.20× 10^121}); Exact-Poincaré & Global-Linear-Interior Finite-D QG KILLED (A1, A2, A4, A5 FAIL): Triple-proved finite-D unitary 4D Poincaré triviality ((-,+,+,+) & (+,-,-,-)); exact n_0=8 Page curve (3.2819 bits); [NEW] universal commuting-Hermitian S_4 Wick commutator identity (2(D^2-1))/(D^4)(\\",
+            "citation": ""
+          },
+          "D12": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "D13": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E14": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          },
+          "E15": {
+            "status": "OPEN",
+            "epistemic": "OPEN",
+            "evidence": "Not yet evaluated.",
+            "citation": ""
+          }
+        }
       }
     ]
   },
   "milestones": [
+    {
+      "id": "M024",
+      "date": "2026-12-11",
+      "phase": 3,
+      "tier": "major",
+      "title": "Published World-Record Blinded Gravitational-Wave Lorentz-Violation & Graviton-Mass Bounds from GWOSC O1-O4b (Paper #20)",
+      "epistemic": "NUMERICAL",
+      "novelty": "NEW",
+      "lean_verified": false,
+      "referee_approved": true,
+      "summary": "Unconditionally accepted after 3 rounds of blind dual verification and hostile refereeing (16/16 Bayesian MCMC blocks converged with R-hat < 1.01 and ESS > 2,800; 183/183 1D quadrature modes certified < 0.1%; pre-registered prior to unblinding): establishes the first-ever simultaneous multi-event anisotropic gravitational-wave Lorentz-violation bounds at mass dimensions d=6 (25 modes), d=7 (36 modes), and d=8 (49 modes) ready for the Data Tables for Lorentz and CPT Violation, tightens 16-mode simultaneous d=5 bounds by 3.8-6.7x over LVK O4a (1.72-1.86x on the identical 40 events), tightens the graviton mass bound by 12.2-15.6% to <= 1.62-1.67e-23 eV/c^2, proves a (2 pi)^2 = 39.48x h-vs-hbar conversion erratum in the 2026 Data Tables (Table D52) and a Fourier-sign flip in bilby_tgr, and confirms 0.00-sigma consistency with General Relativity.",
+      "tags": [
+        "NEW Paper #20",
+        "GWOSC O1-O4b",
+        "World-Record Bounds",
+        "Lorentz Violation",
+        "Referee Accepted"
+      ]
+    },
+    {
+      "id": "M023",
+      "date": "2026-12-11",
+      "phase": 3,
+      "tier": "major",
+      "title": "Closed Final Textbook Scorecard Row: Standalone 4D N=8 Supergravity Ruled Out as ToE (Paper #19)",
+      "epistemic": "PROVED",
+      "novelty": "KNOWN + NEW",
+      "lean_verified": false,
+      "referee_approved": true,
+      "summary": "Unconditionally accepted after dual blind verification and 2-round hostile refereeing, closing the final open textbook row on the Scorecard: while 7- and 8-loop perturbative finiteness in 4D remains open (after Arb-certified 5-loop divergence at D=24/5 = -17.88 < 0) and N=8 supergravity stands as the premier perturbative amplitudes/double-copy theoretical laboratory, pure 4D N=8 supergravity is ruled out as a standalone Theory of Everything across Gates B7, B8, C9, and D11-D13 (plus gauged de Sitter tachyons and Sen's June 2026 Planck-cutoff obstruction). Includes new exact-rational 6-point 7-loop D^4 R^6 soft-scalar coefficients and unique cancellation weights, an exhaustive 51-partition + non-SU(8)-covariant Goldstino Standard Model no-go, exact modular-arithmetic ranks for the Meissner-Nicolai obstruction, a full 70x70 Fano-plane gauged de Sitter Hessian, repulsive 1-loop BPS quantum potential, and 4 verified errata in a 2013 paper.",
+      "tags": [
+        "NEW Paper #19",
+        "All Textbook Rows Closed",
+        "N=8 Supergravity",
+        "Referee Accepted"
+      ]
+    },
+    {
+      "id": "M022",
+      "date": "2026-12-11",
+      "phase": 3,
+      "tier": "major",
+      "title": "Proved Obstructions to de Sitter Type II_1 Algebras & Finite-Hilbert Codes + Caught JHEP 2025 Errata (Paper #18)",
+      "epistemic": "PROVED",
+      "novelty": "KNOWN + NEW",
+      "lean_verified": false,
+      "referee_approved": true,
+      "summary": "Unconditionally accepted after sequential cold dual verification and 2-round hostile refereeing: while broader perturbative de Sitter algebras and low-complexity non-isometric codes remain active (clearing Gate D11 by >10^121 orders of magnitude via Arb-certified Planck de Sitter entropy 3.32e122), proved exact obstructions killing standalone finite-G_N Type II_1 crossed-product gravity (a new Trace-Cyclicity Uniqueness Theorem showing Schwarzschild-de Sitter backreaction breaks cyclicity linearly in G_N, multi-observer non-factorizability, and Witten's finite-1/j trace-positivity failure) and exact-Poincare / global-linear-interior finite-D gravity (finite-D unitary Poincare triviality, a new universal commuting-Hermitian Wick commutator identity, and an exact finite-D linear reconstruction floor 1 - rank(V)/d_eff -> 1), while catching verbatim-verified normalization errata across four mutually incompatible powers of |A| in a 2025 JHEP paper.",
+      "tags": [
+        "NEW Paper #18",
+        "de Sitter Algebras",
+        "Non-Isometric Codes",
+        "JHEP Errata",
+        "Referee Accepted"
+      ]
+    },
+    {
+      "id": "M021",
+      "date": "2026-12-11",
+      "phase": 3,
+      "tier": "major",
+      "title": "Falsified Minimal 5D Dark Dimension Benchmark & Proved Majorana-Gravitino-LHC Pincer (Paper #17)",
+      "epistemic": "PROVED",
+      "novelty": "KNOWN + NEW",
+      "lean_verified": false,
+      "referee_approved": true,
+      "summary": "Unconditionally accepted after blind dual verification (24/24 observables agreeing to <0.28%) and 2-round hostile refereeing: ruled out the minimal flat 2-derivative 5D Dark Dimension at its Casimir benchmark (7.40 micrometers) via COMPTEL/EGRET gamma-ray and BBN constraints (forcing R < 0.24-0.27 micrometers), quantified a 21,739-sigma Cassini and 3.1e60 radion-mass crisis, verified evolving dark-energy fits against DESI DR2, caught two published Dark-Dimension errata (including a 7x discrepancy in KK decay rates), proved a new Majorana-gravitino vs. LHC gluino pincer excluding perturbative gauge-mediated SUSY realizations by 7.2-24.1x, and registered falsification thresholds for next-generation sub-mm and MeV gamma-ray tests.",
+      "tags": [
+        "NEW Paper #17",
+        "String Phenomenology",
+        "Dark Dimension",
+        "PDG 2026",
+        "Referee Accepted"
+      ]
+    },
+    {
+      "id": "M020",
+      "date": "2026-12-11",
+      "phase": 3,
+      "tier": "major",
+      "title": "Audited Celestial Holography & Caught Published SU(N) Collinear-Limit Errata (Paper #16)",
+      "epistemic": "PROVED",
+      "novelty": "KNOWN + NEW",
+      "lean_verified": false,
+      "referee_approved": true,
+      "summary": "Unconditionally accepted after blind dual verification and 2-round hostile refereeing, closing the Emergent Spacetime / Holography Scorecard row (ACTIVE FRONTIER with 0 PASS / 0 FAIL / 15 OPEN for real 4D positive-Lambda QG+SM; AdS/CFT passes A1/A2/C9/C10 strictly for negative Lambda): proved 3 sub-hypothesis kills (2D reflection-positive celestial CFT, standalone tree GR Mellin transform, and self-dual/Burns Mabuchi gravity), uncovered published SU(N_c) collinear-limit errata in two 2021-2022 celestial-amplitude papers (exact physical ratio 120/N_c verified under both normalization fixes), and mapped a 4-tier celestial taxonomy of deformed tree-level gravity amplitudes.",
+      "tags": [
+        "NEW Paper #16",
+        "Emergent Spacetime",
+        "Celestial Holography",
+        "Published Errata",
+        "Referee Accepted"
+      ]
+    },
     {
       "id": "M019",
       "date": "2026-12-11",
@@ -2710,6 +3033,22 @@
       "idea": "Quantize 4D geometry non-perturbatively via SU(2) spin networks and Lorentzian EPRL/effective spin-foam path integrals with real Barbero–Immirzi parameter γ.",
       "decisive_test": "Killing test: Across 39 opened papers, single-simplex EPRL exhibits 184–213x parity violation & conformal non-normalizability (lambda_1=-354.72<0), multi-simplex flatness demands N_4≥ 5.099× 10^49–2.673× 10^50 4-simplices per 1 M_odot BH (L_max=0.730–1.105 nm), Dittrich's (2608.16046v2) effective spin-foam area-metric EFT carries a triple-proved massive spin-2 ghost for ALL ρinℝ (real-basis velocity Hessian (+5.8737, 0, -4.8737)), all 4 simplicial chiral-fermion routes fail (including our [NEW] refutation of Zhang–Liu–Han 2212.00933v1: 8.000× 1-loop Π, LEP N_ν=24 at 2,838.3σ, BBN g_*=72, QCD b_0=-21<0, all-SM CMB N_{rm eff}=2.500, plus Thiemann 2207.08291v1 SLAC +1/(6π a)|q_1|), fixed-frame matter states violate CPS by 1.383e12x (GW170817) / 4.149e17x (clocks), and horizon counting misses Sen's pure-GR BH log by universal -167/90ln A_H.",
       "evidence": "P16 Short Paper | Method A | Method B | Referee ACCEPT"
+    },
+    {
+      "id": "G14",
+      "title": "14. Standalone Finite-G_N de Sitter Type II_1 Crossed-Product QG & Exact-Poincaré / Global-Linear-Interior Finite-D QG (P11 + P21 Sub-Hypotheses) — KILLED (Gates A1, A4, C9 [P11] & A1, A2, A4, A5 [P21])",
+      "date": "",
+      "idea": "Promote CLPW's (2206.10780v5) G_N→ 0 observer-dressed de Sitter Type II_1 crossed product directly to a standalone non-perturbative finite-G_N QG theory, or construct a finite-dimensional (dimH=D<∞) QG theory with exact unitary 4D Poincaré symmetry and state-independent linear bulk-interior reconstruction.",
+      "decisive_test": "Killing test: For P11, our [NEW] Trace-Cyclicity Uniqueness Theorem proves w(y)=Ce^{beta_{rm dS} y} uniquely on the fixed crossed product, so exact 4D SdS backreaction (-2π G_N q^2) breaks trace cyclicity linearly in G_N (even for y-dependent local thermal states beta_c(y)), Giddings (2510.24833v4) + qT_00/q_1 q_2/r_12 break single-clock gauge invariance linearly in G_N, and Witten's fuzzy-sphere trace (2308.03663v3 Eq. 6.13) loses positivity at every non-half-integer j (-56/243, -2.59e-8); for P21, three independent proofs establish exact finite-D unitary 4D Poincaré triviality (P_μ=J_{muν}=0), our [NEW] universal S_4 Wick commutator identity gives (2(D^2-1))/(D^4)(\\|A\\|_F^2\\|B\\|_F^2-|⟨ A,Brangle_F|^2) blowup for naive VAV^dagger, and our [NEW] exact finite-D linear floor proves E_{rm lin}(V)=1-rank(V)/d_{rm eff}→ 1 for every normalized rank-D code. *(Broader G_N→ 0 EFT P11 and low-complexity state-dependent/Petz P21 codes [D11 = PASS (low-complexity)] remain active/open frameworks.)*",
+      "evidence": "P11+P21 Short Paper | Method A | Method B | Referee ACCEPT"
+    },
+    {
+      "id": "G15",
+      "title": "15. Standalone 4D N=8 Supergravity as a Unified Theory of Everything (1804.09311v1, 1412.1715v2, 2503.13155v1, 2606.17149v1) — KILLED as Standalone ToE (Gates B7, B8, C9, D11–D13; plus A2-dS, A4-nonpert., A5-global-sym, B6-BPS)",
+      "date": "",
+      "idea": "Killing test: While perturbative D=4 L=7,8 remains strictly open (after Arb-certified 5L D_c=24/5 divergence -17.8804 < 0 and our [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) cancelling 1009.1643v2 Eq. 20 via (95/62208, -59/36578304)), standalone 4D N=8 fails non-perturbatively via Sen 2606.17149v1 (+8ln g_s at Planck cutoff γ=1) and GOS 0704.0777v1, fails Gate B7 via exhaustive SO(8) centralizer (0 SU(3)× SU(2)), 51-partition + non-SU(8)-covariant Goldstino SU(8)+U(1)_Y proof (0 chiral SM, extending Derendinger 1985), and 4-fold I_{rm MN} obstruction (64/5, 256-case mathfrak{gl}(8,ℂ), 2-prime mathbb{F}_p 63->64->96->351/423 closing onto mathfrak{su}(56) per 1811.11659), fails Gate A2-dS/B8 via full 70× 70 electric CSO(p,q,r) Hessian (eta_V=-2; dyonic 1211.3414v2 still η<0), and fails Gates D11–D13 via 70 massless moduli, 28 U(1)s, repulsive 1L 1/2-BPS c_q(π/2)=-2/(3π), and 256 massless DOF. *(Retained as the premier perturbative amplitudes/double-copy theoretical laboratory and IR EFT truncation of Type II/T^6.)*",
+      "decisive_test": "See evidence pointer.",
+      "evidence": "P15 Short Paper | Method A | Method B | Referee ACCEPT"
     }
   ],
   "predictions": [
@@ -2719,7 +3058,7 @@
       "observable": "Pre-Registration P01-A — 2026-12-10 [Anisotropic d=5,6,7,8 GW SME Analysis, O1–O4b (GWTC-1 through GWTC-5.0)]",
       "value": "General Relativity + local Lorentz/CPT invariance (k_{(V)jm}^{(5)} = 0, k_{(I)jm}^{(6)} = 0, k_{(V)jm}^{(7)} = 0, k_{(I)jm}^{(8)} = 0 for all j, m).",
       "experiment": "Tier 1 (Exact LVK IMRPhenomXPHM Posteriors, O1–O4a): All 83 GWTC-1–4.0 BBHs in Zenodo 21403342MDR.zip (43 GWTC-3 + 40 O4a, excl. GW231123) for d=6 (k_{(I)jm}^{(6)}), d=5 non-birefringent (A_3), and m_g; all 40 O4a BBHs in ssb_combined.h5 for d=5 CPT-odd birefringent (k_{(V)jm}^{(5)}). | Tier 2 (Calibrated Direct-Strain IMRPhenomD Extension, O1–O4b): Clean BBHs (m_2 ≥ 3 M_odot) with finite H1+L1 (+V1) 4 kHz GWOSC strain passing GR matched-filter quality gate SNR_ours >= 10.0 AND SNR_ours / SNR_cat >= 0.80 (O4b: all GWTC-5.0 BBHs with catalog SNR >= 12.0; O1–O3: GWTC-3 MDR BBHs; O4a: top 20 O4a BBHs for d=7, 8 coverage & calibration). Zero event double-counting between Tier 1 and Tier 2.",
-      "sensitivity": "Primary estimator: Exact sky-marginalized joint Bayesian posterior under flat prior π(k) = 1, sampled via Laplace-preconditioned MCMC (R < 1.01, ESS > 2000), cross-checked against precision-weighted GLS and unweighted SVD. | Pre-unblinding gates required to PASS: (i) Calibration Gates 1–4, (ii) Sky-shuffled null consistency, (iii) Synthetic injection-recovery at 0×, 3×, 10× noise floor with empirical 90%/95% coverage within nominal binomial bands. | Detection threshold: 5σ global (p_{rm global} < 5.73 × 10^-7) after exact look-elsewhere correction across all 16 + 25 + 36 = 77 primary SME modes (+49 = 126 with d=8). Nothing below 5σ global is claimed as a detection.",
+      "sensitivity": "Primary estimator: Exact sky-marginalized joint Bayesian posterior under flat prior π(k) = 1, sampled via Laplace-preconditioned MCMC (R < 1.01, ESS > 2000), cross-checked against precision-weighted GLS and unweighted SVD. | Pre-unblinding gates required to PASS: (i) Calibration Gates 1–4, (ii) Sky-shuffled null consistency, (iii) Synthetic injection-recovery at 0×, 3×, 10× noise floor with empirical 90%/95% coverage within nominal binomial bands. | Detection threshold: 5σ global (p_{rm global} < 5.73 × 10^-7) after exact look-elsewhere correction across all 16 + 25 + 36 = 77 primary SME modes (+49 = 126 with d=8). Nothing below 5σ global is claimed as a detection. | Status: UNBLINDED / NULL (0.00σ, p_global = 1.0000, max|Z_loc| = 1.11–1.24, zero 5σ detections — 100% consistent with GR & local Lorentz/CPT invariance). | World-Record 90% CL Simultaneous Bounds (Method A / Method B, SCF Frame, conservative values recommended for arXiv:0801.0287 Tables D51–D53): d=5 birefringent (16 modes, N=106): 2.60e-15 / 1.47e-15 m (3.8–6.7× tighter than LVK 2603.19020 Table 6; 1.72–1.86× on identical 40 O4a events); d=6 non-birefringent (25 modes, N=112, first-ever): 9.93e-11 / 1.03e-10 m^2; d=7 birefringent (36 modes, N=86, first-ever): 5.82e-5 / 3.49e-5 m^3; d=8 non-birefringent (49 modes, N=86, first-ever): 38.6 / 21.5 m^4 (isotropic 1.38e-2 / 1.65e-2 m^4); graviton mass (N=112, LVK sign): m_g <= 1.62e-23 / 1.67e-23 eV/c^2 (12.2–15.6% tighter than LVK 2603.19020). Also proved a [NEW] (2π)^2 = 39.4784× h-vs-ℏ conversion erratum in 0801.0287v19 Table D52 and a [NEW] Fourier-sign flip in bilby_tgr/mdr/source.py.",
       "status": "REGISTERED"
     },
     {
@@ -2738,6 +3077,15 @@
       "value": "",
       "experiment": "Next-generation nanoparticle / levitated-sphere interferometry (MAQRO, QGEM/BMV precursors), ultra-cold ^87Rb BECs, and next-generation xenon X-ray searches (DARWIN / XLZD).",
       "sensitivity": "Zero free parameters beyond R_0 (Markovian) or (R_0, Omega_c) (colored).",
+      "status": "REGISTERED (AWAITING FUTURE EXPERIMENTAL DATA)."
+    },
+    {
+      "id": "PR04",
+      "date": "2026-12-11 (prior to next-generation sub-mm torsion-balance / levitated-sphere ISL experiments, AMEGO-X / e-ASTROGAM MeV γ-ray missions, and Euclid / Roman / DESI DR3–DR5; dual-verified and 2-round hostile referee ACCEPTed in P10 Paper).",
+      "observable": "Pre-Registration P10-A — 2026-12-11 [Falsification Thresholds for the Dark Dimension (2205.12293) & Fading Dark Sector (2507.03090v3, 2610.04909v3)]",
+      "value": "",
+      "experiment": "Next-generation sub-mm Eöt-Wash / levitated-microsphere ISL tests (2611.38148), AMEGO-X / e-ASTROGAM, DESI DR3–DR5 / Euclid / Roman, HL-LHC.",
+      "sensitivity": "Listed per observable above.",
       "status": "REGISTERED (AWAITING FUTURE EXPERIMENTAL DATA)."
     }
   ],
@@ -2793,19 +3141,46 @@
       "exists": true,
       "total": 26,
       "open": 6,
-      "in_progress": 5,
-      "resolved": 15
+      "in_progress": 0,
+      "resolved": 20
     }
   },
   "journal_latest": {
-    "title": "Entry 007 — 2026-12-11 (EST): Papers #7–#13 Accepted, 225 Lean 4 Theorems, & The Cold Wave 2 Red-Team Defense Payoff",
+    "title": "Entry 008 — 2026-12-11 (EST): The 20-Paper Milestone — Closing Every Single Textbook Scorecard Row & Unblinding World-Record GWOSC O1–O4b Lorentz-Violation Bounds",
     "date": "2026-12-11",
     "highlights": [
-      "Zero core refutations cracked.",
-      "Yet the defense challenge caught TWO subtle precision overclaims we immediately fixed:"
+      "Paper #16 (P19, Emergent Spacetime & Celestial Holography):",
+      "Paper #17 (P10, Dark Dimension & Gravitino Mass Conjecture vs. 2026 Data):",
+      "Paper #18 (P11+P21, Observer-Dressed dS Type II_1 Algebras & Finite-Dim Non-Isometric Codes):",
+      "Paper #19 (P15, 4D N=8 Supergravity & Amplitudes — Closes Final Textbook Row!):"
     ]
   },
   "recent_log": [
+    {
+      "date": "2026-12-11",
+      "actor": "Coordinator",
+      "text": "P01 (Paper #20) UNCONDITIONAL ROUND 3 REFEREE ACCEPT — WORLD-RECORD GWOSC O1–O4b ANISOTROPIC SME & m_g — Published & unblinded P01-A in PREDICTIONS.md (0.00σ, p_global = 1.0000, 16/16 MCMC blocks hat R_max < 1.01, ESS_min > 2{,}800, 183/183 1D modes < 1e-3): first-ever simultaneous GW SME bounds at d=6 (9.93e-11/1.03e-10 m^2), d=7 (5.82e-5/3.49e-5 m^3), d=8 (38.6/21.5 m^4; iso 1.38e-2/1.65e-2 m^4), 3.8–6.7× tighter 16-mode d=5, m_g ≤ 1.62–1.67× 10^-23 eV/c^2, [NEW]0801.0287v19 Table D52 (2π)^2 h-vs-hbar erratum, & [NEW]bilby_tgr/mdr/source.py Fourier-sign audit."
+    },
+    {
+      "date": "2026-12-11",
+      "actor": "Coordinator",
+      "text": "P15 (Paper #19) UNCONDITIONAL ROUND 2 REFEREE ACCEPT — CLOSES FINAL TEXTBOOK SCORECARD ROW — Published short paper; updated SCORECARD.md & GRAVEYARD.md (#15): kills standalone 4D N=8 SUGRA as a ToE (Gates B7, B8, C9, D11–D13 + A2-dS/A4-nonpert./A5/B6-BPS) while crediting it as the premier perturbative amplitudes/double-copy lab, with [NEW] exact-ℚ 6-pt 7-loop D^4 R^6 SSLs (468,216) / (-486864,127008) & unique mixing (95/62208, -59/36578304) plus 4 verified 1309.0804 PDF errata."
+    },
+    {
+      "date": "2026-12-11",
+      "actor": "Coordinator",
+      "text": "P11+P21 (Paper #18) UNCONDITIONAL ROUND 2 REFEREE ACCEPT — Published short paper; updated SCORECARD.md & GRAVEYARD.md (#14): [NEW] Trace-Cyclicity Uniqueness Theorem & linear O(G_N) 4D SdS cyclicity kill, triple-proved finite-D unitary 4D Poincaré triviality, [NEW] universal commuting-Hermitian S_4 Wick commutator identity & exact finite-D unconstrained linear floor 1-rank(V)/d_{rm eff}→ 1, and [NEW] verbatim-verified 2411.07296v2 (*JHEP* 02 (2025) 150) 4-incompatible-powers-of-|A| normalization errata."
+    },
+    {
+      "date": "2026-12-11",
+      "actor": "Coordinator",
+      "text": "P10 (Paper #17) UNCONDITIONAL ROUND 2 REFEREE ACCEPT — Published & registered P10-A in PREDICTIONS.md: kills minimal flat 2-deriv 5D Dark Dimension at ell_{rm Cas}=7.402 mum (R < 0.239–0.266 μm, 743–824 meV, c_n^2=2), exact Cassini 21,739σ/20,000× & Radion 3.10× 10^60rho_Λ crisis, converged 2507.03090v3 Eq. (12) w_{rm DE,eff}(z=1)=-1.0580, 2 [NEW] errata (HR v3 Eq. 39; GMOV 7× Eqs. 3.18–3.19), & [NEW] Majorana–Gravitino–LHC Pincer (7.2–24.1× excl. even at g(1^-)=2ln 2)."
+    },
+    {
+      "date": "2026-12-11",
+      "actor": "Coordinator",
+      "text": "P19 (Paper #16) UNCONDITIONAL ROUND 2 REFEREE ACCEPT — Published short paper; closed Emergent Spacetime / Holography Scorecard row (ACTIVE FRONTIER, 0 PASS / 0 FAIL / 15 OPEN for real 4D Λ>0 QG+SM; 3 proved sub-hypothesis kills; [NEW]2206.08322v3 & 2111.11356v2 SU(N_c) errata with exact ratio 120/N_c under Fix A + Fix B; [NEW] 4-tier P08 celestial taxonomy)."
+    },
     {
       "date": "2026-12-11",
       "actor": "Coordinator",
@@ -2840,31 +3215,6 @@
       "date": "2026-12-11",
       "actor": "Coordinator",
       "text": "P08 (Paper #10) UNCONDITIONAL ROUND 2 REFEREE ACCEPT — Published resolving tree-level string uniqueness: proves Type II Virasoro–Shapiro is non-unique at 2→ 2 alone (constructing rescued exact-S_3-crossing M_r^{rm CR} unitary n≤ 35 & proving all-n 1-satellite unitarity on c_1∈[-1,0], D≤ 10) while killing all Bose KLT-Coon (0<q<1, D≥ 3, ℓ=2n-4 proof), CHR _5F_4, and sub-√(s) Regge completions (D≥ 4 SUGRA & non-SUSY), then proving 6-pt NL1–NL3 kills all 3 non-string families with strict inversion-free Primal ⊂ Certified Dual ⊂ Continuum Dual nesting [1.036438, 1.037031] ⊂ [1.036202, 1.037265] ⊂ [1.035719, 1.038016] (276.5x certified collapse, 0/17,186 finite / 0/2,323 referee J≤ 600 violations). Updated SCORECARD.md and STATUS.md; killed finished P08 subagents. Blind Method B completed on P16 & P24 (both under 4-pass hostile refereeing)."
-    },
-    {
-      "date": "2026-12-10",
-      "actor": "Coordinator",
-      "text": "P18 (Paper #9) UNCONDITIONAL ROUND 2 REFEREE ACCEPT (KILLED on Gates A1, A2, A4; plus B7, D12 for minimal/rank-1) — Published auditing Connes–Chamseddine NCG vs live PDG 2026 (3.68e-16 2-loop RGE match, 0.000e+00 multi-gen match, 12.33 eV 1-loop EW Grimus–Lavoura/Pilaftsis mass) and proving the [NEW] Exact Mellin Zero-Sum No-Go Theorem proving NO decaying spectral cutoff f∈ W^1,1 with f_2>0 (even f_0≤ 0!) avoids a positive Euclidean tachyonic-ghost zero. Added to SCORECARD.md and GRAVEYARD.md (#8). Dispatched P08 and P02 to 4-pass hostile refereeing and sent P01 Method A surgical funnel/grid fix under Iron Law #3."
-    },
-    {
-      "date": "2026-12-10",
-      "actor": "Coordinator",
-      "text": "P22 (Paper #8) UNCONDITIONAL REFEREE ACCEPT (Off-Map #1 KILLED on Gates A1–A5, B6, B7, D11) — Published auditing Snyder exact-SO(1,3)-invariant NCQFT & gravity across opposite signatures (46.6s + 411.8s + 55-digit Arb): genuine Euclidean single-particle CPS evasion (xi_Snyder≡ 0), fatally killed by Lorentzian Loop Trilemma (ImB_Snyder<0), O(β^2) 2-pt translation break (S_1=12I_1+4I_3), U(1) non-closure & scalar-QED Compton Ward failure, Maggiore-invariant g_2<0, GNC kinetic collapse (45{,}947× at 1 g) + MICROSCOPE SUEP (1.04× 10^14×) + exact W(x_L, x_R), and zero spin-2 graviton. Added to SCORECARD.md and GRAVEYARD.md (#7)."
-    },
-    {
-      "date": "2026-12-10",
-      "actor": "Coordinator",
-      "text": "P03 (Paper #7) UNCONDITIONAL ROUND 2 REFEREE ACCEPT (String Theory Gate B8 OPEN) — Published auditing all 30 (2406.13751) + all 1,159,086 (2612.06295) KKLT candidate de Sitter vacua (52/52 PASS Method B + exit 0 patched Method A + 234s Round 2 referee probe): 0/1,159,116 strict parametric control, full p=1 Schreyer DBI+CS +(13.34)/((g_s M)^2) positive over-uplift hitting GV flop wall/folds, DBI-only -(2.45)/((g_s M)^2) Concavity killing 30/30 & 90.91% (1,053,671) while 2612 Ex 1 survives as strictly-PD dS (+4.125e-21), and 1.22–2.08x apples-to-apples α'-warping amplification. Updated SCORECARD.md String Theory row."
-    },
-    {
-      "date": "2026-12-10",
-      "actor": "Coordinator",
-      "text": "P13 (Paper #6) UNCONDITIONAL ROUND 2 REFEREE ACCEPT (KILLED on Gates A2, A4, C9) — Published proving hidden Euclidean tachyonic ghost poles in BOTH flagship 2025–2026 Lorentzian spectral Asymptotic Safety papers (2507.22169, 2606.19321), explaining published Z_TT, Z_0, z_spec and both a_C sign flips (+3.7e-3 & +7.1e-3), with exact nu_cont≥ 0 all-iterations proof, 30-digit Argument-Principle uniqueness, BMS/2009.06637/2007.00733 (Arb OS-RP) kills, and growing-box UV BH entropy obstruction. Added Asymptotic Safety to SCORECARD.md and GRAVEYARD.md (#6)."
-    },
-    {
-      "date": "2026-12-10",
-      "actor": "Coordinator",
-      "text": "P25 (Paper #5) UNCONDITIONAL ROUND 2 REFEREE ACCEPT — Published exact algebraic audit of E₈, division-algebraic, ℂℓ(6)/ℂℓ(10), J_3(𝕆), sedenion, and Spin(11,3) unification (71/71 + 6/6 modules PASS, 16 opened primary papers); added E₈ Single-Algebra Unification & 3-Gen Division-Algebra/QG Proposals to SCORECARD.md and GRAVEYARD.md (#4 & #5)."
     }
   ]
 }
