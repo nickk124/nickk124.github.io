@@ -6,4 +6,4 @@ related_posts: false
 category: paper
 ---
 
-📝 **Two papers accepted to [ICLR 2027](https://iclr.cc/Conferences/2027):** aligning multimodal patient evidence with biomedical knowledge graphs for clinical LLMs ([arXiv](https://arxiv.org/abs/2610.06685)) and the divergence of accuracy and mechanism consistency in time series world models ([arXiv](https://arxiv.org/abs/2610.01842))!
+🎉 **Two papers accepted to [ICLR 2027](https://iclr.cc/Conferences/2027):** aligning multimodal patient evidence with biomedical knowledge graphs for clinical LLMs ([arXiv](https://arxiv.org/abs/2610.06685)) and the divergence of accuracy and mechanism consistency in time series world models ([arXiv](https://arxiv.org/abs/2610.01842))!
