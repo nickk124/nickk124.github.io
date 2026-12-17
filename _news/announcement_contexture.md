@@ -6,4 +6,4 @@ related_posts: false
 category: preprint
 ---
 
-🎉 Our [new preprint](https://www.biorxiv.org/content/10.64898/2026.11.28.769826v1) introducing **ConTexture, a self-evolving agentic AI system for spatial multi-omics analysis**, and **CoAxBench**, the first agentic benchmark for such analysis, is now on bioRxiv!
+📝 Our [new preprint](https://www.biorxiv.org/content/10.64898/2026.11.28.769826v1) introducing **ConTexture, a self-evolving agentic AI system for spatial multi-omics analysis**, and **CoAxBench**, the first agentic benchmark for such analysis, is now on bioRxiv!
